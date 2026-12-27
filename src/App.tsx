@@ -1,0 +1,65 @@
+import { useState } from "react";
+import { Activity, ArrowDownLeft, ArrowLeft, ArrowLeftRight, ArrowUpLeft, BadgeCheck, Bot, ChevronLeft, CircleHelp, Clock3, Copy, CreditCard, Gift, History, House, Info, LogOut, Menu, Plus, ShieldCheck, Sparkles, TrendingDown, TrendingUp, UserRound, Wallet, X } from "lucide-react";
+
+type Tab = "about" | "home" | "bot" | "account";
+type Plan = { id: string; name: string; price: number; daily: string; monthly: string; tone: string; detail: string };
+const plans: Plan[] = [
+  { id: "starter", name: "STARTER", price: 20, daily: "۲–۳٪", monthly: "سناریوی نظری: ۸۱٪ تا ۱۴۳٪", tone: "blue", detail: "پلن پایه برای آشنایی با امکانات ربات." },
+  { id: "pro", name: "PRO", price: 50, daily: "۴–۵٪", monthly: "سناریوی نظری: ۲۲۴٪ تا ۳۳۲٪", tone: "violet", detail: "پلن حرفه‌ای با سطح دسترسی بالاتر." },
+  { id: "elite", name: "ELITE", price: 100, daily: "۸–۱۰٪", monthly: "سناریوی نظری: ۹۰۶٪ تا ۱۶۴۵٪", tone: "gold", detail: "پلن ویژه با امکانات کامل پلتفرم." }
+];
+const testimonials = [
+  { name: "مشتری نمونه ۱", text: "تجربه کاربری ساده و دسترسی به اطلاعات حساب برای من مهم بود." },
+  { name: "مشتری نمونه ۲", text: "فرآیندها مرتب و قابل پیگیری طراحی شده‌اند." },
+  { name: "مشتری نمونه ۳", text: "پشتیبانی و شفافیت اطلاعات از ویژگی‌های مهم این سرویس است." }
+];
+function money(n: number) { return "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+
+export default function App() {
+  const [tab, setTab] = useState<Tab>("bot");
+  const [page, setPage] = useState("main");
+  const [selected, setSelected] = useState<Plan>(plans[1]);
+  const [testimonial, setTestimonial] = useState(0);
+  const [notice, setNotice] = useState("");
+  const [amount, setAmount] = useState("100");
+  const [network, setNetwork] = useState("TRON (TRX)");
+  const [modal, setModal] = useState<"plan" | "deposit" | "withdraw" | "transfer" | null>(null);
+  const [referralCopied, setReferralCopied] = useState(false);
+
+  const go = (next: Tab) => { setTab(next); setPage("main"); setModal(null); };
+  const toast = (message: string) => { setNotice(message); window.setTimeout(() => setNotice(""), 2600); };
+  const openPlan = (plan: Plan) => { setSelected(plan); setModal("plan"); };
+
+  const Header = () => <header className="topbar"><div className="brand"><div className="brand-mark">M</div><div><b>MOAMELE</b><span>SMART TRADING PLATFORM</span></div></div><button className="icon-btn" onClick={() => toast("مرکز اعلان‌ها در نسخه بعدی اضافه می‌شود")} aria-label="اعلان‌ها"><Activity size={19}/><i /></button></header>;
+  const BottomNav = () => <nav className="bottom-nav">
+    <button className={tab === "about" ? "active" : ""} onClick={() => go("about")}><Info/><span>درباره ما</span></button>
+    <button className={tab === "home" ? "active" : ""} onClick={() => go("home")}><House/><span>خانه</span></button>
+    <button className={tab === "bot" ? "active" : ""} onClick={() => go("bot")}><Bot/><span>ربات</span></button>
+    <button className={tab === "account" ? "active" : ""} onClick={() => go("account")}><UserRound/><span>حساب من</span></button>
+  </nav>;
+  const Back = ({ title }: { title: string }) => <div className="subhead"><button className="back-btn" onClick={() => setPage("main")}><ArrowLeft size={18}/></button><b>{title}</b></div>;
+
+  return <div className="app-shell"><div className="ambient ambient-one"/><div className="ambient ambient-two"/><Header/>
+    <main className="main-content">
+      {tab === "about" && <>{page !== "main" && <Back title="درباره ما"/>}<section className="hero-card about-hero"><div className="eyebrow"><Sparkles size={14}/> درباره MOAMELE</div><h1>معامله‌گری،<br/><em>هوشمندتر.</em></h1><p>موامله بستری برای دسترسی ساده‌تر به ابزارها و خدمات بازارهای مالی است. اطلاعات و امکانات این صفحه به‌مرور تکمیل می‌شوند.</p><div className="hero-orbit"><div className="orbit-core"><Bot size={34}/></div><span className="orbit-dot dot-a"/><span className="orbit-dot dot-b"/><span className="orbit-dot dot-c"/></div></section><section className="section"><div className="section-title"><div><span className="eyebrow">COMMUNITY</span><h2>صدای کاربران</h2></div><span className="muted small">نمونه نمایشی</span></div><div className="testimonial-card"><div className="quote-mark">“</div><p>{testimonials[testimonial].text}</p><div className="testimonial-foot"><div className="avatar">{testimonials[testimonial].name.slice(-1)}</div><b>{testimonials[testimonial].name}</b><div className="dots">{testimonials.map((_, i) => <button key={i} className={i === testimonial ? "selected" : ""} onClick={() => setTestimonial(i)}/>)}</div></div></div><p className="demo-note">پیام‌های این قسمت نمونه هستند و باید با رضایت‌های واقعی و تأییدشده جایگزین شوند.</p></section></>}
+
+      {tab === "home" && <section className="empty-home"><div className="empty-icon"><House size={30}/></div><span className="eyebrow">MOAMELE HOME</span><h1>به‌زودی</h1><p>صفحه اصلی در حال طراحی است. امکانات این بخش در مرحله بعدی مشخص می‌شوند.</p><div className="coming-line"><span/></div></section>}
+
+      {tab === "bot" && <>{page === "main" && <><section className="hero-card bot-hero"><div className="hero-top"><span className="live-pill"><i/> PLATFORM</span><span className="hero-code">01 / BOT</span></div><div className="bot-symbol"><Bot size={34}/></div><h1>ربات معاملاتی<br/><em>MOAMELE</em></h1><p>معرفی سرویس، مشاهده پلن‌ها و آغاز فرآیند راه‌اندازی حساب در یک مسیر یکپارچه.</p><div className="hero-stats"><div><b>03</b><span>پلن اشتراک</span></div><div><b>24/7</b><span>دسترسی پلتفرم</span></div><div><b>01</b><span>حساب کاربری</span></div></div></section><section className="section"><div className="section-title"><div><span className="eyebrow">SUBSCRIPTIONS</span><h2>پلن موردنظر را انتخاب کن</h2></div><span className="muted small">۳ پلن</span></div><div className="plan-list">{plans.map((p, i) => <button key={p.id} className={"plan-card " + p.tone} onClick={() => openPlan(p)}><div className="plan-index">0{i + 1}</div><div className="plan-info"><b>{p.name}</b><span>{p.detail}</span><small>بازدهی هدف روزانه اعلام‌شده: {p.daily}</small><small className="monthly">{p.monthly} · محاسبه نظری ۳۰ روزه</small></div><div className="plan-price"><strong>{money(p.price)}</strong><ChevronLeft size={18}/></div></button>)}</div><div className="risk-note"><ShieldCheck size={17}/><span>درصدهای نمایش‌داده‌شده، فرض‌های محاسباتی هستند و بازدهی واقعی یا تضمین‌شده محسوب نمی‌شوند. معاملات رمزارزی ممکن است به زیان منجر شوند.</span></div></section></>}
+        {page === "subscriptions" && <><Back title="انتخاب اشتراک"/><div className="page-intro"><span className="eyebrow">CHOOSE YOUR PLAN</span><h1>پلن اشتراک</h1><p>جزئیات هر پلن را بررسی کن. شرایط نهایی پیش از پرداخت نمایش داده خواهد شد.</p></div><div className="plan-list">{plans.map(p => <button key={p.id} className={"plan-card " + p.tone} onClick={() => openPlan(p)}><div className="plan-index">✦</div><div className="plan-info"><b>{p.name}</b><span>{p.detail}</span><small>هدف روزانه: {p.daily}</small><small className="monthly">{p.monthly}</small></div><div className="plan-price"><strong>{money(p.price)}</strong><ChevronLeft size={18}/></div></button>)}</div></>}
+        {page === "activation" && <><Back title="فرآیند فعال‌سازی"/><div className="page-intro"><span className="eyebrow">ACTIVATION</span><h1>راه‌اندازی اشتراک</h1><p>این بخش در نسخه اولیه صرفاً مسیر مراحل بعدی را نشان می‌دهد.</p></div><div className="steps">{["انتخاب صرافی","تکمیل اطلاعات حساب","پرداخت سرمایه اولیه","بررسی و شروع سرویس"].map((s, i) => <div className="step" key={s}><div className="step-num">{i + 1}</div><div><b>{s}</b><span>{i === 0 ? "انتخاب یکی از صرافی‌های پشتیبانی‌شده" : "جزئیات این مرحله در ادامه پروژه تکمیل می‌شود"}</span></div><ChevronLeft size={18}/></div>)}</div><div className="notice-box"><CircleHelp size={18}/><span>هیچ حساب صرافی یا معامله واقعی در این نمونه ایجاد نمی‌شود.</span></div></>}
+      </>}
+
+      {tab === "account" && <>{page === "main" && <><section className="account-heading"><div><span className="eyebrow">MY ACCOUNT</span><h1>حساب کاربری</h1><p>مدیریت کیف پول و وضعیت حساب</p></div><div className="profile-avatar"><UserRound size={25}/></div></section><section className="wallet-card"><div className="wallet-top"><span><Wallet size={16}/> کیف پول من</span><span className="demo-tag">DEMO</span></div><span className="balance-label">موجودی قابل استفاده</span><strong>{money(0)}</strong><div className="wallet-actions"><button onClick={() => setModal("deposit")}><Plus size={17}/> شارژ کیف پول</button><button onClick={() => setModal("withdraw")}><ArrowUpLeft size={17}/> برداشت</button></div></section><section className="section"><div className="section-title"><div><span className="eyebrow">SUBSCRIPTION</span><h2>وضعیت اشتراک</h2></div><span className="status inactive">بدون اشتراک</span></div><div className="info-card"><div className="info-row"><span>پلن فعال</span><b>—</b></div><div className="info-row"><span>تاریخ شروع</span><b>—</b></div><div className="info-row"><span>تاریخ پایان</span><b>—</b></div><button className="outline-wide" onClick={() => {setTab("bot");setPage("subscriptions")}}>مشاهده پلن‌ها <ChevronLeft size={17}/></button></div></section><section className="section"><div className="section-title"><div><span className="eyebrow">REFERRAL</span><h2>دعوت از دوستان</h2></div><Gift size={19}/></div><div className="ref-card"><div><b>لینک دعوت اختصاصی</b><p>جزئیات پاداش معرفی پس از نهایی‌شدن قوانین نمایش داده می‌شود.</p></div><button className="copy-btn" onClick={() => {setReferralCopied(true);toast("لینک نمونه کپی شد")}}><Copy size={16}/>{referralCopied ? "کپی شد" : "کپی لینک"}</button></div></section><section className="section"><div className="section-title"><div><span className="eyebrow">ACTIVITY</span><h2>تاریخچه</h2></div><History size={18}/></div><div className="info-card"><div className="empty-row">هنوز تراکنشی ثبت نشده است.</div></div></section></>}
+        {page === "wallet" && <><Back title="کیف پول"/><div className="page-intro"><h1>کیف پول من</h1><p>موجودی و سوابق مالی شما</p></div><div className="wallet-card"><span className="balance-label">موجودی نمایشی</span><strong>{money(0)}</strong></div><button className="primary-btn" onClick={() => setModal("deposit")}>شارژ کیف پول</button></>}
+      </>}
+    </main>
+    <BottomNav/>
+    {modal && <div className="modal-backdrop" onClick={() => setModal(null)}><div className="modal" onClick={e => e.stopPropagation()}><div className="modal-head"><div><span className="eyebrow">MOAMELE</span><h2>{modal === "plan" ? selected.name : modal === "deposit" ? "شارژ کیف پول" : modal === "withdraw" ? "درخواست برداشت" : "انتقال به کیف پول"}</h2></div><button className="icon-btn" onClick={() => setModal(null)}><X/></button></div>
+      {modal === "plan" && <><div className="modal-price">{money(selected.price)} <span> / اشتراک</span></div><p className="muted">{selected.detail}</p><div className="modal-line"><span>بازدهی هدف روزانه (فرضی)</span><b>{selected.daily}</b></div><div className="modal-line"><span>بازدهی مرکب نظری ۳۰ روزه</span><b>{selected.monthly.replace("سناریوی نظری: ","")}</b></div><div className="risk-note"><ShieldCheck size={17}/><span>این اعداد تضمین سود نیستند؛ عملکرد واقعی ممکن است متفاوت و حتی منفی باشد.</span></div><button className="primary-btn" onClick={() => {setModal(null);setPage("activation")}}>ادامه و مشاهده مراحل <ArrowLeft size={17}/></button></>}
+      {(modal === "deposit" || modal === "withdraw" || modal === "transfer") && <><label className="field-label">مبلغ (USD)</label><input className="field" type="number" min="0" value={amount} onChange={e => setAmount(e.target.value)}/><label className="field-label">شبکه / روش</label><select className="field" value={network} onChange={e => setNetwork(e.target.value)}><option>TRON (TRX)</option><option>BNB Smart Chain (BEP20) — USDT</option></select>{modal === "withdraw" && <p className="muted small">حداقل برداشت ۲۰ دلار و حداکثر ۱۰۰۰ دلار (قوانین نمونه).</p>}<button className="primary-btn" onClick={() => {setModal(null);toast("این عملیات در نسخه نمایشی ثبت نمی‌شود؛ اتصال Backend لازم است.")}}>ثبت درخواست (دمو)</button></>}
+    </div></div>}
+    {notice && <div className="toast"><BadgeCheck size={17}/>{notice}</div>}
+    <footer className="footer-note">MOAMELE © 2026 <span>نسخه اولیه · Demo</span></footer>
+  </div>;
+}
