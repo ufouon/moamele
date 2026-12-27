@@ -1,0 +1,45 @@
+# MOAMELE — Initial Product Scope
+
+## Product shell
+A Persian, RTL, dark navy/blue Telegram Mini App prototype with four bottom navigation tabs, ordered right-to-left:
+1. About — company introduction and customer testimonial carousel.
+2. Home — intentionally reserved for later.
+3. Bot — service introduction, subscription plans, and activation journey placeholder.
+4. Account — wallet overview, subscription status, transaction history placeholder, and referrals.
+
+## Subscription plan display
+- STARTER — $20
+- PRO — $50
+- ELITE — $100
+
+The displayed daily percentages and monthly compound figures are illustrative mathematical scenarios only. They are not promised or guaranteed returns. Actual trading performance can be positive or negative. Monthly figures use 30 days of compounding at the stated daily range and exclude fees, losing days, slippage, and other real-world effects.
+
+## User account and wallet concepts
+The product must keep these concepts separate:
+- Internal wallet ledger balance.
+- Trading account capital and equity.
+- Realized and unrealized trading P&L.
+- Transfers from the trading account to the internal wallet.
+
+All real balances must eventually be derived from verified transactions and trusted exchange/payment integrations, not editable client-side values.
+
+## Payment and withdrawals (planned)
+- Planned deposit rails: TRON for TRX and BNB Smart Chain (BEP20) for USDT, as clarified by the product owner.
+- Deposits should be credited only after on-chain verification and required confirmations.
+- Withdrawal requests: proposed limits $20 minimum and $1,000 maximum; admin review and explicit paid/rejected status with rejection reason.
+- Wallet subscription payment is planned. Insufficient balance should prompt the user to top up.
+
+## Trading and activation (not implemented)
+- User chooses one of three exchanges during onboarding.
+- Exchange accounts, deposits, orders, P&L and subscription activation require real integrations and compliance/security review.
+- Do not claim an exchange account was created unless the exchange confirms it.
+- Do not fabricate trades, returns, wallet balances, testimonials, or payment confirmations.
+
+## Referral (planned)
+The requested referral concept is 20% of the referred user's profit. The exact definition of eligible realized net profit, settlement timing, reversals, negative periods, and audit trail must be specified before implementation.
+
+## Admin (planned)
+Single Super Admin initially. Planned controls include user lookup, subscription management, manual activation, withdrawal approval/rejection, testimonial moderation, and auditable wallet adjustments. Financial adjustments must be ledger entries, never silent balance overwrites.
+
+## Prototype limitations
+This repository currently contains a frontend-only prototype. It uses mock/empty values and local UI state. It has no production backend, database, authentication validation, blockchain monitoring, exchange integration, real wallet, or real trading execution.
