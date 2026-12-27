@@ -390,3 +390,16 @@ body{
 @media(prefers-reduced-motion:reduce){
   .nav-glass-indicator,.bottom-nav button,.bottom-nav .nav-icon,.bottom-nav .nav-label{transition:none!important}
 }
+
+
+/* Compact the dock and remove the cyan cap line above the active glass tab */
+.bottom-nav{
+  height:80px;
+  padding:7px 10px max(8px,env(safe-area-inset-bottom));
+}
+.nav-glass-indicator{
+  top:6px;
+  bottom:6px;
+  border-radius:17px;
+}
+.nav-glass-indicator>span{display:none}
