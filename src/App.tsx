@@ -4,9 +4,9 @@ import { Activity, ArrowDownLeft, ArrowLeft, ArrowLeftRight, ArrowUpLeft, BadgeC
 type Tab = "about" | "home" | "bot" | "account";
 type Plan = { id: string; name: string; price: number; daily: string; monthly: string; tone: string; detail: string };
 const plans: Plan[] = [
-  { id: "starter", name: "STARTER", price: 20, daily: "۲–۳٪", monthly: "سناریوی نظری: ۲۱٪ تا ۶۳٪", tone: "blue", detail: "پلن پایه برای آشنایی با امکانات ربات." },
-  { id: "pro", name: "PRO", price: 50, daily: "۴–۵٪", monthly: "سناریوی نظری: ۹۹٪ تا ۱۶۷٪", tone: "violet", detail: "پلن حرفه‌ای با سطح دسترسی بالاتر." },
-  { id: "elite", name: "ELITE", price: 100, daily: "۸–۱۰٪", monthly: "سناریوی نظری: ۴۳۰٪ تا ۷۸۳٪", tone: "gold", detail: "پلن ویژه با امکانات کامل پلتفرم." }
+  { id: "starter", name: "STARTER", price: 20, daily: "۲–۳٪", monthly: "۲۰ روز مثبت، ۱۰ روز منفی · نظری: ۲۱٪ تا ۶۳٪", tone: "blue", detail: "پلن پایه برای آشنایی با امکانات ربات." },
+  { id: "pro", name: "PRO", price: 50, daily: "۴–۵٪", monthly: "۲۳ روز مثبت، ۷ روز منفی · نظری: ۹۹٪ تا ۱۶۷٪", tone: "violet", detail: "پلن حرفه‌ای با سطح دسترسی بالاتر." },
+  { id: "elite", name: "ELITE", price: 100, daily: "۸–۱۰٪", monthly: "۲۵ روز مثبت، ۵ روز منفی · نظری: ۴۳۰٪ تا ۷۸۳٪", tone: "gold", detail: "پلن ویژه با امکانات کامل پلتفرم." }
 ];
 const testimonials = [
   { name: "مشتری نمونه ۱", text: "تجربه کاربری ساده و دسترسی به اطلاعات حساب برای من مهم بود." },
