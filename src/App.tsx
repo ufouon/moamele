@@ -32,11 +32,13 @@ export default function App() {
   const openPlan = (plan: Plan) => { setSelected(plan); setModal("plan"); };
 
   const Header = () => <header className="topbar"><div className="brand"><div className="brand-mark">M</div><div><b>MOAMELE</b><span>SMART TRADING PLATFORM</span></div></div><button className="icon-btn" onClick={() => toast("مرکز اعلان‌ها در نسخه بعدی اضافه می‌شود")} aria-label="اعلان‌ها"><Activity size={19}/><i /></button></header>;
-  const BottomNav = () => <nav className="bottom-nav">
-    <button className={tab === "about" ? "active" : ""} onClick={() => go("about")}><Info/><span>درباره ما</span></button>
-    <button className={tab === "home" ? "active" : ""} onClick={() => go("home")}><House/><span>خانه</span></button>
-    <button className={tab === "bot" ? "active" : ""} onClick={() => go("bot")}><Bot/><span>ربات</span></button>
-    <button className={tab === "account" ? "active" : ""} onClick={() => go("account")}><UserRound/><span>حساب من</span></button>
+  const navIndex = ({ about: 0, home: 1, bot: 2, account: 3 } as const)[tab];
+  const BottomNav = () => <nav className="bottom-nav" data-active-index={navIndex} aria-label="ناوبری اصلی">
+    <span className="nav-glass-indicator" aria-hidden="true"><span /></span>
+    <button aria-current={tab === "about" ? "page" : undefined} className={tab === "about" ? "active" : ""} onClick={() => go("about")}><span className="nav-icon"><Info/></span><span className="nav-label">درباره ما</span></button>
+    <button aria-current={tab === "home" ? "page" : undefined} className={tab === "home" ? "active" : ""} onClick={() => go("home")}><span className="nav-icon"><House/></span><span className="nav-label">خانه</span></button>
+    <button aria-current={tab === "bot" ? "page" : undefined} className={tab === "bot" ? "active" : ""} onClick={() => go("bot")}><span className="nav-icon"><Bot/></span><span className="nav-label">ربات</span></button>
+    <button aria-current={tab === "account" ? "page" : undefined} className={tab === "account" ? "active" : ""} onClick={() => go("account")}><span className="nav-icon"><UserRound/></span><span className="nav-label">حساب من</span></button>
   </nav>;
   const Back = ({ title }: { title: string }) => <div className="subhead"><button className="back-btn" onClick={() => setPage("main")}><ArrowLeft size={18}/></button><b>{title}</b></div>;
 
