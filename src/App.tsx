@@ -24,7 +24,8 @@ export default function App() {
   const [amount, setAmount] = useState("100");
   const [network, setNetwork] = useState("TRON (TRX)");
   const [modal, setModal] = useState<"plan" | "deposit" | "withdraw" | "transfer" | null>(null);
-  const [referralCopied, setReferralCopied] = useState(false);\n  useEffect(() => { const timer = window.setInterval(() => setTestimonial(i => (i + 1) % testimonials.length), 5000); return () => window.clearInterval(timer); }, []);
+  const [referralCopied, setReferralCopied] = useState(false);
+  useEffect(() => { const timer = window.setInterval(() => setTestimonial(i => (i + 1) % testimonials.length), 5000); return () => window.clearInterval(timer); }, []);
 
   const go = (next: Tab) => { setTab(next); setPage("main"); setModal(null); };
   const toast = (message: string) => { setNotice(message); window.setTimeout(() => setNotice(""), 2600); };
