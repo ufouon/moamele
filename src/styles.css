@@ -591,3 +591,27 @@ body{
 @media(prefers-reduced-motion:reduce){
   .nav-glass-indicator,.bottom-nav button,.bottom-nav .nav-icon,.bottom-nav .nav-label{transition:none!important}
 }
+
+
+/* Dock is now edge-anchored to the viewport bottom, not floating over content */
+.app-shell{
+  padding-bottom:calc(104px + env(safe-area-inset-bottom));
+}
+.bottom-nav{
+  position:fixed;
+  z-index:20;
+  left:50%;
+  bottom:0;
+  transform:translateX(-50%);
+  width:min(520px,100%);
+  height:calc(76px + env(safe-area-inset-bottom));
+  padding:7px 8px max(8px,env(safe-area-inset-bottom));
+  border-radius:22px 22px 0 0;
+  border:1px solid rgba(205,232,255,.2);
+  border-bottom:0;
+  box-shadow:0 -8px 28px rgba(0,4,24,.24),inset 0 1px rgba(255,255,255,.2);
+}
+.nav-glass-indicator{
+  top:5px;
+  bottom:calc(5px + env(safe-area-inset-bottom));
+}
