@@ -1,12 +1,12 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Activity, ArrowDownLeft, ArrowLeft, ArrowLeftRight, ArrowUpLeft, BadgeCheck, Bot, ChevronLeft, CircleHelp, Clock3, Copy, CreditCard, Gift, History, House, Info, LogOut, Menu, Plus, ShieldCheck, Sparkles, TrendingDown, TrendingUp, UserRound, Wallet, X } from "lucide-react";
 
 type Tab = "about" | "home" | "bot" | "account";
 type Plan = { id: string; name: string; price: number; daily: string; monthly: string; tone: string; detail: string };
 const plans: Plan[] = [
-  { id: "starter", name: "STARTER", price: 20, daily: "۲–۳٪", monthly: "سناریوی نظری: ۸۱٪ تا ۱۴۳٪", tone: "blue", detail: "پلن پایه برای آشنایی با امکانات ربات." },
-  { id: "pro", name: "PRO", price: 50, daily: "۴–۵٪", monthly: "سناریوی نظری: ۲۲۴٪ تا ۳۳۲٪", tone: "violet", detail: "پلن حرفه‌ای با سطح دسترسی بالاتر." },
-  { id: "elite", name: "ELITE", price: 100, daily: "۸–۱۰٪", monthly: "سناریوی نظری: ۹۰۶٪ تا ۱۶۴۵٪", tone: "gold", detail: "پلن ویژه با امکانات کامل پلتفرم." }
+  { id: "starter", name: "STARTER", price: 20, daily: "۲–۳٪", monthly: "سناریوی نظری: ۲۱٪ تا ۶۳٪", tone: "blue", detail: "پلن پایه برای آشنایی با امکانات ربات." },
+  { id: "pro", name: "PRO", price: 50, daily: "۴–۵٪", monthly: "سناریوی نظری: ۹۹٪ تا ۱۶۷٪", tone: "violet", detail: "پلن حرفه‌ای با سطح دسترسی بالاتر." },
+  { id: "elite", name: "ELITE", price: 100, daily: "۸–۱۰٪", monthly: "سناریوی نظری: ۴۳۰٪ تا ۷۸۳٪", tone: "gold", detail: "پلن ویژه با امکانات کامل پلتفرم." }
 ];
 const testimonials = [
   { name: "مشتری نمونه ۱", text: "تجربه کاربری ساده و دسترسی به اطلاعات حساب برای من مهم بود." },
@@ -24,7 +24,7 @@ export default function App() {
   const [amount, setAmount] = useState("100");
   const [network, setNetwork] = useState("TRON (TRX)");
   const [modal, setModal] = useState<"plan" | "deposit" | "withdraw" | "transfer" | null>(null);
-  const [referralCopied, setReferralCopied] = useState(false);
+  const [referralCopied, setReferralCopied] = useState(false);\n  useEffect(() => { const timer = window.setInterval(() => setTestimonial(i => (i + 1) % testimonials.length), 5000); return () => window.clearInterval(timer); }, []);
 
   const go = (next: Tab) => { setTab(next); setPage("main"); setModal(null); };
   const toast = (message: string) => { setNotice(message); window.setTimeout(() => setNotice(""), 2600); };
@@ -56,7 +56,7 @@ export default function App() {
     </main>
     <BottomNav/>
     {modal && <div className="modal-backdrop" onClick={() => setModal(null)}><div className="modal" onClick={e => e.stopPropagation()}><div className="modal-head"><div><span className="eyebrow">MOAMELE</span><h2>{modal === "plan" ? selected.name : modal === "deposit" ? "شارژ کیف پول" : modal === "withdraw" ? "درخواست برداشت" : "انتقال به کیف پول"}</h2></div><button className="icon-btn" onClick={() => setModal(null)}><X/></button></div>
-      {modal === "plan" && <><div className="modal-price">{money(selected.price)} <span> / اشتراک</span></div><p className="muted">{selected.detail}</p><div className="modal-line"><span>بازدهی هدف روزانه (فرضی)</span><b>{selected.daily}</b></div><div className="modal-line"><span>بازدهی مرکب نظری ۳۰ روزه</span><b>{selected.monthly.replace("سناریوی نظری: ","")}</b></div><div className="risk-note"><ShieldCheck size={17}/><span>این اعداد تضمین سود نیستند؛ عملکرد واقعی ممکن است متفاوت و حتی منفی باشد.</span></div><button className="primary-btn" onClick={() => {setModal(null);setPage("activation")}}>ادامه و مشاهده مراحل <ArrowLeft size={17}/></button></>}
+      {modal === "plan" && <><div className="modal-price">{money(selected.price)} <span> / اشتراک</span></div><p className="muted">{selected.detail}</p><div className="modal-line"><span>بازدهی هدف روزانه (فرضی)</span><b>{selected.daily}</b></div><div className="modal-line"><span>سناریوی نظری ۳۰ روزه با احتساب روزهای مثبت و منفی</span><b>{selected.monthly.replace("سناریوی نظری: ","")}</b></div><div className="risk-note"><ShieldCheck size={17}/><span>این اعداد تضمین سود نیستند؛ عملکرد واقعی ممکن است متفاوت و حتی منفی باشد.</span></div><button className="primary-btn" onClick={() => {setModal(null);setPage("activation")}}>ادامه و مشاهده مراحل <ArrowLeft size={17}/></button></>}
       {(modal === "deposit" || modal === "withdraw" || modal === "transfer") && <><label className="field-label">مبلغ (USD)</label><input className="field" type="number" min="0" value={amount} onChange={e => setAmount(e.target.value)}/><label className="field-label">شبکه / روش</label><select className="field" value={network} onChange={e => setNetwork(e.target.value)}><option>TRON (TRX)</option><option>BNB Smart Chain (BEP20) — USDT</option></select>{modal === "withdraw" && <p className="muted small">حداقل برداشت ۲۰ دلار و حداکثر ۱۰۰۰ دلار (قوانین نمونه).</p>}<button className="primary-btn" onClick={() => {setModal(null);toast("این عملیات در نسخه نمایشی ثبت نمی‌شود؛ اتصال Backend لازم است.")}}>ثبت درخواست (دمو)</button></>}
     </div></div>}
     {notice && <div className="toast"><BadgeCheck size={17}/>{notice}</div>}
