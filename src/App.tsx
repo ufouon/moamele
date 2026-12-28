@@ -117,17 +117,32 @@ export default function App() {
           }
         })(),
         (async () => {
-          const response = await fetch("https://api.coingecko.com/api/v3/global", { cache: "no-store" });
-          if (!response.ok) throw new Error("Global market unavailable");
-          const payload = await response.json();
-          const global = payload?.data;
-          if (global && active) {
-            setMarketOverview({
-              marketCap: Number(global.total_market_cap?.usd) || 0,
-              volume: Number(global.total_volume?.usd) || 0,
-              btcDominance: Number(global.market_cap_percentage?.btc) || 0
-            });
+          let overview: {marketCap:number;volume:number;btcDominance:number} | null = null;
+          try {
+            const response = await fetch("https://api.coingecko.com/api/v3/global", { cache: "no-store" });
+            if (!response.ok) throw new Error("CoinGecko global unavailable");
+            const payload = await response.json();
+            const global = payload?.data;
+            const marketCap = Number(global?.total_market_cap?.usd);
+            const volume = Number(global?.total_volume?.usd);
+            const btcDominance = Number(global?.market_cap_percentage?.btc);
+            if (marketCap > 0 && volume > 0 && btcDominance > 0) {
+              overview = { marketCap, volume, btcDominance };
+            }
+          } catch (primaryError) {
+            console.warn("CoinGecko global failed; trying CoinPaprika", primaryError);
           }
+          if (!overview) {
+            const response = await fetch("https://api.coinpaprika.com/v1/global", { cache: "no-store" });
+            if (!response.ok) throw new Error("CoinPaprika global unavailable");
+            const global = await response.json();
+            const marketCap = Number(global?.market_cap_usd);
+            const volume = Number(global?.volume_24h_usd);
+            const btcDominance = Number(global?.bitcoin_dominance_percentage);
+            if (!(marketCap > 0 && volume > 0 && btcDominance > 0)) throw new Error("Invalid global market data");
+            overview = { marketCap, volume, btcDominance };
+          }
+          if (active && overview) setMarketOverview(overview);
         })(),
         (async () => {
           const response = await fetch("https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=100&page=1&price_change_percentage=24h", { cache: "no-store" });
