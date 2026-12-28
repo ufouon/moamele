@@ -290,7 +290,7 @@ export default function App() {
               </div>
               <div className="home-btc-summary-item is-current">
                 <span>قیمت فعلی</span>
-                <strong dir="ltr">{formatBtcPrice(btcUsd > 0 ? btcUsd : btcWeek[btcWeek.length-1])}</strong>
+                <strong dir="ltr">{formatBtcPrice(btcUsd !== null && btcUsd > 0 ? btcUsd : btcWeek[btcWeek.length-1])}</strong>
               </div>
             </div>
             <div className="home-btc-chart-wrap">
