@@ -17,7 +17,7 @@ const testimonials = [
 function money(n: number) { return "$" + n.toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: 2 }); }
 
 export default function App() {
-  const [tab, setTab] = useState<Tab>("bot");
+  const [tab, setTab] = useState<Tab>("home");
   const [page, setPage] = useState("main");
   const [selected, setSelected] = useState<Plan>(plans[1]);
   const [testimonial, setTestimonial] = useState(0);
