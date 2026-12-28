@@ -114,6 +114,6 @@ export default function App() {
       {(modal === "deposit" || modal === "withdraw" || modal === "transfer") && <><label className="field-label">مبلغ (USD)</label><input className="field" type="number" min="0" value={amount} onChange={e => setAmount(e.target.value)}/><label className="field-label">شبکه / روش</label><select className="field" value={network} onChange={e => setNetwork(e.target.value)}><option>TRON (TRX)</option><option>BNB Smart Chain (BEP20) — USDT</option></select>{modal === "withdraw" && <p className="muted small">حداقل برداشت ۲۰ دلار و حداکثر ۱۰۰۰ دلار (قوانین نمونه).</p>}<button className="primary-btn" onClick={() => {setModal(null);toast("این عملیات در نسخه نمایشی ثبت نمی‌شود؛ اتصال Backend لازم است.")}}>ثبت درخواست (دمو)</button></>}
     </div></div>}
     {notice && <div className="toast"><BadgeCheck size={17}/>{notice}</div>}
-    <footer className="footer-note">MOAMELE © 2026 <span>نسخه اولیه · Demo</span></footer>
+    <footer className="footer-note">MOAMELE © 2027 <span>نسخه اولیه · Demo</span></footer>
   </div>;
 }
