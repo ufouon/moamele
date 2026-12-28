@@ -190,7 +190,7 @@ export default function App() {
 
       {tab === "home" && <section className="home-dashboard">
         <div className="home-datetime"><span>{new Intl.DateTimeFormat("fa-IR-u-ca-persian",{timeZone:"Asia/Tehran",weekday:"long",day:"numeric",month:"long"}).format(homeNow)}</span><span className="home-datetime-separator">•</span><span>{new Intl.DateTimeFormat("fa-IR",{timeZone:"Asia/Tehran",hour:"2-digit",minute:"2-digit",hour12:false}).format(homeNow)}</span></div>
-        <section className="home-welcome"><h1>به پلتفرم معامله خوش اومدی! <span className="welcome-sparkles" aria-hidden="true"><i>✦</i><b>✧</b></span></h1><p>نقطه شروع دسترسی به ابزار معاملاتی هوشمند.</p></section>
+        <section className="home-welcome"><h1>به پلتفرم معامله خوش اومدی <span className="welcome-sparkles" aria-hidden="true"><i>✦</i><b>✧</b></span></h1><p>نقطه شروع دسترسی به ابزار معاملاتی هوشمند.</p></section>
         <div className="home-info-grid">
           <section className="home-info-card home-btc-card">
             <div className="home-info-heading"><TrendingUp size={16}/><span>قیمت بیت‌کوین (BTC)</span></div>
@@ -205,11 +205,15 @@ export default function App() {
         </div>
         <section className="home-market-card">
           <div className="home-section-heading"><div><span className="home-section-kicker">MARKET SENTIMENT</span><h2>شاخص ترس و طمع</h2></div><span className="home-live-dot">LIVE</span></div>
-          <div className="home-sentiment-row">
-            <div className="home-sentiment-gauge" style={{"--sentiment":`${fearGreed?.value ?? 0}%`} as React.CSSProperties}><div><strong>{fearGreed ? fearGreed.value : "—"}</strong><span>از ۱۰۰</span></div></div>
-            <div className="home-sentiment-copy"><b>{fearGreed?.label || "در حال دریافت..."}</b><span>نمایی از احساسات کلی فعالان بازار کریپتو</span></div>
+          <div className="home-sentiment-copy">
+            <div className="home-sentiment-value"><b>{fearGreed?.label || "در حال دریافت..."}</b><strong>{fearGreed ? `${fearGreed.value} / 100` : "—"}</strong></div>
+            <div className="home-sentiment-bar" role="img" aria-label={fearGreed ? `شاخص ترس و طمع: ${fearGreed.value} از ۱۰۰` : "شاخص ترس و طمع در حال دریافت"}>
+              <span style={{width:`${fearGreed?.value ?? 0}%`}} />
+              <i style={{left:`${fearGreed?.value ?? 0}%`}} />
+            </div>
+            <span>{!fearGreed ? "در حال دریافت اطلاعات شاخص..." : fearGreed.value <= 24 ? "ترس شدید؛ نگرانی و فشار فروش در بازار بالاست و معامله‌گران محتاط‌تر عمل می‌کنند." : fearGreed.value <= 44 ? "ترس؛ فضای بازار محتاطانه است و تمایل به ریسک‌پذیری کاهش یافته." : fearGreed.value <= 55 ? "خنثی؛ احساسات بازار متعادل است و نشانه غالبی از ترس یا طمع دیده نمی‌شود." : fearGreed.value <= 74 ? "طمع؛ خوش‌بینی و تمایل به خرید بیشتر شده و ریسک‌پذیری افزایش یافته است." : "طمع شدید؛ هیجان و خوش‌بینی در بازار بسیار بالاست و احتمال تصمیم‌های شتاب‌زده بیشتر می‌شود."}</span>
           </div>
-          <div className="home-sentiment-scale"><span>ترس</span><span>خنثی</span><span>طمع</span></div>
+          <div className="home-sentiment-scale"><span>Extreme Fear</span><span>Neutral</span><span>Extreme Greed</span></div>
         </section>
         <section className="home-market-card">
           <div className="home-section-heading"><div><span className="home-section-kicker">TOP MOVERS · 24H</span><h2>برترین تغییرات بازار</h2></div></div>
@@ -230,7 +234,7 @@ export default function App() {
             <div><span>حجم معاملات ۲۴ ساعته</span><strong>{marketOverview ? "$"+(marketOverview.volume/1e9).toFixed(1)+"B" : "—"}</strong></div>
             <div><span>دامیننس بیت‌کوین</span><strong>{marketOverview ? marketOverview.btcDominance.toFixed(1)+"٪" : "—"}</strong></div>
           </div>
-          <p className="home-market-footnote">نمای کلی بازار رمزارزها · منبع: CoinGecko</p>
+          <p className="home-market-footnote">نمای کلی بازار رمزارزها</p>
         </section>
       </section>}
 
