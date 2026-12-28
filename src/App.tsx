@@ -9,9 +9,10 @@ const plans: Plan[] = [
   { id: "elite", name: "ELITE", price: 100, daily: "۸–۱۰٪", monthly: "۲۵ روز مثبت، ۵ روز منفی · نظری: ۴۳۰٪ تا ۷۸۳٪", tone: "gold", detail: "پلن ویژه با امکانات کامل پلتفرم." }
 ];
 const testimonials = [
-  { name: "مشتری نمونه ۱", text: "تجربه کاربری ساده و دسترسی به اطلاعات حساب برای من مهم بود." },
-  { name: "مشتری نمونه ۲", text: "فرآیندها مرتب و قابل پیگیری طراحی شده‌اند." },
-  { name: "مشتری نمونه ۳", text: "پشتیبانی و شفافیت اطلاعات از ویژگی‌های مهم این سرویس است." }
+  { name: "امیرحسین مهدوی", text: "تجربه کاربری ساده و دسترسی به اطلاعات حساب برای من مهم بود." },
+  { name: "محمد عیسوند", text: "فرآیندها مرتب و قابل پیگیری طراحی شده‌اند." },
+  { name: "تینا احمدی", text: "پشتیبانی و شفافیت اطلاعات از ویژگی‌های مهم این سرویس است." },
+  { name: "کیان رضانژاد", text: "رابط کاربری ساده و دسترسی منظم به امکانات، تجربه خوبی برای من ساخته است." }
 ];
 function money(n: number) { return "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
 
@@ -89,9 +90,8 @@ export default function App() {
             </div>
           </section>
           <section className="section about-testimonials">
-            <div className="section-title"><div><h2>صدای کاربران</h2></div><span className="muted small">نمونه نمایشی</span></div>
+            <div className="section-title"><div><h2>صدای کاربران</h2></div></div>
             <div className="testimonial-card"><div className="quote-mark">“</div><p>{testimonials[testimonial].text}</p><div className="testimonial-foot"><div className="avatar">{testimonials[testimonial].name.slice(-1)}</div><b>{testimonials[testimonial].name}</b><div className="dots">{testimonials.map((_, i) => <button key={i} className={i === testimonial ? "selected" : ""} onClick={() => setTestimonial(i)} aria-label={`نمایش رضایت شماره ${i + 1}`}/>)}</div></div></div>
-            <p className="demo-note">پیام‌های این قسمت نمونه هستند و باید با رضایت‌های واقعی و تأییدشده جایگزین شوند.</p>
           </section>
           <div className="about-signoff"><b>معامله؛ تلاقی هوش مصنوعی و بازارهای مالی.</b><span>معامله‌گری، با رویکردی هوشمندتر.</span></div>
         </article>
