@@ -384,8 +384,8 @@ export default function App() {
         <div className="transaction-intro"><span className="transaction-intro-icon">{modal === "deposit" ? <Plus size={19}/> : <ArrowUpLeft size={19}/>}</span><div><b>{modal === "deposit" ? "افزایش موجودی کیف پول" : "انتقال وجه از کیف پول"}</b><p>{modal === "deposit" ? "مبلغ شارژ و شبکه انتقال را مشخص کن." : "مبلغ برداشت و شبکه مقصد را وارد کن."}</p></div></div>
         <div className="transaction-amount-label"><label className="field-label" htmlFor="transaction-amount">مبلغ</label><span>USD</span></div>
         <div className="transaction-amount-wrap"><span>$</span><input id="transaction-amount" className="field transaction-amount" type="number" min="0" step="0.01" value={amount} onChange={e => setAmount(e.target.value)} placeholder="0.00"/></div><div className="amount-presets" aria-label="مبالغ پیشنهادی">{[100,250,500,1000].map(value => <button type="button" className={Number(amount)===value?"selected":""} onClick={() => setAmount(String(value))} key={value}>${value}</button>)}</div>
-        <label className="field-label" htmlFor="transaction-network">شبکه انتقال</label>
-        <select id="transaction-network" className="field transaction-select" value={network} onChange={e => setNetwork(e.target.value)}><option>BNB Smart Chain (BEP20) — USDT</option></select>
+        <label className="field-label">شبکه انتقال</label>
+        <div className="field transaction-select transaction-network-display" aria-label="BNB Smart Chain (BEP20) — USDT">BNB Smart Chain (BEP20) — USDT</div>
         <div className="transaction-summary"><span>نوع درخواست</span><b>{modal === "deposit" ? "شارژ کیف پول" : "برداشت از کیف پول"}</b><span>مبلغ</span><b>{amount && Number(amount)>0 ? money(Number(amount)) : "—"}</b></div>
         {modal === "withdraw" && <p className="transaction-hint"><ShieldCheck size={15}/> حداقل برداشت ۲۰ دلار و حداکثر ۱۰۰۰ دلار</p>}
         <button className="primary-btn transaction-submit" onClick={() => {setModal(null);toast("این عملیات در نسخه نمایشی ثبت نمی‌شود؛ اتصال Backend لازم است.")}}>{modal === "deposit" ? "ادامه شارژ کیف پول" : "ثبت درخواست برداشت"} <ArrowLeft size={17}/></button>
