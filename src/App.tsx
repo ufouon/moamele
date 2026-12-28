@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Bell, ArrowDownLeft, ArrowLeft, ArrowLeftRight, ArrowUpLeft, BadgeCheck, Bot, ChevronLeft, CircleHelp, Clock3, Copy, CreditCard, Gift, History, House, Info, LogOut, Menu, Plus, ShieldCheck, Sparkles, TrendingDown, TrendingUp, UserRound, Wallet, X } from "lucide-react";
+import { Bell, CalendarDays, DollarSign, ArrowDownLeft, ArrowLeft, ArrowLeftRight, ArrowUpLeft, BadgeCheck, Bot, ChevronLeft, CircleHelp, Clock3, Copy, CreditCard, Gift, History, House, Info, LogOut, Menu, Plus, ShieldCheck, Sparkles, TrendingDown, TrendingUp, UserRound, Wallet, X } from "lucide-react";
 
 type Tab = "about" | "home" | "bot" | "account";
 type Plan = { id: string; name: string; price: number; daily: string; monthly: string; tone: string; detail: string };
@@ -22,12 +22,43 @@ export default function App() {
   const [selected, setSelected] = useState<Plan>(plans[1]);
   const [testimonial, setTestimonial] = useState(0);
   const [testimonialTouchX, setTestimonialTouchX] = useState<number | null>(null);
+  const [homeNow, setHomeNow] = useState(() => new Date());
+  const [usdToman, setUsdToman] = useState<number | null>(null);
+  const [usdUpdatedAt, setUsdUpdatedAt] = useState<string>("");
+  const [usdLoading, setUsdLoading] = useState(false);
   const [notice, setNotice] = useState("");
   const [amount, setAmount] = useState("100");
   const [network, setNetwork] = useState("TRON (TRX)");
   const [modal, setModal] = useState<"plan" | "deposit" | "withdraw" | "transfer" | null>(null);
   const [referralCopied, setReferralCopied] = useState(false);
   useEffect(() => { const timer = window.setInterval(() => setTestimonial(i => (i + 1) % testimonials.length), 5000); return () => window.clearInterval(timer); }, []);
+  useEffect(() => {
+    const clock = window.setInterval(() => setHomeNow(new Date()), 1000);
+    return () => window.clearInterval(clock);
+  }, []);
+  useEffect(() => {
+    let active = true;
+    const loadUsd = async () => {
+      try {
+        setUsdLoading(true);
+        const response = await fetch("https://nerkhara.com/api/v1/latest/usd.json", { cache: "no-store" });
+        if (!response.ok) throw new Error("USD rate unavailable");
+        const payload = await response.json();
+        const item = payload.item;
+        if (active && item && Number.isFinite(Number(item.price))) {
+          setUsdToman(Number(item.price));
+          setUsdUpdatedAt(item.updated_utc || payload.generated_utc || "");
+        }
+      } catch {
+        // Keep the last successful quote visible if the network temporarily fails.
+      } finally {
+        if (active) setUsdLoading(false);
+      }
+    };
+    loadUsd();
+    const refresh = window.setInterval(loadUsd, 60_000);
+    return () => { active = false; window.clearInterval(refresh); };
+  }, []);
 
   const go = (next: Tab) => { setTab(next); setPage("main"); setModal(null); };
   const toast = (message: string) => { setNotice(message); window.setTimeout(() => setNotice(""), 2600); };
@@ -100,7 +131,22 @@ export default function App() {
         </article>
       </>}
 
-      {tab === "home" && <section className="empty-home"><div className="empty-icon"><House size={30}/></div><span className="eyebrow">MOAMELE HOME</span><h1>به‌زودی</h1><p>صفحه اصلی در حال طراحی است. امکانات این بخش در مرحله بعدی مشخص می‌شوند.</p><div className="coming-line"><span/></div></section>}
+      {tab === "home" && <section className="home-dashboard">
+        <section className="home-welcome"><span className="eyebrow">MOAMELE HOME</span><h1>خوش اومدی به معامله <span>✦</span></h1><p>اینجا نقطه شروع تو برای دسترسی به ابزارهای معاملاتی هوشمنده.</p></section>
+        <div className="home-info-grid">
+          <section className="home-info-card home-clock-card">
+            <div className="home-info-heading"><CalendarDays size={17}/><span>تاریخ و ساعت</span></div>
+            <strong className="home-date">{new Intl.DateTimeFormat("fa-IR-u-ca-persian",{timeZone:"Asia/Tehran",day:"numeric",month:"long",year:"numeric"}).format(homeNow)}</strong>
+            <div className="home-time"><Clock3 size={15}/>{new Intl.DateTimeFormat("fa-IR",{timeZone:"Asia/Tehran",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).format(homeNow)}</div>
+          </section>
+          <section className="home-info-card home-dollar-card">
+            <div className="home-info-heading"><DollarSign size={17}/><span>قیمت دلار آزاد</span></div>
+            <strong className="home-dollar">{usdToman === null ? "در حال دریافت..." : usdToman.toLocaleString("fa-IR")}</strong>
+            <span className="home-currency-unit">تومان</span>
+            <span className="home-rate-update">{usdLoading ? "در حال به‌روزرسانی" : usdUpdatedAt ? "آخرین نرخ دریافتی" : "اتصال به منبع نرخ..."}</span>
+          </section>
+        </div>
+      </section>}
 
       {tab === "bot" && <>{page === "main" && <><section className="hero-card bot-hero"><div className="hero-top"><span className="live-pill"><i/> PLATFORM</span><span className="hero-code">01 / BOT</span></div><div className="bot-symbol"><Bot size={34}/></div><h1>ربات معاملاتی<br/><em>MOAMELE</em></h1><p>معرفی سرویس، مشاهده پلن‌ها و آغاز فرآیند راه‌اندازی حساب در یک مسیر یکپارچه.</p><div className="hero-stats"><div><b>03</b><span>پلن اشتراک</span></div><div><b>24/7</b><span>دسترسی پلتفرم</span></div><div><b>01</b><span>حساب کاربری</span></div></div></section><section className="section"><div className="section-title"><div><span className="eyebrow">SUBSCRIPTIONS</span><h2>پلن موردنظر را انتخاب کن</h2></div><span className="muted small">۳ پلن</span></div><div className="plan-list">{plans.map((p, i) => <button key={p.id} className={"plan-card " + p.tone} onClick={() => openPlan(p)}><div className="plan-index">0{i + 1}</div><div className="plan-info"><b>{p.name}</b><span>{p.detail}</span><small>بازدهی هدف روزانه اعلام‌شده: {p.daily}</small><small className="monthly">{p.monthly} · محاسبه نظری ۳۰ روزه</small></div><div className="plan-price"><strong>{money(p.price)}</strong><ChevronLeft size={18}/></div></button>)}</div><div className="risk-note"><ShieldCheck size={17}/><span>درصدهای نمایش‌داده‌شده، فرض‌های محاسباتی هستند و بازدهی واقعی یا تضمین‌شده محسوب نمی‌شوند. معاملات رمزارزی ممکن است به زیان منجر شوند.</span></div></section></>}
         {page === "subscriptions" && <><Back title="انتخاب اشتراک"/><div className="page-intro"><span className="eyebrow">CHOOSE YOUR PLAN</span><h1>پلن اشتراک</h1><p>جزئیات هر پلن را بررسی کن. شرایط نهایی پیش از پرداخت نمایش داده خواهد شد.</p></div><div className="plan-list">{plans.map(p => <button key={p.id} className={"plan-card " + p.tone} onClick={() => openPlan(p)}><div className="plan-index">✦</div><div className="plan-info"><b>{p.name}</b><span>{p.detail}</span><small>هدف روزانه: {p.daily}</small><small className="monthly">{p.monthly}</small></div><div className="plan-price"><strong>{money(p.price)}</strong><ChevronLeft size={18}/></div></button>)}</div></>}
