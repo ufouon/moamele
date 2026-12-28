@@ -149,7 +149,7 @@ export default function App() {
   const marketPulse = (() => {
     if (!fearGreed || btcChange24h === null) return null;
     const score = (fearGreed.value - 50) * 0.55 + Math.max(-10,Math.min(10,btcChange24h)) * 4;
-    return score > 8 ? {label:"تمایل صعودی",tone:"positive",detail:"ترکیب شاخص احساسات و تغییرات ۲۴ ساعته، فعلاً به نفع خریداران است."} : score < -8 ? {label:"تمایل نزولی",tone:"negative",detail:"ترکیب شاخص احساسات و تغییرات ۲۴ ساعته، فعلاً فشار بیشتری از سمت فروشندگان نشان می‌دهد."} : {label:"وضعیت خنثی",tone:"neutral",detail:"داده‌های فعلی جهت غالب و قدرتمندی را در بازار نشان نمی‌دهند."};
+    return score > 8 ? {label:"تمایل صعودی",tone:"positive",detail:"ترکیب شاخص ترس و طمع و تغییرات ۲۴ ساعته، فعلاً به نفع خریداران است."} : score < -8 ? {label:"تمایل نزولی",tone:"negative",detail:"ترکیب شاخص ترس و طمع و تغییرات ۲۴ ساعته، فعلاً فشار بیشتری از سمت فروشندگان نشان می‌دهد."} : {label:"وضعیت خنثی",tone:"neutral",detail:"داده‌های فعلی جهت غالب و قدرتمندی را در بازار نشان نمی‌دهند."};
   })();
   const go = (next: Tab) => { setTab(next); setPage("main"); setModal(null); };
   const toast = (message: string) => { setNotice(message); window.setTimeout(() => setNotice(""), 2600); };
@@ -262,14 +262,14 @@ export default function App() {
           <p className="home-market-footnote">تغییرات قیمت در ۲۴ ساعت گذشته · داده‌ها ممکن است با تأخیر به‌روزرسانی شوند.</p>
         </section>
         <section className="home-market-card home-btc-chart-card">
-          <div className="home-section-heading"><div><span className="home-section-kicker">BITCOIN · 7 DAYS</span><h2>روند هفتگی بیت‌کوین</h2></div><span className={btcChange24h === null ? "home-chart-change" : btcChange24h >= 0 ? "home-chart-change positive" : "home-chart-change negative"}>{btcChange24h === null ? "—" : `${btcChange24h >= 0 ? "+" : ""}${btcChange24h.toFixed(2)}٪ · ۲۴ساعت`}</span></div>
+          <div className="home-section-heading"><div><span className="home-section-kicker">BITCOIN · 7 DAYS</span><h2>روند هفتگی بیت‌کوین</h2></div><span className={btcChange24h === null ? "home-chart-change" : btcChange24h >= 0 ? "home-chart-change positive" : "home-chart-change negative"}>{btcChange24h === null ? "—" : `${btcChange24h >= 0 ? "+" : ""}${btcChange24h.toFixed(2)}٪ · ۲۴ ساعت`}</span></div>
           {btcChartPoints ? <div className="home-btc-chart"><svg viewBox="0 0 320 110" role="img" aria-label="نمودار روند هفت روزه قیمت بیت‌کوین"><defs><linearGradient id="btcChartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stopColor="#58c9ff" stopOpacity=".28"/><stop offset="100%" stopColor="#58c9ff" stopOpacity="0"/></linearGradient></defs><polygon points={`0,110 ${btcChartPoints} 320,110`} fill="url(#btcChartFill)"/><polyline points={btcChartPoints} fill="none" stroke="#63d5ff" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/></svg></div> : <div className="home-chart-empty">در حال دریافت نمودار قیمت...</div>}
           <div className="home-chart-axis"><span>۷ روز قبل</span><span>اکنون</span></div>
-          <p className="home-market-footnote">منبع: داده‌های عمومی بازار Binance · بازه زمانی ۴ ساعته</p>
+          <p className="home-market-footnote">تایم فریم ۴ ساعته</p>
         </section>
         <section className="home-market-card home-pulse-card">
-          <div className="home-section-heading"><div><span className="home-section-kicker">MARKET PULSE</span><h2>نبض بازار</h2></div><span className="home-live-dot">AUTO</span></div>
-          {marketPulse ? <><div className={`home-pulse-status ${marketPulse.tone}`}><i/>{marketPulse.label}</div><p className="home-pulse-detail">{marketPulse.detail}</p><p className="home-market-footnote">برآورد خودکار بر پایه شاخص ترس و طمع و تغییرات ۲۴ ساعته بیت‌کوین و ارزش کل بازار؛ این شاخص سیگنال خرید یا فروش نیست.</p></> : <div className="home-chart-empty">برای محاسبه نبض بازار، داده‌های رایگان در حال دریافت هستند...</div>}
+          <div className="home-section-heading"><div><span className="home-section-kicker">MARKET PULSE</span><h2>نبض بازار</h2></div></div>
+          {marketPulse ? <><div className={`home-pulse-status ${marketPulse.tone}`}><i/>{marketPulse.label}</div><p className="home-pulse-detail">{marketPulse.detail}</p><p className="home-market-footnote">برآورد خودکار بر پایه شاخص ترس و طمع و تغییرات ۲۴ ساعته بیت‌کوین.</p></> : <div className="home-chart-empty">برای محاسبه نبض بازار، داده‌های رایگان در حال دریافت هستند...</div>}
         </section>
         <section className="home-market-card">
           <div className="home-section-heading"><div><span className="home-section-kicker">GLOBAL MARKET</span><h2>وضعیت کلی بازار</h2></div></div>
