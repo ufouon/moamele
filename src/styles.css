@@ -1620,3 +1620,40 @@ body{
   flex-direction:row-reverse;
   justify-content:flex-end;
 }
+
+
+/* Compact bot hero card and inline bot icon */
+.bot-hero{
+  padding:18px 20px 17px;
+}
+.bot-hero .bot-title-row{
+  display:flex;
+  align-items:center;
+  gap:13px;
+  direction:rtl;
+  margin:15px 0 9px;
+}
+.bot-hero .bot-symbol{
+  width:54px;
+  height:54px;
+  flex:none;
+  margin:0;
+  border-radius:16px;
+}
+.bot-hero .bot-title-row h1{
+  min-width:0;
+  margin:0;
+  font-size:clamp(23px,6vw,28px);
+  line-height:1.38;
+}
+.bot-hero>p{
+  max-width:none;
+  font-size:11px;
+  line-height:1.85;
+}
+@media(max-width:380px){
+  .bot-hero{padding:16px}
+  .bot-hero .bot-title-row{gap:10px}
+  .bot-hero .bot-symbol{width:48px;height:48px}
+  .bot-hero .bot-title-row h1{font-size:22px}
+}
