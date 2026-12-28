@@ -2614,3 +2614,300 @@ body{
   margin-top:0 !important;
   padding-top:0 !important;
 }
+
+
+/* Shared premium glass-and-neon theme for Home, About, Bot and Account screens.
+   Visual-only overrides: no content, data, or interaction changes. */
+.home-dashboard,
+.about-content,
+.account-heading,
+.bot-subscription-section{
+  position:relative;
+  isolation:isolate;
+}
+.home-dashboard:before,
+.about-content:before,
+.bot-subscription-section:before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0 -18px;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse at 88% 8%,rgba(0,164,255,.105),transparent 30%),
+    radial-gradient(ellipse at 8% 52%,rgba(0,222,245,.055),transparent 32%),
+    radial-gradient(ellipse at 70% 92%,rgba(38,93,255,.075),transparent 34%);
+  filter:blur(15px);
+}
+.home-welcome,
+.about-hero,
+.bot-hero,
+.wallet-card,
+.subscription-card,
+.home-market-card,
+.home-info-card,
+.about-block,
+.history-empty-card,
+.testimonial-card{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  border:1px solid rgba(86,174,255,.38);
+  background:
+    radial-gradient(ellipse at 88% 0%,rgba(31,151,255,.17),transparent 43%),
+    linear-gradient(132deg,rgba(13,51,111,.96),rgba(6,25,69,.98) 72%,rgba(4,17,51,.99));
+  box-shadow:
+    inset 0 1px rgba(255,255,255,.09),
+    inset 0 -18px 34px rgba(0,8,35,.10),
+    0 12px 30px rgba(0,7,32,.20),
+    0 0 22px rgba(0,128,255,.075);
+}
+.home-welcome:before,
+.about-hero:before,
+.bot-hero:before,
+.wallet-card:before,
+.subscription-card:before,
+.home-market-card:before,
+.home-info-card:before,
+.about-block:before,
+.history-empty-card:before,
+.testimonial-card:before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  width:170px;
+  height:170px;
+  right:-72px;
+  top:-122px;
+  border:1px solid rgba(104,218,255,.16);
+  border-radius:50%;
+  box-shadow:0 0 0 17px rgba(76,188,255,.035),0 0 0 35px rgba(76,188,255,.022);
+  pointer-events:none;
+}
+.home-welcome{
+  border-radius:23px;
+  background:
+    radial-gradient(ellipse at 12% 100%,rgba(0,210,245,.10),transparent 42%),
+    linear-gradient(135deg,#0d367b 0%,#08245e 58%,#061943 100%);
+  box-shadow:inset 0 1px rgba(255,255,255,.12),0 14px 32px rgba(0,7,32,.24),0 0 25px rgba(0,132,255,.12);
+}
+.home-welcome h1{
+  color:#f3f9ff;
+  text-shadow:0 5px 22px rgba(0,0,0,.24),0 0 20px rgba(61,164,255,.12);
+}
+.home-welcome p{color:#b4c9eb}
+.welcome-sparkles i,.welcome-sparkles b{
+  color:#43dff5;
+  text-shadow:0 0 13px rgba(0,220,255,.65);
+}
+.home-info-grid{gap:10px}
+.home-info-card{
+  border-radius:19px;
+  padding:15px;
+  background:
+    radial-gradient(ellipse at 92% 0%,rgba(0,168,255,.15),transparent 48%),
+    linear-gradient(145deg,#102f6c,#071c4b 78%);
+}
+.home-info-heading{
+  color:#8cecff;
+}
+.home-info-heading svg{color:#50dfff;filter:drop-shadow(0 0 6px rgba(0,210,255,.3))}
+.home-dollar{
+  color:#f2f8ff;
+  text-shadow:0 0 18px rgba(70,190,255,.18);
+}
+.home-currency-unit{color:#9db8e4}
+.home-market-card{
+  border-radius:23px;
+  padding:19px;
+  background:
+    radial-gradient(ellipse at 90% 0%,rgba(0,166,255,.17),transparent 44%),
+    linear-gradient(145deg,#102e68,#071b4b 78%);
+}
+.home-section-heading h2{
+  color:#f0f7ff;
+  text-shadow:0 4px 16px rgba(0,0,0,.2);
+}
+.home-section-kicker{color:#62d8ff;letter-spacing:1.55px}
+.home-live-dot{color:#75f0d0}
+.home-sentiment-value b{color:#78eaff}
+.home-sentiment-value strong{color:#d9ecff}
+.home-sentiment-copy>span{color:#afc5e8}
+.home-sentiment-scale{color:#829fc9}
+.home-market-card .home-sentiment-bar{
+  box-shadow:0 0 14px rgba(0,205,255,.12),inset 0 1px rgba(255,255,255,.2);
+}
+.home-market-card .home-sentiment-bar i{
+  box-shadow:0 0 0 4px rgba(0,213,255,.18),0 0 13px rgba(0,220,255,.55);
+}
+.home-market-card .home-movers-row,
+.home-market-card .home-global-grid>div{
+  border-color:rgba(105,174,255,.16);
+}
+.home-market-card .home-global-grid>div{
+  background:rgba(5,25,67,.35);
+  border-radius:12px;
+}
+.home-market-card .home-global-grid strong{color:#eaf7ff}
+.home-market-footnote{color:#83a6d7}
+.about-hero{
+  border-radius:25px;
+  background:
+    radial-gradient(ellipse at 5% 90%,rgba(0,218,245,.10),transparent 40%),
+    linear-gradient(135deg,#0e3479,#08245d 60%,#061942);
+}
+.about-hero .eyebrow{color:#68ddff}
+.about-hero h1{color:#f3f8ff;text-shadow:0 5px 22px rgba(0,0,0,.22)}
+.about-hero p{color:#b5cbed}
+.hero-orbit{
+  border-color:rgba(76,196,255,.25);
+  box-shadow:0 0 0 17px rgba(0,180,255,.045),0 0 0 34px rgba(0,180,255,.025),0 0 32px rgba(0,151,255,.12);
+}
+.orbit-core{
+  border:1px solid rgba(105,222,255,.48);
+  background:linear-gradient(145deg,#1266b7,#082d72);
+  box-shadow:inset 0 1px rgba(255,255,255,.18),0 0 22px rgba(0,187,255,.22);
+}
+.about-block{
+  margin-top:14px;
+  padding:18px;
+  border-radius:20px;
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(24,128,231,.12),transparent 42%),
+    linear-gradient(145deg,#0c2b65,#071a47 78%);
+}
+.about-block h2{color:#f0f7ff}
+.about-block p{color:#afc4e6;line-height:2.05}
+.value-card{
+  border:1px solid rgba(91,174,255,.22);
+  border-radius:13px;
+  background:linear-gradient(145deg,rgba(19,66,128,.55),rgba(5,24,64,.72));
+  box-shadow:inset 0 1px rgba(255,255,255,.05);
+}
+.value-card b{color:#80e7ff}
+.value-card span{color:#a7bee4}
+.testimonial-card{
+  border-radius:18px;
+  background:linear-gradient(140deg,#10336e,#071a48);
+}
+.testimonial-card p{color:#dcecff}
+.testimonial-foot b{color:#d7eaff}
+.avatar{
+  border:1px solid rgba(94,205,255,.35);
+  background:linear-gradient(145deg,#0c65ad,#09275e);
+}
+.about-signoff{
+  border-top:1px solid rgba(83,171,255,.2);
+  color:#91b3df;
+}
+.bot-hero{
+  border-radius:25px;
+  background:
+    radial-gradient(ellipse at 12% 100%,rgba(0,218,245,.09),transparent 42%),
+    linear-gradient(135deg,#0d3478,#08245d 60%,#061941);
+}
+.bot-hero .bot-symbol{
+  border:1px solid rgba(104,217,255,.48);
+  background:linear-gradient(145deg,#1266b7,#082c70);
+  box-shadow:inset 0 1px rgba(255,255,255,.18),0 0 25px rgba(0,170,255,.22);
+}
+.bot-hero h1{color:#f2f8ff}
+.bot-hero h1 em{color:#56d9ff}
+.bot-hero p{color:#b4c9e9}
+.bot-subscription-section .section-title h2,
+.transaction-history-section .section-title h2{color:#eff7ff}
+.subscription-card{
+  border-radius:20px;
+  padding:17px;
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(0,169,255,.16),transparent 45%),
+    linear-gradient(145deg,#0d2d69,#071a48 80%);
+}
+.subscription-card-top b{color:#edf7ff}
+.subscription-card-top span{color:#a7c0e5}
+.subscription-icon{
+  border:1px solid rgba(85,207,255,.3);
+  background:linear-gradient(145deg,#104f96,#08265e);
+  color:#70e8ff;
+  box-shadow:0 0 16px rgba(0,157,255,.12);
+}
+.subscription-details{
+  border-color:rgba(111,178,255,.18);
+}
+.subscription-details>div span{color:#91acd5}
+.subscription-details>div b{color:#e8f6ff}
+.subscription-card .outline-wide{
+  border-color:rgba(70,191,255,.42);
+  background:linear-gradient(110deg,rgba(12,75,157,.6),rgba(5,38,95,.7));
+  box-shadow:inset 0 1px rgba(255,255,255,.08),0 0 14px rgba(0,143,255,.10);
+}
+.account-heading h1{color:#f3f8ff;text-shadow:0 5px 20px rgba(0,0,0,.2)}
+.account-heading .eyebrow{color:#64d9ff}
+.profile-avatar{
+  border:1px solid rgba(103,218,255,.45);
+  background:linear-gradient(145deg,#1264b5,#08265f);
+  box-shadow:inset 0 1px rgba(255,255,255,.15),0 0 22px rgba(0,157,255,.17);
+}
+.wallet-card{
+  border-radius:23px;
+  background:
+    radial-gradient(ellipse at 95% 0%,rgba(0,179,255,.18),transparent 45%),
+    linear-gradient(135deg,#103878,#082458 65%,#06183f);
+  box-shadow:inset 0 1px rgba(255,255,255,.12),0 16px 36px rgba(0,5,28,.25),0 0 23px rgba(0,136,255,.09);
+}
+.wallet-top{color:#e0f3ff}
+.wallet-secure{
+  display:grid;
+  place-items:center;
+  width:32px;
+  height:32px;
+  border:1px solid rgba(94,204,255,.22);
+  border-radius:10px;
+  color:#65e4ff;
+  background:rgba(0,135,220,.13);
+}
+.wallet-balance-row .balance-label{color:#a8c1e7}
+.wallet-total{color:#f4faff;text-shadow:0 0 20px rgba(67,181,255,.2)}
+.wallet-actions button{
+  border-radius:13px;
+  min-height:43px;
+  border-color:rgba(99,183,255,.35);
+  background:linear-gradient(145deg,rgba(19,64,126,.65),rgba(6,31,76,.75));
+}
+.wallet-actions button:first-child{
+  background:linear-gradient(105deg,#0872e8,#00aeca);
+  border-color:rgba(83,220,255,.6);
+  box-shadow:0 7px 20px rgba(0,143,255,.2),inset 0 1px rgba(255,255,255,.2);
+}
+.transaction-history-section .section-title>svg{color:#61dfff}
+.history-filter button{
+  border-color:rgba(87,165,255,.22);
+  background:linear-gradient(145deg,rgba(13,42,91,.65),rgba(5,24,62,.75));
+  color:#9bb5df;
+}
+.history-filter button.active{
+  border-color:rgba(70,206,255,.58);
+  color:#dffaff;
+  background:linear-gradient(110deg,#0b5bb1,#087eaa);
+  box-shadow:0 0 15px rgba(0,170,255,.17),inset 0 1px rgba(255,255,255,.14);
+}
+.history-empty-card{
+  border-radius:20px;
+  background:linear-gradient(145deg,#0c2a63,#061942);
+}
+.history-empty-card b{color:#e8f5ff}
+.history-empty-card p{color:#9eb7df}
+.history-empty-icon{
+  border:1px solid rgba(89,200,255,.32);
+  background:linear-gradient(145deg,#104b91,#08245a);
+  color:#68e4ff;
+}
+.withdraw-history-card,
+.deposit-review-card,
+.transaction-form,
+.ref-card{
+  border-color:rgba(89,171,255,.27);
+  background:linear-gradient(145deg,#0d2b63,#061941);
+  box-shadow:inset 0 1px rgba(255,255,255,.06),0 9px 24px rgba(0,5,28,.16);
+}
+.section-title .eyebrow{color:#62d8ff}
