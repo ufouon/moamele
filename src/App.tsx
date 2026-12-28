@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Bell, CalendarDays, DollarSign, ArrowDownLeft, ArrowLeft, ArrowLeftRight, ArrowUpLeft, BadgeCheck, Bot, ChevronLeft, CircleHelp, Clock3, Copy, CreditCard, Gift, History, House, Info, LogOut, Menu, Plus, ShieldCheck, Sparkles, TrendingDown, TrendingUp, UserRound, Wallet, X } from "lucide-react";
+import { Bell, CalendarDays, DollarSign, ArrowDownLeft, ArrowLeft, ArrowLeftRight, ArrowUpLeft, BadgeCheck, Bot, ChevronLeft, CircleHelp, Clock3, Copy, CreditCard, Gift, History, House, Info, LogOut, Link2, Menu, Plus, ShieldCheck, Sparkles, TrendingDown, TrendingUp, UserRound, Wallet, X } from "lucide-react";
 
 type Tab = "about" | "home" | "bot" | "account";
 type Plan = { id: string; name: string; price: number; daily: string; monthly: string; tone: string; detail: string };
