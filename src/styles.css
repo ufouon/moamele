@@ -1529,3 +1529,82 @@ body{
 .withdraw-detail-row>span{font-size:10px;color:#91aac6}
 .withdraw-detail-row>b{font-size:12px;color:#e4f3ff}
 .withdraw-detail-row .withdraw-detail-address{direction:ltr;text-align:left;overflow-wrap:anywhere;user-select:text}
+
+
+/* Withdrawal balance validation and persistent request controls */
+.withdraw-insufficient-error{
+  margin:7px 2px 0;
+  color:#ff858b;
+  font-size:11px;
+  line-height:1.7;
+  text-align:right;
+}
+.withdraw-submit-btn:disabled{
+  cursor:not-allowed;
+  color:#aab5c5!important;
+  background:linear-gradient(110deg,#596579,#687487)!important;
+  border-color:#758196!important;
+  box-shadow:none!important;
+  opacity:.72;
+  filter:grayscale(.55);
+}
+.withdraw-history-list{display:flex;flex-direction:column;gap:11px}
+.withdraw-history-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+.withdraw-cancel-btn{
+  border:1px solid rgba(255,124,134,.25);
+  border-radius:10px;
+  padding:8px 10px;
+  background:rgba(255,124,134,.09);
+  color:#ff929a;
+  font:inherit;
+  font-size:10px;
+}
+.withdraw-history-status.status-cancelled{
+  color:#ff929a!important;
+  background:rgba(255,124,134,.10);
+  border-color:rgba(255,124,134,.22);
+}
+.withdraw-history-status.status-approved{
+  color:#55d69a!important;
+  background:rgba(85,214,154,.10);
+  border-color:rgba(85,214,154,.22);
+}
+.withdraw-history-status.status-rejected{
+  color:#ff7c86!important;
+  background:rgba(255,124,134,.10);
+  border-color:rgba(255,124,134,.22);
+}
+.withdraw-confirm-modal{
+  width:min(100%,390px);
+  padding:22px 18px 18px;
+  border:1px solid rgba(133,190,242,.24);
+  border-radius:20px;
+  background:linear-gradient(145deg,#142e55,#091b3a);
+  box-shadow:0 20px 60px rgba(0,0,0,.4);
+  text-align:center;
+}
+.withdraw-confirm-modal>b{
+  display:block;
+  color:#edf6ff;
+  font-size:14px;
+  line-height:1.9;
+}
+.withdraw-confirm-actions{display:flex;gap:10px;margin-top:20px}
+.withdraw-confirm-actions button{
+  flex:1;
+  min-height:43px;
+  border-radius:11px;
+  font:inherit;
+  font-size:12px;
+  font-weight:650;
+}
+.withdraw-confirm-no{
+  border:1px solid rgba(139,197,255,.22);
+  background:rgba(72,145,207,.1);
+  color:#c7e2fb;
+}
+.withdraw-confirm-yes{
+  border:1px solid rgba(255,124,134,.3);
+  background:rgba(255,124,134,.16);
+  color:#ff9ba2;
+}
