@@ -1884,28 +1884,29 @@ body{
 .plan-card{position:relative;overflow:hidden}
 .plan-ribbon{
   position:absolute;
-  z-index:3;
-  top:15px;
-  right:-34px;
-  width:132px;
+  z-index:5;
+  top:18px;
+  right:-43px;
+  width:158px;
   padding:5px 0;
-  transform:rotate(38deg);
+  transform:rotate(42deg);
   transform-origin:center;
   text-align:center;
-  color:#062b25;
-  background:linear-gradient(180deg,#75f0c0,#36c995);
-  border-top:1px solid rgba(226,255,245,.8);
-  border-bottom:1px solid rgba(0,83,63,.35);
-  box-shadow:0 3px 12px rgba(27,218,157,.25);
-  font-size:8px;
+  color:#06382c;
+  background:linear-gradient(180deg,#8af2c9 0%,#45d6a5 48%,#27b985 100%);
+  border-top:1px solid rgba(235,255,248,.85);
+  border-bottom:1px solid rgba(0,91,65,.5);
+  box-shadow:0 3px 12px rgba(27,218,157,.28);
+  font-family:Arial,sans-serif;
+  font-size:9px;
   line-height:1.35;
-  letter-spacing:1px;
+  letter-spacing:1.15px;
   font-weight:900;
   white-space:nowrap;
   pointer-events:none;
 }
 @media(max-width:380px){
-  .plan-ribbon{top:13px;right:-38px;width:126px;font-size:7px}
+  .plan-ribbon{top:17px;right:-46px;width:154px;font-size:8px}
 }
 
 
