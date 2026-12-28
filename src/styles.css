@@ -1276,3 +1276,27 @@ body{
   .wallet-overview .wallet-balance-row{min-height:68px;margin:15px 0 19px}
   .wallet-overview .wallet-actions button{min-height:48px;height:48px}
 }
+
+
+/* Wallet transaction amount validation */
+.transaction-validation-error{
+  margin:8px 2px 0;
+  color:#ff858b;
+  font-size:11px;
+  line-height:1.7;
+  text-align:right;
+}
+.transaction-amount.invalid{
+  border-color:rgba(255,104,116,.72)!important;
+  box-shadow:0 0 0 2px rgba(255,86,102,.09);
+}
+.transaction-submit:disabled,
+.transaction-submit:disabled:hover{
+  cursor:not-allowed;
+  color:#aab5c5!important;
+  background:linear-gradient(110deg,#596579,#687487)!important;
+  border-color:#758196!important;
+  box-shadow:none!important;
+  opacity:.72;
+  filter:grayscale(.55);
+}
