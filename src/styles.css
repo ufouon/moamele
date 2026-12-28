@@ -1941,3 +1941,6 @@ body{
 /* Center subscription detail modal */
 .modal-backdrop{align-items:center!important;padding:18px 15px max(18px,env(safe-area-inset-bottom))}
 .modal-backdrop .modal{max-height:calc(100dvh - 36px);overflow-y:auto;overscroll-behavior:contain}
+
+/* Keep subscription modal numeric ranges in a stable left-to-right order */
+.modal-numeric{direction:ltr;unicode-bidi:isolate;white-space:nowrap;display:inline-block}
