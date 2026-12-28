@@ -1878,3 +1878,32 @@ body{
   .plan-daily strong,.plan-winrate strong{font-size:10px}
   .plan-info .plan-return{font-size:8px}
 }
+
+
+/* Green corner ribbon for the PRO plan */
+.plan-card{position:relative;overflow:hidden}
+.plan-ribbon{
+  position:absolute;
+  z-index:3;
+  top:15px;
+  right:-34px;
+  width:132px;
+  padding:5px 0;
+  transform:rotate(38deg);
+  transform-origin:center;
+  text-align:center;
+  color:#062b25;
+  background:linear-gradient(180deg,#75f0c0,#36c995);
+  border-top:1px solid rgba(226,255,245,.8);
+  border-bottom:1px solid rgba(0,83,63,.35);
+  box-shadow:0 3px 12px rgba(27,218,157,.25);
+  font-size:8px;
+  line-height:1.35;
+  letter-spacing:1px;
+  font-weight:900;
+  white-space:nowrap;
+  pointer-events:none;
+}
+@media(max-width:380px){
+  .plan-ribbon{top:13px;right:-38px;width:126px;font-size:7px}
+}
