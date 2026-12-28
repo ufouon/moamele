@@ -93,7 +93,11 @@ export default function App() {
           <section className="section about-testimonials">
             <div className="section-title"><div><h2>صدای کاربران</h2></div></div>
             <div className="testimonial-slider" onTouchStart={e => setTestimonialTouchX(e.touches[0].clientX)} onTouchEnd={e => { if (testimonialTouchX === null) return; const delta = e.changedTouches[0].clientX - testimonialTouchX; if (Math.abs(delta) > 45) setTestimonial(i => (i + (delta < 0 ? 1 : -1) + testimonials.length) % testimonials.length); setTestimonialTouchX(null); }}>
-              <div className="testimonial-card" key={testimonial}><div className="quote-mark">“</div><p>{testimonials[testimonial].text}</p><div className="testimonial-foot"><div className="avatar">{testimonials[testimonial].name.slice(-1)}</div><b>{testimonials[testimonial].name}</b><div className="testimonial-controls"><button className="testimonial-arrow" onClick={() => setTestimonial(i => (i - 1 + testimonials.length) % testimonials.length)} aria-label="رضایت قبلی"><ChevronLeft size={17}/></button><div className="dots">{testimonials.map((_, i) => <button key={i} className={i === testimonial ? "selected" : ""} onClick={() => setTestimonial(i)} aria-label={`نمایش رضایت شماره ${i + 1}`}/>)}</div><button className="testimonial-arrow" onClick={() => setTestimonial(i => (i + 1) % testimonials.length)} aria-label="رضایت بعدی"><ChevronLeft size={17}/></button></div></div></div>
+              <div className="testimonial-track" style={{transform:`translateX(${testimonial * 100}%)`}}>
+                {testimonials.map((item,i) => <div className="testimonial-slide" key={item.name} aria-hidden={i !== testimonial}>
+                  <div className="testimonial-card"><div className="quote-mark">“</div><p>{item.text}</p><div className="testimonial-foot"><div className="avatar">{item.name.slice(-1)}</div><b>{item.name}</b><div className="dots">{testimonials.map((_,dot) => <span key={dot} className={dot === testimonial ? "selected" : ""}/>)}</div></div></div>
+                </div>)}
+              </div>
             </div>
           </section>
           <div className="about-signoff"><b>معامله؛ تلاقی هوش مصنوعی و بازارهای مالی.</b><span>معامله‌گری، با رویکردی هوشمندتر.</span></div>
