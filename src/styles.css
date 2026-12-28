@@ -1907,3 +1907,33 @@ body{
 @media(max-width:380px){
   .plan-ribbon{top:13px;right:-38px;width:126px;font-size:7px}
 }
+
+
+/* Reliable touch hit-area and stacking for fixed mobile navigation */
+.bottom-nav{
+  z-index:9999!important;
+  isolation:isolate;
+  pointer-events:auto!important;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+}
+.bottom-nav button{
+  position:relative;
+  z-index:2!important;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  pointer-events:auto!important;
+  touch-action:manipulation;
+  cursor:pointer;
+  -webkit-user-select:none;
+  user-select:none;
+}
+.bottom-nav .nav-icon,
+.bottom-nav .nav-label{
+  pointer-events:none;
+}
+.nav-glass-indicator{
+  z-index:0!important;
+  pointer-events:none!important;
+}
