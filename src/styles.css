@@ -1328,3 +1328,15 @@ body{
 .deposit-address-box b{font-size:11px;color:#dceeff}
 .deposit-pending{color:#e6b45f!important}
 .deposit-payment-card .transaction-hint{margin:0;text-align:right}
+
+
+/* Withdrawal request review prototype */
+.withdraw-review-card{margin-bottom:18px}
+.withdraw-address-field{display:flex;flex-direction:column;gap:8px;margin:0 0 15px}
+.withdraw-address-field textarea{width:100%;min-height:92px;resize:vertical;padding:13px;border:1px solid rgba(139,197,255,.2);border-radius:13px;background:rgba(3,18,42,.35);color:#eaf6ff;font:inherit;font-size:12px;line-height:1.7;outline:none}
+.withdraw-address-field textarea:focus{border-color:rgba(99,190,255,.65);box-shadow:0 0 0 3px rgba(65,153,225,.09)}
+.withdraw-address-field textarea::placeholder{color:#718cab}
+.withdraw-field-hint{font-size:10px;color:#91aac6;line-height:1.7}
+.withdraw-review-notice{margin-top:4px}
+.withdraw-submit-btn{margin-top:15px}
+.withdraw-submit-btn:disabled{cursor:not-allowed;color:#aab5c5!important;background:linear-gradient(110deg,#596579,#687487)!important;border-color:#758196!important;box-shadow:none!important;opacity:.72;filter:grayscale(.55)}
