@@ -1695,3 +1695,10 @@ body{
 .subscriptions-page{
   margin-top:-9px;
 }
+
+
+/* Lift subscription content while keeping the back button fixed */
+.subscriptions-page > .page-intro,
+.subscriptions-page > .plan-list{
+  transform:translateY(-12px);
+}
