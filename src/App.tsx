@@ -53,32 +53,32 @@ export default function App() {
         </section>
         <article className="about-content">
           <section className="about-block">
-            <span className="eyebrow">OUR STORY</span>
+            
             <h2>داستان ما</h2>
             <p>یادگیری معامله‌گری در بازارهای مالی مسیری دشوار، زمان‌بر و نیازمند دانش و تجربه است. بسیاری از افراد با انگیزه ورود به این بازارها قدم برمی‌دارند، اما به دلیل نداشتن تجربه کافی و شناخت درست از بازار، با ریسک‌های جدی و حتی از دست رفتن سرمایه مواجه می‌شوند.</p>
             <p>ما این چالش را نقطه شروع خود قرار دادیم. ایده اولیه تیم، توسعه یک سیستم معامله‌گر هوشمند بود؛ سیستمی که بتواند با استفاده از فناوری و الگوریتم‌های پیشرفته، بخش مهمی از فرآیند تحلیل و اجرای معاملات را ساده‌تر و خودکار کند.</p>
           </section>
           <section className="about-block">
-            <span className="eyebrow">WHO WE ARE</span>
+            
             <h2>ما چه کسانی هستیم؟</h2>
             <p>تیم معامله مجموعه‌ای تخصصی متشکل از افرادی با تجربه و دانش در حوزه برنامه‌نویسی، فناوری و بازارهای مالی است.</p>
             <p>ما با ترکیب تخصص‌های مختلف، روی توسعه راهکارهایی متمرکز شده‌ایم که استفاده از ابزارهای هوشمند معاملاتی را ساده‌تر، قابل‌دسترس‌تر و کارآمدتر کنند.</p>
           </section>
           <section className="about-block">
-            <span className="eyebrow">OUR APPROACH</span>
+            
             <h2>رویکرد ما</h2>
             <p>باور داریم آینده بازارهای مالی با فناوری هوش مصنوعی پیوند عمیقی خواهد داشت.</p>
             <p>تمرکز ما تنها ساخت یک ربات معامله‌گر نیست؛ بلکه توسعه یک تجربه معاملاتی هوشمند، ساده و منسجم است.</p>
             <p>کیفیت توسعه، دقت عملکرد، سادگی رابط کاربری و توجه به جزئیات، از اولویت‌های اصلی ما در طراحی و بهبود محصولات هستند.</p>
           </section>
           <section className="about-block">
-            <span className="eyebrow">OUR VISION</span>
+            
             <h2>چشم‌انداز ما</h2>
             <p>هدف ما کمک به گسترش استفاده از فناوری هوش مصنوعی در بازارهای مالی و فراهم کردن فرصت آشنایی بیشتر افراد با ابزارهای نوین معامله‌گری است.</p>
             <p>می‌خواهیم معامله‌گری هوشمند، به‌جای یک مفهوم پیچیده و دور از دسترس، به تجربه‌ای قابل‌فهم‌تر و در دسترس‌تر تبدیل شود.</p>
           </section>
           <section className="about-block values-block">
-            <span className="eyebrow">OUR VALUES</span>
+            
             <h2>ارزش‌های ما</h2>
             <div className="value-grid">
               <div className="value-card"><b>شفافیت</b><span>ارتباط روشن و صادقانه با کاربران.</span></div>
@@ -87,6 +87,11 @@ export default function App() {
               <div className="value-card"><b>نوآوری</b><span>استفاده از فناوری‌های نوین برای توسعه راهکارهای بهتر.</span></div>
               <div className="value-card"><b>مسئولیت‌پذیری</b><span>پایبندی به کیفیت، تعهدات و اعتماد کاربران.</span></div>
             </div>
+          </section>
+          <section className="section about-testimonials">
+            <div className="section-title"><div><h2>صدای کاربران</h2></div><span className="muted small">نمونه نمایشی</span></div>
+            <div className="testimonial-card"><div className="quote-mark">“</div><p>{testimonials[testimonial].text}</p><div className="testimonial-foot"><div className="avatar">{testimonials[testimonial].name.slice(-1)}</div><b>{testimonials[testimonial].name}</b><div className="dots">{testimonials.map((_, i) => <button key={i} className={i === testimonial ? "selected" : ""} onClick={() => setTestimonial(i)} aria-label={`نمایش رضایت شماره ${i + 1}`}/>)}</div></div></div>
+            <p className="demo-note">پیام‌های این قسمت نمونه هستند و باید با رضایت‌های واقعی و تأییدشده جایگزین شوند.</p>
           </section>
           <div className="about-signoff"><b>معامله؛ تلاقی هوش مصنوعی و بازارهای مالی.</b><span>معامله‌گری، با رویکردی هوشمندتر.</span></div>
         </article>
