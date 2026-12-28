@@ -41,7 +41,7 @@ export default function App() {
     const loadUsd = async () => {
       try {
         setUsdLoading(true);
-        const response = await fetch("https://nerkhara.com/api/v1/latest/usd.json", { cache: "no-store" });
+        const response = await fetch("https://nerkhara.com/api/v1/latest/usdt.json", { cache: "no-store" });
         if (!response.ok) throw new Error("USD rate unavailable");
         const payload = await response.json();
         const item = payload.item;
@@ -132,18 +132,16 @@ export default function App() {
       </>}
 
       {tab === "home" && <section className="home-dashboard">
-        <section className="home-welcome"><span className="eyebrow">MOAMELE HOME</span><h1>خوش اومدی به معامله <span>✦</span></h1><p>اینجا نقطه شروع تو برای دسترسی به ابزارهای معاملاتی هوشمنده.</p></section>
+        <section className="home-welcome"><span className="eyebrow">MOAMELE HOME</span><h1>به معامله خوش اومدی!</h1><p>اینجا نقطه شروع تو برای دسترسی به ابزارهای معاملاتی هوشمنده.</p></section>
         <div className="home-info-grid">
-          <section className="home-info-card home-clock-card">
-            <div className="home-info-heading"><CalendarDays size={17}/><span>تاریخ و ساعت</span></div>
-            <strong className="home-date">{new Intl.DateTimeFormat("fa-IR-u-ca-persian",{timeZone:"Asia/Tehran",day:"numeric",month:"long",year:"numeric"}).format(homeNow)}</strong>
-            <div className="home-time"><Clock3 size={15}/>{new Intl.DateTimeFormat("fa-IR",{timeZone:"Asia/Tehran",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).format(homeNow)}</div>
-          </section>
           <section className="home-info-card home-dollar-card">
-            <div className="home-info-heading"><DollarSign size={17}/><span>قیمت دلار آزاد</span></div>
+            <div className="home-info-heading"><DollarSign size={17}/><span>قیمت تتر (USDT)</span></div>
             <strong className="home-dollar">{usdToman === null ? "در حال دریافت..." : usdToman.toLocaleString("fa-IR")}</strong>
             <span className="home-currency-unit">تومان</span>
-            <span className="home-rate-update">{usdLoading ? "در حال به‌روزرسانی" : usdUpdatedAt ? "آخرین نرخ دریافتی" : "اتصال به منبع نرخ..."}</span>
+          </section>
+          <section className="home-info-card home-clock-card">
+            <strong className="home-date">{new Intl.DateTimeFormat("fa-IR-u-ca-persian",{timeZone:"Asia/Tehran",weekday:"long",day:"numeric",month:"long"}).format(homeNow)}</strong>
+            <div className="home-time">{new Intl.DateTimeFormat("fa-IR",{timeZone:"Asia/Tehran",hour:"2-digit",minute:"2-digit",hour12:false}).format(homeNow)}</div>
           </section>
         </div>
       </section>}
