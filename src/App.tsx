@@ -105,12 +105,21 @@ export default function App() {
   }, []);
   useEffect(() => {
     let active = true;
+    const fetchJson = async (url: string, timeoutMs = 9000) => {
+      const controller = new AbortController();
+      const timeout = window.setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        const response = await fetch(url, { cache: "no-store", signal: controller.signal });
+        if (!response.ok) throw new Error(`Market API returned ${response.status}`);
+        return await response.json();
+      } finally {
+        window.clearTimeout(timeout);
+      }
+    };
     const loadMarketExtras = async () => {
       const tasks = await Promise.allSettled([
         (async () => {
-          const response = await fetch("https://api.alternative.me/fng/?limit=1", { cache: "no-store" });
-          if (!response.ok) throw new Error("Fear & Greed unavailable");
-          const payload = await response.json();
+          const payload = await fetchJson("https://api.alternative.me/fng/?limit=1");
           const item = payload?.data?.[0];
           if (item && Number.isFinite(Number(item.value)) && active) {
             setFearGreed({ value: Number(item.value), label: String(item.value_classification || "نامشخص") });
@@ -119,42 +128,49 @@ export default function App() {
         (async () => {
           let overview: {marketCap:number;volume:number;btcDominance:number} | null = null;
           try {
-            const response = await fetch("https://api.coinpaprika.com/v1/global", { cache: "no-store" });
-            if (!response.ok) throw new Error("CoinPaprika global unavailable");
-            const global = await response.json();
-            const marketCap = Number(global?.market_cap_usd);
-            const volume = Number(global?.volume_24h_usd);
-            const btcDominance = Number(global?.bitcoin_dominance_percentage);
-            if (marketCap > 0 && volume > 0 && btcDominance > 0) {
-              overview = { marketCap, volume, btcDominance };
-            }
+            const payload = await fetchJson("https://api.coingecko.com/api/v3/global");
+            const data = payload?.data;
+            const marketCap = Number(data?.total_market_cap?.usd);
+            const volume = Number(data?.total_volume?.usd);
+            const btcDominance = Number(data?.market_cap_percentage?.btc);
+            if (marketCap > 0 && volume > 0 && btcDominance > 0) overview = { marketCap, volume, btcDominance };
           } catch (error) {
-            console.warn("CoinPaprika global request failed", error);
+            console.warn("CoinGecko global request failed", error);
           }
           if (!overview) {
-            const response = await fetch("https://api.coinpaprika.com/v1/tickers?quotes=USD", { cache: "no-store" });
-            if (!response.ok) throw new Error("CoinPaprika ticker fallback unavailable");
-            const tickers = await response.json();
-            if (!Array.isArray(tickers) || !tickers.length) throw new Error("Invalid CoinPaprika ticker fallback");
-            const valid = tickers.filter((coin:any) => Number(coin?.quotes?.USD?.market_cap) > 0);
-            const marketCap = valid.reduce((sum:number,coin:any)=>sum+Number(coin.quotes.USD.market_cap),0);
-            const volume = valid.reduce((sum:number,coin:any)=>sum+(Number(coin.quotes.USD.volume_24h)||0),0);
-            const btc = valid.find((coin:any)=>String(coin.symbol).toUpperCase()==="BTC");
-            const btcCap = Number(btc?.quotes?.USD?.market_cap)||0;
-            if (!(marketCap>0 && volume>0 && btcCap>0)) throw new Error("Unable to calculate global market metrics");
-            overview = {marketCap,volume,btcDominance:btcCap/marketCap*100};
+            try {
+              const global = await fetchJson("https://api.coinpaprika.com/v1/global");
+              const marketCap = Number(global?.market_cap_usd);
+              const volume = Number(global?.volume_24h_usd);
+              const btcDominance = Number(global?.bitcoin_dominance_percentage);
+              if (marketCap > 0 && volume > 0 && btcDominance > 0) overview = { marketCap, volume, btcDominance };
+            } catch (error) {
+              console.warn("Fallback global market request failed", error);
+            }
           }
           if (active && overview) setMarketOverview(overview);
+          else if (!overview) throw new Error("Global market data unavailable from all sources");
         })(),
         (async () => {
-          const response = await fetch("https://api.coinpaprika.com/v1/tickers?quotes=USD", { cache: "no-store" });
-          if (!response.ok) throw new Error("CoinPaprika market movers unavailable");
-          const payload = await response.json();
-          if (!Array.isArray(payload)) throw new Error("Invalid market movers response");
-          const valid = payload.filter((coin:any) => Number.isFinite(Number(coin?.quotes?.USD?.percent_change_24h)));
-          const sorted = [...valid].sort((a:any,b:any) => Number(b.quotes.USD.percent_change_24h)-Number(a.quotes.USD.percent_change_24h));
-          const gainers = sorted.filter((coin:any) => Number(coin.quotes.USD.percent_change_24h)>0).slice(0,3).map((coin:any)=>({symbol:String(coin.symbol).toUpperCase(),change:Number(coin.quotes.USD.percent_change_24h)}));
-          const losers = sorted.filter((coin:any) => Number(coin.quotes.USD.percent_change_24h)<0).slice(-3).reverse().map((coin:any)=>({symbol:String(coin.symbol).toUpperCase(),change:Number(coin.quotes.USD.percent_change_24h)}));
+          let gainers: {symbol:string;change:number}[] = [];
+          let losers: {symbol:string;change:number}[] = [];
+          try {
+            const coins = await fetchJson("https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=100&page=1&price_change_percentage=24h");
+            if (!Array.isArray(coins)) throw new Error("Invalid CoinGecko market response");
+            const valid = coins.filter((coin:any) => coin?.symbol && Number.isFinite(Number(coin?.price_change_percentage_24h)));
+            const sorted = [...valid].sort((a:any,b:any) => Number(b.price_change_percentage_24h)-Number(a.price_change_percentage_24h));
+            gainers = sorted.filter((coin:any) => Number(coin.price_change_percentage_24h)>0).slice(0,3).map((coin:any)=>({symbol:String(coin.symbol).toUpperCase(),change:Number(coin.price_change_percentage_24h)}));
+            losers = sorted.filter((coin:any) => Number(coin.price_change_percentage_24h)<0).slice(-3).reverse().map((coin:any)=>({symbol:String(coin.symbol).toUpperCase(),change:Number(coin.price_change_percentage_24h)}));
+          } catch (error) {
+            console.warn("CoinGecko movers request failed; trying Binance", error);
+            const tickers = await fetchJson("https://api.binance.com/api/v3/ticker/24hr");
+            if (!Array.isArray(tickers)) throw new Error("Invalid Binance ticker response");
+            const leveraged = /(UP|DOWN|BULL|BEAR)$/;
+            const valid = tickers.filter((item:any) => String(item?.symbol||"").endsWith("USDT") && !leveraged.test(String(item.symbol).replace(/USDT$/,"")) && Number.isFinite(Number(item?.priceChangePercent)));
+            const sorted = [...valid].sort((a:any,b:any) => Number(b.priceChangePercent)-Number(a.priceChangePercent));
+            gainers = sorted.filter((item:any) => Number(item.priceChangePercent)>0).slice(0,3).map((item:any)=>({symbol:String(item.symbol).replace(/USDT$/,""),change:Number(item.priceChangePercent)}));
+            losers = sorted.filter((item:any) => Number(item.priceChangePercent)<0).slice(-3).reverse().map((item:any)=>({symbol:String(item.symbol).replace(/USDT$/,""),change:Number(item.priceChangePercent)}));
+          }
           if (!gainers.length && !losers.length) throw new Error("No valid market movers data");
           if (active) setMarketMovers({gainers,losers});
         })()
