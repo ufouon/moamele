@@ -28,6 +28,9 @@ export default function App() {
   const [fearGreed, setFearGreed] = useState<{value:number;label:string} | null>(null);
   const [marketOverview, setMarketOverview] = useState<{marketCap:number;volume:number;btcDominance:number} | null>(null);
   const [marketMovers, setMarketMovers] = useState<{gainers:{symbol:string;change:number}[];losers:{symbol:string;change:number}[]}>({gainers:[],losers:[]});
+  const [btcChange24h, setBtcChange24h] = useState<number | null>(null);
+  const [marketCapChange24h, setMarketCapChange24h] = useState<number | null>(null);
+  const [btcWeek, setBtcWeek] = useState<number[]>([]);
   const [usdUpdatedAt, setUsdUpdatedAt] = useState<string>("");
   const [usdLoading, setUsdLoading] = useState(false);
   const [notice, setNotice] = useState("");
@@ -78,13 +81,19 @@ export default function App() {
         const global = globalPayload?.data;
         if (!active) return;
         if (sentiment && Number.isFinite(Number(sentiment.value))) setFearGreed({ value: Number(sentiment.value), label: String(sentiment.value_classification || "نامشخص") });
-        if (global) setMarketOverview({
-          marketCap: Number(global.total_market_cap?.usd) || 0,
-          volume: Number(global.total_volume?.usd) || 0,
-          btcDominance: Number(global.market_cap_percentage?.btc) || 0
-        });
+        if (global) {
+          setMarketOverview({
+            marketCap: Number(global.total_market_cap?.usd) || 0,
+            volume: Number(global.total_volume?.usd) || 0,
+            btcDominance: Number(global.market_cap_percentage?.btc) || 0
+          });
+          const capChange = Number(global.market_cap_change_percentage_24h_usd);
+          if (Number.isFinite(capChange)) setMarketCapChange24h(capChange);
+        }
         if (Array.isArray(coinsPayload)) {
           const valid = coinsPayload.filter((coin:any) => Number.isFinite(Number(coin.price_change_percentage_24h)));
+          const bitcoin = valid.find((coin:any) => coin.id === "bitcoin");
+          if (bitcoin) setBtcChange24h(Number(bitcoin.price_change_percentage_24h));
           const sorted = [...valid].sort((a:any,b:any) => Number(b.price_change_percentage_24h)-Number(a.price_change_percentage_24h));
           setMarketMovers({
             gainers: sorted.filter((coin:any) => Number(coin.price_change_percentage_24h)>0).slice(0,3).map((coin:any)=>({symbol:String(coin.symbol).toUpperCase(),change:Number(coin.price_change_percentage_24h)})),
@@ -97,6 +106,23 @@ export default function App() {
     };
     loadMarketExtras();
     const refresh = window.setInterval(loadMarketExtras, 5 * 60_000);
+    return () => { active = false; window.clearInterval(refresh); };
+  }, []);
+  useEffect(() => {
+    let active = true;
+    const loadBtcWeek = async () => {
+      try {
+        const response = await fetch("https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=4h&limit=42", { cache: "no-store" });
+        if (!response.ok) throw new Error("BTC chart unavailable");
+        const rows = await response.json();
+        const values = Array.isArray(rows) ? rows.map((row:any) => Number(row[4])).filter((value:number) => Number.isFinite(value) && value > 0) : [];
+        if (active && values.length > 5) setBtcWeek(values);
+      } catch {
+        // Keep the latest successful weekly chart if the public market endpoint is temporarily unavailable.
+      }
+    };
+    loadBtcWeek();
+    const refresh = window.setInterval(loadBtcWeek, 5 * 60_000);
     return () => { active = false; window.clearInterval(refresh); };
   }, []);
   useEffect(() => {
@@ -117,6 +143,13 @@ export default function App() {
     return () => { active = false; window.clearInterval(refresh); };
   }, []);
 
+  const btcChartPoints = btcWeek.length > 1 ? btcWeek.map((price,index) => `${(index/(btcWeek.length-1))*320},${100-((price-Math.min(...btcWeek))/(Math.max(...btcWeek)-Math.min(...btcWeek)||1))*82}`).join(" ") : "";
+  const marketPulse = (() => {
+    const signals = [btcChange24h, marketCapChange24h].filter((value): value is number => value !== null);
+    if (!fearGreed || signals.length < 2) return null;
+    const score = (fearGreed.value - 50) * 0.45 + signals.reduce((sum,value)=>sum+Math.max(-10,Math.min(10,value))*2.75,0);
+    return score > 8 ? {label:"تمایل صعودی",tone:"positive",detail:"ترکیب شاخص احساسات و تغییرات ۲۴ ساعته، فعلاً به نفع خریداران است."} : score < -8 ? {label:"تمایل نزولی",tone:"negative",detail:"ترکیب شاخص احساسات و تغییرات ۲۴ ساعته، فعلاً فشار بیشتری از سمت فروشندگان نشان می‌دهد."} : {label:"وضعیت خنثی",tone:"neutral",detail:"داده‌های فعلی جهت غالب و قدرتمندی را در بازار نشان نمی‌دهند."};
+  })();
   const go = (next: Tab) => { setTab(next); setPage("main"); setModal(null); };
   const toast = (message: string) => { setNotice(message); window.setTimeout(() => setNotice(""), 2600); };
   const openPlan = (plan: Plan) => { setSelected(plan); setModal("plan"); };
@@ -226,6 +259,16 @@ export default function App() {
             </div>
           </div>
           <p className="home-market-footnote">تغییرات قیمت در ۲۴ ساعت گذشته · داده‌ها ممکن است با تأخیر به‌روزرسانی شوند.</p>
+        </section>
+        <section className="home-market-card home-btc-chart-card">
+          <div className="home-section-heading"><div><span className="home-section-kicker">BITCOIN · 7 DAYS</span><h2>روند هفتگی بیت‌کوین</h2></div><span className={btcChange24h === null ? "home-chart-change" : btcChange24h >= 0 ? "home-chart-change positive" : "home-chart-change negative"}>{btcChange24h === null ? "—" : `${btcChange24h >= 0 ? "+" : ""}${btcChange24h.toFixed(2)}٪ · ۲۴ساعت`}</span></div>
+          {btcChartPoints ? <div className="home-btc-chart"><svg viewBox="0 0 320 110" role="img" aria-label="نمودار روند هفت روزه قیمت بیت‌کوین"><defs><linearGradient id="btcChartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stopColor="#58c9ff" stopOpacity=".28"/><stop offset="100%" stopColor="#58c9ff" stopOpacity="0"/></linearGradient></defs><polygon points={`0,110 ${btcChartPoints} 320,110`} fill="url(#btcChartFill)"/><polyline points={btcChartPoints} fill="none" stroke="#63d5ff" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/></svg></div> : <div className="home-chart-empty">در حال دریافت نمودار قیمت...</div>}
+          <div className="home-chart-axis"><span>۷ روز قبل</span><span>اکنون</span></div>
+          <p className="home-market-footnote">منبع: داده‌های عمومی بازار Binance · بازه زمانی ۴ ساعته</p>
+        </section>
+        <section className="home-market-card home-pulse-card">
+          <div className="home-section-heading"><div><span className="home-section-kicker">MARKET PULSE</span><h2>نبض بازار</h2></div><span className="home-live-dot">AUTO</span></div>
+          {marketPulse ? <><div className={`home-pulse-status ${marketPulse.tone}`}><i/>{marketPulse.label}</div><p className="home-pulse-detail">{marketPulse.detail}</p><p className="home-market-footnote">برآورد خودکار بر پایه شاخص ترس و طمع و تغییرات ۲۴ ساعته بیت‌کوین و ارزش کل بازار؛ این شاخص سیگنال خرید یا فروش نیست.</p></> : <div className="home-chart-empty">برای محاسبه نبض بازار، داده‌های رایگان در حال دریافت هستند...</div>}
         </section>
         <section className="home-market-card">
           <div className="home-section-heading"><div><span className="home-section-kicker">GLOBAL MARKET</span><h2>وضعیت کلی بازار</h2></div></div>
