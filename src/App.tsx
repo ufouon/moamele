@@ -34,7 +34,6 @@ export default function App() {
   const [usdLoading, setUsdLoading] = useState(false);
   const [notice, setNotice] = useState("");
   const [amount, setAmount] = useState("100");
-  const [network, setNetwork] = useState("BNB Smart Chain (BEP20) — USDT");
   const [modal, setModal] = useState<"plan" | "deposit" | "withdraw" | "transfer" | "notifications" | null>(null);
   const [transactionFilter, setTransactionFilter] = useState<"all" | "deposit" | "withdraw" | "subscription">("all");
   useEffect(() => { const timer = window.setInterval(() => setTestimonial(i => (i + 1) % testimonials.length), 5000); return () => window.clearInterval(timer); }, []);
