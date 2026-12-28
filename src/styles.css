@@ -2368,3 +2368,22 @@ body{
     height:32px;
   }
 }
+
+
+/* Precisely center the close icon inside its own button box. */
+.plan-detail-modal .modal-head .icon-btn{
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  padding:0 !important;
+  line-height:0 !important;
+  text-align:center !important;
+}
+.plan-detail-modal .modal-head .icon-btn svg{
+  display:block;
+  flex:0 0 auto;
+  width:20px;
+  height:20px;
+  margin:0 !important;
+  transform:none !important;
+}
