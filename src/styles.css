@@ -848,3 +848,17 @@ body{
   background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.035)),rgba(8,31,76,.72)!important;
   box-shadow:inset 0 1px rgba(255,255,255,.18),0 7px 20px rgba(0,5,28,.2)!important;
 }
+
+/* Fine-tune header logo: subtle circular mark and balanced wordmark spacing */
+.brand-copy{gap:5px}
+.brand-copy span{margin-top:0!important}
+.brand-logo{
+  width:50px!important;
+  height:50px!important;
+  padding:7px!important;
+  border-radius:50%!important;
+  border:1px solid rgba(150,207,255,.20)!important;
+  background:rgba(8,31,76,.38)!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.10),0 4px 14px rgba(0,5,28,.12)!important;
+  opacity:.88;
+}
