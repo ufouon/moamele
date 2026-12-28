@@ -1608,3 +1608,15 @@ body{
   background:rgba(255,124,134,.16);
   color:#ff9ba2;
 }
+
+
+/* Bot hero: active indicator anchored to the left */
+.bot-hero .hero-top{
+  justify-content:flex-start;
+  direction:ltr;
+}
+.bot-hero .live-pill{
+  direction:ltr;
+  flex-direction:row-reverse;
+  justify-content:flex-end;
+}
