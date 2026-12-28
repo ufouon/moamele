@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Activity, ArrowDownLeft, ArrowLeft, ArrowLeftRight, ArrowUpLeft, BadgeCheck, Bot, ChevronLeft, CircleHelp, Clock3, Copy, CreditCard, Gift, History, House, Info, LogOut, Menu, Plus, ShieldCheck, Sparkles, TrendingDown, TrendingUp, UserRound, Wallet, X } from "lucide-react";
+import { Bell, ArrowDownLeft, ArrowLeft, ArrowLeftRight, ArrowUpLeft, BadgeCheck, Bot, ChevronLeft, CircleHelp, Clock3, Copy, CreditCard, Gift, History, House, Info, LogOut, Menu, Plus, ShieldCheck, Sparkles, TrendingDown, TrendingUp, UserRound, Wallet, X } from "lucide-react";
 
 type Tab = "about" | "home" | "bot" | "account";
 type Plan = { id: string; name: string; price: number; daily: string; monthly: string; tone: string; detail: string };
@@ -32,7 +32,7 @@ export default function App() {
   const toast = (message: string) => { setNotice(message); window.setTimeout(() => setNotice(""), 2600); };
   const openPlan = (plan: Plan) => { setSelected(plan); setModal("plan"); };
 
-  const Header = () => <header className="topbar"><div className="brand"><div className="brand-mark">M</div><div><b>MOAMELE</b><span dir="ltr" style={{direction:"ltr",unicodeBidi:"isolate",display:"inline-block"}}>✦ AI Trading System</span></div></div><button className="icon-btn" onClick={() => toast("مرکز اعلان‌ها در نسخه بعدی اضافه می‌شود")} aria-label="اعلان‌ها"><Activity size={19}/><i /></button></header>;
+  const Header = () => <header className="topbar"><div className="brand"><img className="brand-mark brand-logo" src="https://raw.githubusercontent.com/ufouon/moamele/528b2109fe1869f8435045f14f1afa6b5d930fe4/MOAMELE-logo.PNG" alt="MOAMELE"/><div className="brand-copy"><b>MOAMELE</b><span dir="ltr" style={{direction:"ltr",unicodeBidi:"isolate",display:"inline-block"}}>✦ AI Trading System</span></div></div><button className="icon-btn notification-btn" onClick={() => toast("مرکز اعلان‌ها در نسخه بعدی اضافه می‌شود")} aria-label="اعلان‌ها"><Bell size={20}/><i /></button></header>;
   const navIndex = ({ about: 0, home: 1, bot: 2, account: 3 } as const)[tab];
   const BottomNav = () => <nav className="bottom-nav" data-active-index={navIndex} aria-label="ناوبری اصلی">
     <span className="nav-glass-indicator" aria-hidden="true"><span /></span>
