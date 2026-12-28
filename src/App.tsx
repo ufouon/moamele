@@ -63,7 +63,17 @@ export default function App() {
     };
     loadUsd();
     const refresh = window.setInterval(loadUsd, 60_000);
-    return () => { active = false; window.clearInterval(refresh); };
+    const refreshOnReturn = () => { if (document.visibilityState === "visible") void loadUsd(); };
+    document.addEventListener("visibilitychange", refreshOnReturn);
+    window.addEventListener("focus", refreshOnReturn);
+    window.addEventListener("pageshow", refreshOnReturn);
+    return () => {
+      active = false;
+      window.clearInterval(refresh);
+      document.removeEventListener("visibilitychange", refreshOnReturn);
+      window.removeEventListener("focus", refreshOnReturn);
+      window.removeEventListener("pageshow", refreshOnReturn);
+    };
   }, []);
   useEffect(() => {
     let active = true;
@@ -101,7 +111,17 @@ export default function App() {
     };
     loadMarketExtras();
     const refresh = window.setInterval(loadMarketExtras, 5 * 60_000);
-    return () => { active = false; window.clearInterval(refresh); };
+    const refreshOnReturn = () => { if (document.visibilityState === "visible") void loadMarketExtras(); };
+    document.addEventListener("visibilitychange", refreshOnReturn);
+    window.addEventListener("focus", refreshOnReturn);
+    window.addEventListener("pageshow", refreshOnReturn);
+    return () => {
+      active = false;
+      window.clearInterval(refresh);
+      document.removeEventListener("visibilitychange", refreshOnReturn);
+      window.removeEventListener("focus", refreshOnReturn);
+      window.removeEventListener("pageshow", refreshOnReturn);
+    };
   }, []);
   useEffect(() => {
     let active = true;
@@ -125,7 +145,17 @@ export default function App() {
     };
     loadBtcWeek();
     const refresh = window.setInterval(loadBtcWeek, 5 * 60_000);
-    return () => { active = false; window.clearInterval(refresh); };
+    const refreshOnReturn = () => { if (document.visibilityState === "visible") void loadBtcWeek(); };
+    document.addEventListener("visibilitychange", refreshOnReturn);
+    window.addEventListener("focus", refreshOnReturn);
+    window.addEventListener("pageshow", refreshOnReturn);
+    return () => {
+      active = false;
+      window.clearInterval(refresh);
+      document.removeEventListener("visibilitychange", refreshOnReturn);
+      window.removeEventListener("focus", refreshOnReturn);
+      window.removeEventListener("pageshow", refreshOnReturn);
+    };
   }, []);
   useEffect(() => {
     let active = true;
@@ -142,7 +172,17 @@ export default function App() {
     };
     loadBtc();
     const refresh = window.setInterval(loadBtc, 60_000);
-    return () => { active = false; window.clearInterval(refresh); };
+    const refreshOnReturn = () => { if (document.visibilityState === "visible") void loadBtc(); };
+    document.addEventListener("visibilitychange", refreshOnReturn);
+    window.addEventListener("focus", refreshOnReturn);
+    window.addEventListener("pageshow", refreshOnReturn);
+    return () => {
+      active = false;
+      window.clearInterval(refresh);
+      document.removeEventListener("visibilitychange", refreshOnReturn);
+      window.removeEventListener("focus", refreshOnReturn);
+      window.removeEventListener("pageshow", refreshOnReturn);
+    };
   }, []);
 
   const btcChartRawRange = btcWeek.length > 1 ? {min:Math.min(...btcWeek),max:Math.max(...btcWeek)} : null;
