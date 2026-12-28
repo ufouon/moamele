@@ -2324,3 +2324,47 @@ body{
     padding: 24px 10px 132px !important;
   }
 }
+
+
+/* Refine close-button placement and narrow the plan detail panel. */
+.plan-detail-modal{
+  width:min(430px,94%);
+}
+.plan-detail-modal .modal-head{
+  position:relative;
+  min-height:36px;
+  margin:0 0 2px;
+  display:block;
+}
+.plan-detail-modal .modal-head .icon-btn{
+  position:absolute;
+  top:0;
+  left:0;
+  z-index:5;
+  display:grid;
+  place-items:center;
+  width:34px;
+  height:34px;
+  margin:0;
+}
+@media (max-width: 600px) and (max-height: 950px) {
+  .modal-backdrop:has(.plan-detail-modal){
+    padding-left:14px !important;
+    padding-right:14px !important;
+  }
+  .plan-detail-modal{
+    width:94%;
+    max-width:430px;
+    padding:10px;
+  }
+  .plan-detail-modal .modal-head{
+    min-height:36px;
+    margin-bottom:2px;
+  }
+  .plan-detail-modal .modal-head .icon-btn{
+    top:0;
+    left:0;
+    width:32px;
+    height:32px;
+  }
+}
