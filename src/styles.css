@@ -916,3 +916,21 @@ body{
 .testimonial-controls{display:none!important}
 @keyframes testimonial-arrive{from{opacity:.35;transform:translateX(22px) scale(.985);filter:blur(2px)}to{opacity:1;transform:translateX(0) scale(1);filter:blur(0)}}
 @media(prefers-reduced-motion:reduce){.testimonial-slider .testimonial-card{animation:none}}
+
+/* Home dashboard: welcome panel and two compact live information tiles */
+.home-dashboard{display:flex;flex-direction:column;gap:16px;padding:2px 0 26px}
+.home-welcome{position:relative;overflow:hidden;padding:23px 20px;border:1px solid rgba(132,197,255,.22);border-radius:22px;background:radial-gradient(circle at 8% 0%,rgba(32,137,232,.22),transparent 48%),linear-gradient(145deg,rgba(21,61,120,.62),rgba(5,24,62,.7));box-shadow:inset 0 1px rgba(255,255,255,.12),0 14px 32px rgba(0,5,28,.16);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.home-welcome .eyebrow{color:#62c8ff;letter-spacing:2px;font-size:10px}
+.home-welcome h1{font-size:23px;line-height:1.6;margin:9px 0 3px;color:#f0f8ff}
+.home-welcome h1 span{color:#4ccff1;font-size:18px}
+.home-welcome p{margin:0;color:#afc5e4;font-size:12px;line-height:2}
+.home-info-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.home-info-card{min-width:0;min-height:142px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:10px;padding:15px 13px;border:1px solid rgba(139,197,255,.2);border-radius:18px;background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.018)),rgba(7,27,67,.58);box-shadow:inset 0 1px rgba(255,255,255,.1),0 10px 24px rgba(0,4,24,.13);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.home-info-heading{display:flex;align-items:center;gap:7px;color:#82d5ff;font-size:11px;font-weight:700}
+.home-info-heading svg{flex:none}
+.home-date{font-size:14px;color:#eef7ff;line-height:1.8;white-space:nowrap}
+.home-time{display:flex;align-items:center;gap:6px;color:#b7cce8;font-size:13px;font-variant-numeric:tabular-nums}
+.home-dollar{font-size:19px;line-height:1.4;color:#f1f8ff;font-variant-numeric:tabular-nums;white-space:nowrap}
+.home-currency-unit{font-size:10px;color:#a9c4e5;margin-top:-8px}
+.home-rate-update{font-size:9px;color:#7898c0;line-height:1.5}
+@media(max-width:370px){.home-info-grid{gap:7px}.home-info-card{padding:13px 10px}.home-date{font-size:12px}.home-dollar{font-size:17px}}
