@@ -1689,3 +1689,9 @@ body{
   line-height:1.7;
   text-align:center;
 }
+
+
+/* Slightly raise the subscription selection page content */
+.subscriptions-page{
+  margin-top:-9px;
+}
