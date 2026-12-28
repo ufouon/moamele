@@ -24,6 +24,7 @@ export default function App() {
   const [testimonialTouchX, setTestimonialTouchX] = useState<number | null>(null);
   const [homeNow, setHomeNow] = useState(() => new Date());
   const [usdToman, setUsdToman] = useState<number | null>(null);
+  const [btcUsd, setBtcUsd] = useState<number | null>(null);
   const [usdUpdatedAt, setUsdUpdatedAt] = useState<string>("");
   const [usdLoading, setUsdLoading] = useState(false);
   const [notice, setNotice] = useState("");
@@ -57,6 +58,23 @@ export default function App() {
     };
     loadUsd();
     const refresh = window.setInterval(loadUsd, 60_000);
+    return () => { active = false; window.clearInterval(refresh); };
+  }, []);
+  useEffect(() => {
+    let active = true;
+    const loadBtc = async () => {
+      try {
+        const response = await fetch("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd", { cache: "no-store" });
+        if (!response.ok) throw new Error("BTC price unavailable");
+        const payload = await response.json();
+        const price = Number(payload?.bitcoin?.usd);
+        if (active && Number.isFinite(price) && price > 0) setBtcUsd(price);
+      } catch {
+        // Retain the last successful BTC quote if the provider is temporarily unavailable.
+      }
+    };
+    loadBtc();
+    const refresh = window.setInterval(loadBtc, 60_000);
     return () => { active = false; window.clearInterval(refresh); };
   }, []);
 
@@ -132,16 +150,18 @@ export default function App() {
       </>}
 
       {tab === "home" && <section className="home-dashboard">
-        <section className="home-welcome"><span className="eyebrow">MOAMELE HOME</span><h1>به معامله خوش اومدی!</h1><p>اینجا نقطه شروع تو برای دسترسی به ابزارهای معاملاتی هوشمنده.</p></section>
+        <div className="home-datetime"><span>{new Intl.DateTimeFormat("fa-IR-u-ca-persian",{timeZone:"Asia/Tehran",weekday:"long",day:"numeric",month:"long"}).format(homeNow)}</span><span className="home-datetime-separator">•</span><span>{new Intl.DateTimeFormat("fa-IR",{timeZone:"Asia/Tehran",hour:"2-digit",minute:"2-digit",hour12:false}).format(homeNow)}</span></div>
+        <section className="home-welcome"><h1>به معامله خوش اومدی <span className="welcome-sparkles" aria-hidden="true"><i>✦</i><b>✧</b></span></h1><p>نقطه شروع دسترسی به ابزار معاملاتی هوشمند.</p></section>
         <div className="home-info-grid">
           <section className="home-info-card home-dollar-card">
             <div className="home-info-heading"><DollarSign size={17}/><span>قیمت تتر (USDT)</span></div>
             <strong className="home-dollar">{usdToman === null ? "در حال دریافت..." : usdToman.toLocaleString("fa-IR")}</strong>
             <span className="home-currency-unit">تومان</span>
           </section>
-          <section className="home-info-card home-clock-card">
-            <strong className="home-date">{new Intl.DateTimeFormat("fa-IR-u-ca-persian",{timeZone:"Asia/Tehran",weekday:"long",day:"numeric",month:"long"}).format(homeNow)}</strong>
-            <div className="home-time">{new Intl.DateTimeFormat("fa-IR",{timeZone:"Asia/Tehran",hour:"2-digit",minute:"2-digit",hour12:false}).format(homeNow)}</div>
+          <section className="home-info-card home-btc-card">
+            <div className="home-info-heading"><TrendingUp size={16}/><span>قیمت بیت‌کوین (BTC)</span></div>
+            <strong className="home-dollar">{btcUsd === null ? "در حال دریافت..." : "$" + btcUsd.toLocaleString("en-US",{maximumFractionDigits:0})}</strong>
+            <span className="home-currency-unit">دلار آمریکا</span>
           </section>
         </div>
       </section>}
