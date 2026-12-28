@@ -1944,3 +1944,97 @@ body{
 
 /* Keep subscription modal numeric ranges in a stable left-to-right order */
 .modal-numeric{direction:ltr;unicode-bidi:isolate;white-space:nowrap;display:inline-block}
+
+
+/* Compact subscription selection layout: keep all three plans visible on mobile. */
+@media (max-width: 600px) and (max-height: 950px) {
+  .subscriptions-page {
+    margin-top: -16px;
+  }
+  .subscriptions-page > .page-intro {
+    margin: 7px 0 11px;
+    transform: translateY(-17px);
+  }
+  .subscriptions-page > .page-intro h1 {
+    margin: 7px 0 4px;
+    font-size: 21px;
+    line-height: 1.35;
+  }
+  .subscriptions-page > .page-intro p {
+    font-size: 10px;
+    line-height: 1.65;
+  }
+  .subscriptions-page > .plan-list {
+    transform: translateY(-17px);
+  }
+  .subscriptions-page .plan-list {
+    gap: 8px;
+    padding: 0 1px 3px;
+  }
+  .subscriptions-page .plan-card {
+    min-height: 0;
+    height: 108px;
+    padding: 9px 10px;
+    gap: 9px;
+    border-radius: 17px;
+  }
+  .subscriptions-page .plan-index {
+    width: 49px;
+    height: 49px;
+    flex: 0 0 49px;
+    border-radius: 13px;
+  }
+  .subscriptions-page .plan-info {
+    gap: 3px;
+    padding: 0;
+  }
+  .subscriptions-page .plan-info .plan-heading b {
+    font-size: 11px;
+  }
+  .subscriptions-page .plan-daily,
+  .subscriptions-page .plan-winrate {
+    font-size: 8px;
+    gap: 5px;
+  }
+  .subscriptions-page .plan-daily strong,
+  .subscriptions-page .plan-winrate strong {
+    font-size: 9px;
+  }
+  .subscriptions-page .plan-info .plan-return {
+    margin-top: 0;
+    padding-top: 4px;
+    font-size: 7px;
+    line-height: 1.4;
+  }
+  .subscriptions-page .plan-price-wrap {
+    flex-basis: 49px;
+    width: 49px;
+    min-width: 49px;
+  }
+  .subscriptions-page .plan-price-wrap .plan-price {
+    width: 49px;
+    min-width: 49px;
+    height: 49px;
+    min-height: 49px;
+    flex-basis: 49px;
+    padding: 5px 3px;
+    border-radius: 11px;
+  }
+  .subscriptions-page .plan-price strong {
+    font-size: 13px;
+  }
+  .subscriptions-page .plan-price small {
+    font-size: 7px;
+  }
+  .subscriptions-page .plan-price-wrap .plan-recommend {
+    bottom: calc(100% + 3px);
+    padding: 2px 5px;
+    font-size: 7px;
+  }
+  .subscriptions-page .plan-period-note {
+    margin: -10px 2px 0;
+    padding: 6px 9px;
+    font-size: 8px;
+    line-height: 1.5;
+  }
+}
