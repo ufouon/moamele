@@ -1026,3 +1026,8 @@ body{
 .home-pulse-status.neutral{color:#e6c878}
 .home-pulse-detail{font-size:11px;line-height:2;color:#b5cbe7;margin:9px 0 0}
 .home-pulse-card .home-market-footnote{margin-top:8px}
+
+
+/* Keep the seven-day BTC chart chronological from left to right */
+.home-btc-chart svg{direction:ltr}
+.home-btc-chart svg polygon,.home-btc-chart svg polyline{transform:none}
