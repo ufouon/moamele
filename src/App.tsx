@@ -310,7 +310,7 @@ export default function App() {
             </div>
             <div className="home-chart-axis"><span>۷ روز قبل</span><span>اکنون</span></div>
           </> : <div className="home-chart-empty">در حال دریافت اطلاعات نمودار...</div>}
-          <div className="home-btc-footer"><span>هر کندل: ۴ ساعت</span><span>منبع داده: Binance</span></div>
+          <div className="home-btc-footer"><span>تایم فریم: ۴ ساعته</span><span>منبع داده: Binance</span></div>
         </section>
         <section className="home-market-card home-pulse-card">
           <div className="home-section-heading"><div><span className="home-section-kicker">MARKET PULSE</span><h2>نبض بازار</h2></div></div>
