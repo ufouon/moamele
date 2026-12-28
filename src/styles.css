@@ -1340,3 +1340,18 @@ body{
 .withdraw-review-notice{margin-top:4px}
 .withdraw-submit-btn{margin-top:15px}
 .withdraw-submit-btn:disabled{cursor:not-allowed;color:#aab5c5!important;background:linear-gradient(110deg,#596579,#687487)!important;border-color:#758196!important;box-shadow:none!important;opacity:.72;filter:grayscale(.55)}
+
+
+/* Transaction step headers: title stays right, back control stays left */
+.transaction-step-subhead{
+  display:flex;
+  flex-direction:row-reverse;
+  justify-content:space-between;
+  align-items:center;
+}
+.transaction-step-subhead>b{
+  margin-inline-start:auto;
+  text-align:right;
+  direction:rtl;
+}
+.transaction-step-subhead .back-btn{margin-inline-start:0;margin-inline-end:auto}
