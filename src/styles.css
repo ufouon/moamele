@@ -1300,3 +1300,31 @@ body{
   opacity:.72;
   filter:grayscale(.55);
 }
+
+
+/* Deposit confirmation and invoice prototype screens */
+.deposit-review-card,.deposit-payment-card{
+  padding:18px;
+  border:1px solid rgba(133,190,242,.16);
+  border-radius:20px;
+  background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.015)),rgba(7,27,67,.48);
+  box-shadow:inset 0 1px rgba(255,255,255,.055);
+}
+.deposit-review-amount{display:flex;flex-direction:column;gap:8px;padding:4px 2px 18px;margin-bottom:8px;border-bottom:1px solid rgba(145,190,235,.13)}
+.deposit-review-amount span,.deposit-review-row span,.deposit-address-box>span{font-size:11px;color:#91aac6}
+.deposit-review-amount strong{font-size:30px;line-height:1.3;color:#eaf6ff;direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
+.deposit-review-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 2px;border-bottom:1px solid rgba(145,190,235,.09)}
+.deposit-review-row:last-child{border-bottom:0}
+.deposit-review-row b{font-size:11px;color:#e4f3ff;text-align:left;direction:ltr}
+.deposit-next-btn{margin-top:16px}
+.deposit-payment-card{display:flex;flex-direction:column;align-items:center;gap:15px;text-align:center}
+.payment-status-demo{padding:6px 11px;border-radius:20px;background:rgba(217,154,66,.12);color:#e5b76d;font-size:10px}
+.deposit-payment-amount{font-size:36px;line-height:1.2;color:#eaf6ff;direction:ltr;font-variant-numeric:tabular-nums}
+.deposit-payment-amount small{font-size:15px;color:#8fbde3}
+.deposit-network-pill{padding:7px 12px;border:1px solid rgba(114,178,234,.18);border-radius:20px;color:#a8c9e8;font-size:10px}
+.deposit-qr-placeholder{width:176px;height:176px;border-radius:17px;border:1px dashed rgba(139,197,255,.28);background:rgba(3,18,42,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#8fbde3}
+.deposit-qr-placeholder span{max-width:140px;font-size:9px;line-height:1.7}
+.deposit-address-box{width:100%;display:flex;flex-direction:column;gap:9px;padding:13px;border:1px solid rgba(139,197,255,.14);border-radius:13px;background:rgba(3,18,42,.28)}
+.deposit-address-box b{font-size:11px;color:#dceeff}
+.deposit-pending{color:#e6b45f!important}
+.deposit-payment-card .transaction-hint{margin:0;text-align:right}
