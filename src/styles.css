@@ -2314,3 +2314,13 @@ body{
     font-size: 11px;
   }
 }
+
+
+/* Vertically center the compact plan modal in the usable app area. */
+@media (max-width: 600px) and (max-height: 950px) {
+  .modal-backdrop:has(.plan-detail-modal) {
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 24px 10px 132px !important;
+  }
+}
