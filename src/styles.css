@@ -3752,3 +3752,51 @@ html body #root .app-shell > .modal-backdrop.notifications-backdrop > .modal.not
   .bot-signature-lockup small{min-width:34px;min-height:26px;font-size:12px}
   .bot-hero-signature>p{margin-top:8px!important;padding-top:9px!important}
 }
+
+
+/* Compact the bot hero and give the MOAMELE wordmark a bold geometric feel. */
+.bot-hero-signature{
+  padding-top:14px!important;
+  padding-bottom:13px!important;
+}
+.bot-signature-top{
+  min-height:88px!important;
+  gap:10px!important;
+}
+.bot-signature-visual{
+  flex-basis:108px!important;
+  width:108px!important;
+  height:108px!important;
+}
+.bot-signature-core{
+  width:80px!important;
+  height:80px!important;
+  border-radius:25px!important;
+}
+.bot-signature-orbit-one{width:104px;height:82px}
+.bot-signature-orbit-two{width:116px;height:72px}
+.bot-signature-copy h1{
+  margin-bottom:5px!important;
+}
+.bot-signature-lockup span{
+  font-family:"Arial Black","Montserrat","Helvetica Neue",Arial,sans-serif!important;
+  font-style:normal!important;
+  font-weight:900!important;
+  letter-spacing:1.6px!important;
+  -webkit-text-stroke:.35px currentColor;
+  text-shadow:0 1px 0 rgba(255,255,255,.12),0 5px 16px rgba(0,0,0,.18);
+}
+.bot-hero-signature>p{
+  margin-top:7px!important;
+  padding-top:8px!important;
+}
+@media(max-width:390px){
+  .bot-hero-signature{padding:13px 14px 12px!important}
+  .bot-signature-top{min-height:82px!important;gap:7px!important}
+  .bot-signature-visual{flex-basis:94px!important;width:94px!important;height:94px!important}
+  .bot-signature-core{width:70px!important;height:70px!important;border-radius:22px!important}
+  .bot-signature-orbit-one{width:90px;height:70px}
+  .bot-signature-orbit-two{width:100px;height:62px}
+  .bot-signature-lockup span{font-size:14px!important;letter-spacing:1.2px!important}
+  .bot-hero-signature>p{margin-top:7px!important;padding-top:8px!important}
+}
