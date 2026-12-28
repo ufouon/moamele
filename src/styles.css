@@ -1013,14 +1013,32 @@ body{
 @media(max-width:370px){.home-sentiment-value b{font-size:14px}.home-sentiment-scale{font-size:7px}}
 
 
-/* Free public-data BTC chart and rules-based market pulse */
-.home-btc-chart-wrap{display:flex;align-items:stretch;gap:9px;direction:ltr;height:132px;width:100%;padding:4px 0 0}
-.home-chart-price-axis{width:58px;flex:0 0 58px;display:flex;flex-direction:column;justify-content:space-between;padding:5px 0 17px;color:#91abc9;font-size:8px;line-height:1;white-space:nowrap;text-align:left}
-.home-btc-chart{height:116px;min-width:0;flex:1;padding:4px 0 0}
-.home-btc-chart svg{display:block;width:100%;height:100%;overflow:visible}
-.home-chart-change{font-size:9px;color:#a9c5e5;white-space:nowrap;direction:ltr}
-.home-chart-empty{height:116px;display:grid;place-items:center;color:#8faaca;font-size:10px;border-radius:12px;background:rgba(3,19,51,.25)}
-.home-chart-axis{display:flex;direction:ltr;justify-content:space-between;margin-top:5px;color:#7898bd;font-size:8px}
+/* Refined Bitcoin weekly chart */
+.home-btc-chart-card{padding:18px 16px 14px;overflow:hidden}
+.home-btc-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:17px;direction:rtl}
+.home-btc-title{min-width:0;padding-top:2px}
+.home-btc-title .home-section-kicker{display:block}
+.home-btc-title .home-section-kicker i{font-style:normal;opacity:.65;padding:0 2px}
+.home-btc-title h2{margin:5px 0 0;color:#eef8ff;font-size:15px;line-height:1.65}
+.home-btc-change{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex:none;min-width:95px;padding:7px 10px;border:1px solid rgba(143,193,239,.16);border-radius:11px;background:rgba(3,19,51,.28);text-align:right}
+.home-btc-change span{font-size:8px;color:#91aacb;white-space:nowrap}
+.home-btc-change strong{font-size:14px;line-height:1.2;font-weight:800;font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.home-btc-change.positive strong{color:#65e0ae}
+.home-btc-change.negative strong{color:#ff8e9a}
+.home-btc-change.neutral strong{color:#c4d8f0}
+.home-btc-summary{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:15px;direction:rtl}
+.home-btc-summary-item{display:flex;flex-direction:column;gap:5px;min-width:0;padding:9px 10px;border:1px solid rgba(142,196,255,.12);border-radius:11px;background:rgba(3,19,51,.24)}
+.home-btc-summary-item span{font-size:9px;color:#91aacb}
+.home-btc-summary-item strong{font-size:12px;line-height:1.2;color:#dcecff;font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate;text-align:right}
+.home-btc-summary-item.is-current{border-color:rgba(86,205,255,.24);background:linear-gradient(135deg,rgba(62,172,232,.12),rgba(3,19,51,.25))}
+.home-btc-summary-item.is-current strong{color:#78d9ff}
+.home-btc-chart-wrap{display:flex;align-items:stretch;gap:9px;direction:ltr;height:150px;width:100%}
+.home-chart-price-axis{width:66px;flex:0 0 66px;display:flex;flex-direction:column;justify-content:space-between;padding:1px 0;color:#91abc9;font-size:8px;line-height:1;white-space:nowrap;text-align:left;font-variant-numeric:tabular-nums}
+.home-btc-chart{height:150px;min-width:0;flex:1}
+.home-btc-chart svg{display:block;width:100%;height:100%;overflow:visible;direction:ltr}
+.home-chart-empty{min-height:130px;display:grid;place-items:center;color:#8faaca;font-size:10px;border-radius:12px;background:rgba(3,19,51,.25)}
+.home-chart-axis{display:flex;direction:ltr;justify-content:space-between;margin:8px 0 0 75px;color:#7898bd;font-size:9px}
+.home-btc-footer{display:flex;justify-content:space-between;gap:10px;margin-top:13px;padding-top:10px;border-top:1px solid rgba(145,190,235,.1);direction:rtl;color:#7895b9;font-size:8px}
 .home-pulse-status{display:flex;align-items:center;gap:9px;font-size:17px;font-weight:800}
 .home-pulse-status i{width:10px;height:10px;border-radius:50%;box-shadow:0 0 12px currentColor;background:currentColor}
 .home-pulse-status.positive{color:#65e0ae}
@@ -1029,7 +1047,17 @@ body{
 .home-pulse-detail{font-size:11px;line-height:2;color:#b5cbe7;margin:9px 0 0}
 .home-pulse-card .home-market-footnote{margin-top:8px}
 
-
-/* Keep the seven-day BTC chart chronological from left to right */
-.home-btc-chart svg{direction:ltr}
-.home-btc-chart svg polygon,.home-btc-chart svg polyline{transform:none}
+@media(max-width:370px){
+  .home-btc-chart-card{padding:15px 12px 12px}
+  .home-btc-heading{gap:7px;margin-bottom:14px}
+  .home-btc-title h2{font-size:13px}
+  .home-btc-change{min-width:88px;padding:6px 8px}
+  .home-btc-change strong{font-size:12px}
+  .home-btc-summary{gap:7px;margin-bottom:12px}
+  .home-btc-summary-item{padding:8px}
+  .home-btc-summary-item strong{font-size:11px}
+  .home-btc-chart-wrap{gap:7px;height:138px}
+  .home-chart-price-axis{width:60px;flex-basis:60px;font-size:7px}
+  .home-btc-chart{height:138px}
+  .home-chart-axis{margin-left:67px;font-size:8px}
+}
