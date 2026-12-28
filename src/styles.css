@@ -822,3 +822,7 @@ body{
 .about-signoff span{font-size:10px;color:#79bfff}
 .about-hero p{max-width:100%;padding-left:92px}
 @media(max-width:390px){.about-block{padding:16px 14px}.about-block p{font-size:11px}.value-grid{gap:7px}.value-card{padding:10px}}
+
+/* Center the footer copyright and remove the demo suffix */
+.footer-note{justify-content:center;text-align:center}
+.footer-note span{display:none!important}
