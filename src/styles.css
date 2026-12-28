@@ -1020,7 +1020,7 @@ body{
 .home-btc-title .home-section-kicker{display:block}
 .home-btc-title .home-section-kicker i{font-style:normal;opacity:.65;padding:0 2px}
 .home-btc-title h2{margin:5px 0 0;color:#eef8ff;font-size:15px;line-height:1.65}
-.home-btc-change{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex:none;min-width:95px;padding:7px 10px;border:1px solid rgba(143,193,239,.16);border-radius:11px;background:rgba(3,19,51,.28);text-align:right}
+.home-btc-change{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:7px;flex:none;min-width:126px;padding:6px 9px;border:1px solid rgba(143,193,239,.16);border-radius:10px;background:rgba(3,19,51,.28);text-align:right;min-height:32px}
 .home-btc-change span{font-size:8px;color:#91aacb;white-space:nowrap}
 .home-btc-change strong{font-size:14px;line-height:1.2;font-weight:800;font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
 .home-btc-change.positive strong{color:#65e0ae}
@@ -1051,7 +1051,7 @@ body{
   .home-btc-chart-card{padding:15px 12px 12px}
   .home-btc-heading{gap:7px;margin-bottom:14px}
   .home-btc-title h2{font-size:13px}
-  .home-btc-change{min-width:88px;padding:6px 8px}
+  .home-btc-change{min-width:118px;padding:5px 7px;min-height:30px}
   .home-btc-change strong{font-size:12px}
   .home-btc-summary{gap:7px;margin-bottom:12px}
   .home-btc-summary-item{padding:6px 8px;min-height:31px}
