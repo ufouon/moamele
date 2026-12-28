@@ -2933,3 +2933,188 @@ body{
   transform-origin:top left!important;
   align-self:flex-start!important;
 }
+
+
+/* Signature hero composition for the MOAMELE trading bot. */
+.bot-hero{
+  padding:22px 20px 21px;
+  border:1px solid rgba(91,190,255,.52);
+  background:
+    radial-gradient(ellipse at 9% 88%,rgba(0,218,245,.14),transparent 38%),
+    radial-gradient(ellipse at 83% 8%,rgba(38,147,255,.22),transparent 42%),
+    linear-gradient(132deg,#103a82 0%,#09275f 55%,#061a47 100%);
+  box-shadow:
+    inset 0 1px rgba(255,255,255,.13),
+    inset 0 -24px 42px rgba(0,7,31,.14),
+    0 16px 38px rgba(0,7,32,.25),
+    0 0 28px rgba(0,142,255,.13);
+}
+.bot-hero:before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  width:230px;
+  height:230px;
+  left:-130px;
+  bottom:-150px;
+  border:1px solid rgba(88,211,255,.22);
+  border-radius:50%;
+  box-shadow:0 0 0 18px rgba(73,194,255,.045),0 0 0 38px rgba(73,194,255,.028),0 0 45px rgba(0,169,255,.12);
+  pointer-events:none;
+}
+.bot-hero:after{
+  width:210px;
+  height:210px;
+  left:-112px;
+  top:42px;
+  border-color:rgba(87,207,255,.17);
+  box-shadow:0 0 0 18px rgba(73,194,255,.035),0 0 0 37px rgba(73,194,255,.022);
+}
+.bot-hero .hero-top{
+  position:relative;
+  z-index:2;
+  min-height:30px;
+}
+.bot-hero .live-pill{
+  padding:7px 12px;
+  border:1px solid rgba(93,232,203,.34);
+  background:linear-gradient(120deg,rgba(39,171,154,.23),rgba(8,93,119,.18));
+  color:#a0f4e3;
+  box-shadow:inset 0 1px rgba(255,255,255,.10),0 0 18px rgba(48,224,190,.10);
+  letter-spacing:1.15px;
+}
+.bot-hero .live-pill i{
+  width:7px;
+  height:7px;
+  box-shadow:0 0 5px #55d5a5,0 0 13px rgba(85,213,165,.85);
+}
+.bot-hero .bot-title-row{
+  position:relative;
+  min-height:132px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  direction:rtl;
+  margin:12px 0 10px;
+}
+.bot-hero .bot-title-row h1{
+  position:relative;
+  z-index:2;
+  flex:1 1 auto;
+  min-width:0;
+  margin:0;
+  font-size:clamp(24px,6.2vw,30px);
+  line-height:1.48;
+  letter-spacing:-.35px;
+  text-shadow:0 5px 20px rgba(0,0,0,.24),0 0 18px rgba(70,174,255,.12);
+}
+.bot-hero .bot-title-row h1 em{
+  display:inline-block;
+  margin-top:2px;
+  color:#55dfff;
+  text-shadow:0 0 18px rgba(48,194,255,.28);
+}
+.bot-visual{
+  position:relative;
+  display:grid;
+  place-items:center;
+  flex:0 0 124px;
+  width:124px;
+  height:124px;
+  isolation:isolate;
+}
+.bot-visual:before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:18px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(0,193,255,.22),rgba(0,107,220,.10) 48%,transparent 73%);
+  filter:blur(5px);
+}
+.bot-visual .bot-symbol{
+  position:relative;
+  z-index:2;
+  display:grid;
+  place-items:center;
+  width:68px;
+  height:68px;
+  margin:0;
+  border:1px solid rgba(117,224,255,.62);
+  border-radius:22px;
+  color:#e7fbff;
+  background:linear-gradient(145deg,rgba(29,128,207,.96),rgba(7,48,112,.98) 72%);
+  box-shadow:
+    inset 0 1px rgba(255,255,255,.24),
+    inset 0 -8px 18px rgba(0,13,51,.24),
+    0 0 0 6px rgba(47,176,255,.055),
+    0 0 26px rgba(0,187,255,.28),
+    0 12px 24px rgba(0,5,28,.26);
+}
+.bot-visual .bot-symbol svg{
+  filter:drop-shadow(0 0 8px rgba(99,228,255,.55));
+}
+.bot-orbit{
+  position:absolute;
+  z-index:0;
+  border:1px solid rgba(105,220,255,.26);
+  border-radius:50%;
+  pointer-events:none;
+}
+.bot-orbit-one{
+  width:104px;
+  height:104px;
+  transform:rotate(-28deg) scaleX(.72);
+  border-left-color:rgba(77,222,255,.65);
+  border-right-color:rgba(77,222,255,.12);
+  box-shadow:0 0 12px rgba(0,188,255,.10);
+}
+.bot-orbit-two{
+  width:122px;
+  height:76px;
+  transform:rotate(38deg);
+  border-top-color:rgba(79,222,255,.55);
+  border-bottom-color:rgba(79,222,255,.10);
+}
+.bot-orbit-dot{
+  position:absolute;
+  z-index:3;
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:#4de5ff;
+  box-shadow:0 0 10px rgba(77,229,255,.9),0 0 20px rgba(77,229,255,.5);
+}
+.bot-orbit-dot-one{top:12px;right:24px}
+.bot-orbit-dot-two{bottom:17px;left:19px;background:#67b8ff;box-shadow:0 0 10px rgba(103,184,255,.85)}
+.bot-hero>p{
+  position:relative;
+  z-index:1;
+  max-width:none;
+  margin-top:4px;
+  padding-top:14px;
+  border-top:1px solid rgba(132,207,255,.17);
+  color:#c0d7f2;
+  font-size:12px;
+  line-height:2.05;
+  text-shadow:0 1px rgba(0,0,0,.15);
+}
+@media(max-width:380px){
+  .bot-hero{padding:17px 15px 18px}
+  .bot-hero .bot-title-row{min-height:112px;gap:6px;margin:9px 0 8px}
+  .bot-hero .bot-title-row h1{font-size:23px}
+  .bot-visual{flex-basis:104px;width:104px;height:104px}
+  .bot-visual .bot-symbol{width:60px;height:60px;border-radius:19px}
+  .bot-orbit-one{width:90px;height:90px}
+  .bot-orbit-two{width:104px;height:65px}
+  .bot-hero>p{font-size:11px;line-height:1.95;padding-top:11px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .bot-orbit-one{animation:botOrbitPulse 5.5s ease-in-out infinite alternate}
+  .bot-orbit-two{animation:botOrbitPulse 6.5s ease-in-out infinite alternate-reverse}
+  @keyframes botOrbitPulse{
+    from{opacity:.55;filter:drop-shadow(0 0 1px rgba(70,218,255,.08))}
+    to{opacity:1;filter:drop-shadow(0 0 5px rgba(70,218,255,.25))}
+  }
+}
