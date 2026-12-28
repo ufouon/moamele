@@ -3834,3 +3834,38 @@ html body #root .app-shell > .modal-backdrop.notifications-backdrop > .modal.not
   .bot-signature-orbit-two{width:94px;height:58px}
   .bot-hero-signature>p{margin-top:5px!important;padding-top:6px!important}
 }
+
+
+/* Additional subtle height reduction while preserving the hero layout. */
+.bot-hero-signature{
+  padding-top:7px!important;
+  padding-bottom:7px!important;
+}
+.bot-signature-top{
+  min-height:68px!important;
+}
+.bot-signature-visual{
+  flex-basis:82px!important;
+  width:82px!important;
+  height:82px!important;
+}
+.bot-signature-core{
+  width:62px!important;
+  height:62px!important;
+  border-radius:20px!important;
+}
+.bot-signature-orbit-one{width:78px;height:60px}
+.bot-signature-orbit-two{width:86px;height:54px}
+.bot-hero-signature>p{
+  margin-top:4px!important;
+  padding-top:5px!important;
+}
+@media(max-width:390px){
+  .bot-hero-signature{padding-top:7px!important;padding-bottom:7px!important}
+  .bot-signature-top{min-height:64px!important}
+  .bot-signature-visual{flex-basis:76px!important;width:76px!important;height:76px!important}
+  .bot-signature-core{width:58px!important;height:58px!important}
+  .bot-signature-orbit-one{width:72px;height:56px}
+  .bot-signature-orbit-two{width:80px;height:50px}
+  .bot-hero-signature>p{margin-top:4px!important;padding-top:5px!important}
+}
