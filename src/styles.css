@@ -1169,3 +1169,19 @@ body{
 .referral-stats b{font-size:15px;color:#dcecff}
 .referral-footnote{margin:10px 2px 0;color:#7892b1;font-size:8px;line-height:1.9}
 @media(max-width:360px){.referral-stats{gap:5px}.referral-stats>div{padding:9px 5px}.referral-stats span{font-size:7px}}
+
+
+/* Account profile and security panels */
+.account-details-card{padding:14px;border:1px solid rgba(139,197,255,.16);border-radius:15px;background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.012)),rgba(7,27,67,.48);box-shadow:inset 0 1px rgba(255,255,255,.07)}
+.account-detail-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 1px;border-bottom:1px solid rgba(145,190,235,.1)}
+.account-detail-row:last-child{border-bottom:0;padding-bottom:2px}
+.account-detail-row>span{flex:none;color:#8da8c8;font-size:9px}
+.account-detail-row>b{min-width:0;color:#dcecff;font-size:9px;text-align:left;line-height:1.7}
+.account-status-pending{color:#d8bd83!important}
+.account-status-pending i{display:inline-block;width:6px;height:6px;margin-left:5px;border-radius:50%;background:#d8bd83;vertical-align:middle}
+.security-summary{display:flex;align-items:center;gap:10px;padding-bottom:12px;margin-bottom:2px;border-bottom:1px solid rgba(145,190,235,.1)}
+.security-summary-icon{width:37px;height:37px;display:grid;place-items:center;flex:none;border-radius:12px;background:rgba(66,151,213,.15);color:#89d6ff}
+.security-summary>div{min-width:0}
+.security-summary b{display:block;color:#e5f3ff;font-size:10px}
+.security-summary p{margin:4px 0 0;color:#8da7c6;font-size:8px;line-height:1.8}
+@media(max-width:360px){.account-detail-row{gap:7px}.account-detail-row>b{font-size:8px}}
