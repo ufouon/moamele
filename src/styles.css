@@ -3285,3 +3285,34 @@ html body .modal-backdrop.notifications-backdrop > .notifications-modal{
   background:#ff7180;
   box-shadow:0 0 8px rgba(255,113,128,.5);
 }
+
+
+/* Final notification popover anchor: directly below the bell on the header's left. */
+html body #root .modal-backdrop.notifications-backdrop{
+  position:fixed!important;
+  inset:0!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  justify-content:flex-start!important;
+  padding:64px 18px 0!important;
+  box-sizing:border-box!important;
+}
+html body #root .modal-backdrop.notifications-backdrop > .modal.notifications-modal{
+  position:relative!important;
+  inset:auto!important;
+  display:block!important;
+  flex:0 0 auto!important;
+  align-self:flex-start!important;
+  width:min(310px,calc(100vw - 36px))!important;
+  max-width:calc(100vw - 36px)!important;
+  margin:0!important;
+  translate:0 0!important;
+  transform:none!important;
+  transform-origin:top left!important;
+  animation:bell-popover-enter .2s ease-out both!important;
+}
+@keyframes bell-popover-enter{
+  from{opacity:0;transform:translate(-8px,-6px) scale(.97)}
+  to{opacity:1;transform:translate(0,0) scale(1)}
+}
