@@ -1118,3 +1118,33 @@ body{
 .transaction-hint svg{flex:none;margin-top:2px}
 .transaction-submit{height:46px;margin-top:17px;border-radius:12px;background:linear-gradient(105deg,#1689c8,#245eaa);box-shadow:0 8px 20px rgba(13,100,174,.2)}
 .transaction-disclaimer{margin:10px 3px 0;text-align:center;color:#718cab;font-size:8px;line-height:1.8}
+
+
+/* Account dashboard: wallet breakdown, subscription state and transaction filters */
+.wallet-overview{position:relative;overflow:hidden;background:radial-gradient(circle at 100% 0%,rgba(55,151,226,.20),transparent 43%),linear-gradient(135deg,#153858,#10243b 70%,#102039)}
+.wallet-secure{display:flex;align-items:center;gap:5px;color:#8fbde3;font-size:8px}
+.wallet-total{font-size:30px!important;letter-spacing:.2px}
+.wallet-breakdown{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:0 0 17px}
+.wallet-breakdown>div{display:flex;flex-direction:column;gap:6px;padding:10px 11px;border:1px solid rgba(151,205,247,.15);border-radius:11px;background:rgba(3,18,42,.24)}
+.wallet-breakdown span{font-size:9px;color:#91aac6}
+.wallet-breakdown b{font-size:12px;color:#dceeff;font-variant-numeric:tabular-nums;direction:ltr;text-align:right}
+.wallet-data-note{margin:11px 1px 0;color:#829bb8;font-size:8px;line-height:1.8}
+.subscription-card{padding:15px;border:1px solid rgba(139,197,255,.17);border-radius:16px;background:linear-gradient(145deg,rgba(255,255,255,.06),rgba(255,255,255,.015)),rgba(7,27,67,.48);box-shadow:inset 0 1px rgba(255,255,255,.07)}
+.subscription-card-top{display:flex;align-items:center;gap:10px}
+.subscription-icon{width:39px;height:39px;display:grid;place-items:center;flex:none;border-radius:12px;background:rgba(64,147,214,.16);color:#85d4ff}
+.subscription-card-top>div{display:flex;flex-direction:column;gap:5px;min-width:0}
+.subscription-card-top b{font-size:11px;color:#e8f5ff}
+.subscription-card-top span:not(.subscription-icon){font-size:9px;line-height:1.7;color:#91aacb}
+.subscription-details{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:15px;padding:12px 0;border-top:1px solid rgba(145,190,235,.1);border-bottom:1px solid rgba(145,190,235,.1)}
+.subscription-details>div{display:flex;flex-direction:column;gap:5px}
+.subscription-details span{font-size:9px;color:#849fbe}
+.subscription-details b{font-size:11px;color:#dcecff}
+.subscription-card .outline-wide{margin-top:13px}
+.history-filter{display:flex;gap:6px;overflow-x:auto;padding:1px 0 10px;scrollbar-width:none}
+.history-filter::-webkit-scrollbar{display:none}
+.history-filter button{flex:none;padding:7px 13px;border:1px solid rgba(139,197,255,.15);border-radius:20px;background:rgba(7,27,67,.45);color:#91a9c7;font-size:9px;transition:.2s}
+.history-filter button.active{border-color:rgba(83,190,246,.45);background:linear-gradient(120deg,rgba(32,128,190,.28),rgba(24,73,132,.34));color:#d9f3ff;box-shadow:inset 0 1px rgba(255,255,255,.08)}
+.history-empty-card{display:flex;flex-direction:column;align-items:center;text-align:center;padding:22px 16px}
+.history-empty-icon{width:43px;height:43px;display:grid;place-items:center;border:1px solid rgba(132,195,244,.17);border-radius:14px;background:rgba(48,120,181,.13);color:#83cfff;margin-bottom:10px}
+.history-empty-card>b{font-size:11px;color:#d9eaff}
+.history-empty-card>p{max-width:260px;margin:7px 0 0;color:#819ab9;font-size:9px;line-height:1.9}
