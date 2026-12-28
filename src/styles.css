@@ -904,3 +904,15 @@ body{
 .testimonial-slide .dots span.selected{width:27px;background:#13cce7}
 .testimonial-controls{display:none!important}
 @media(prefers-reduced-motion:reduce){.testimonial-track{transition:none}}
+
+/* Restore the original stable testimonial transition; swipe remains enabled */
+.testimonial-slider{display:block;width:100%;overflow:hidden;border-radius:20px;touch-action:pan-y}
+.testimonial-track,.testimonial-slide{display:contents!important}
+.testimonial-slider .testimonial-card{display:block;width:100%;animation:testimonial-arrive .48s cubic-bezier(.22,.75,.25,1) both;will-change:transform,opacity}
+.testimonial-slider .testimonial-foot{display:flex;align-items:center;gap:10px}
+.testimonial-slider .dots{display:flex;align-items:center;gap:7px;margin-inline-start:auto}
+.testimonial-slider .dots span{display:block;width:9px;height:9px;border-radius:99px;background:rgba(112,157,218,.42);transition:width .25s ease,background .25s ease}
+.testimonial-slider .dots span.selected{width:27px;background:#13cce7}
+.testimonial-controls{display:none!important}
+@keyframes testimonial-arrive{from{opacity:.35;transform:translateX(22px) scale(.985);filter:blur(2px)}to{opacity:1;transform:translateX(0) scale(1);filter:blur(0)}}
+@media(prefers-reduced-motion:reduce){.testimonial-slider .testimonial-card{animation:none}}
