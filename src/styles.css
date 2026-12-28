@@ -2607,3 +2607,10 @@ body{
   unicode-bidi:isolate;
   white-space:nowrap;
 }
+
+
+/* Remove the former English eyebrow space and lift subscription content equally. */
+.subscriptions-page .page-intro{
+  margin-top:0 !important;
+  padding-top:0 !important;
+}
