@@ -106,39 +106,49 @@ export default function App() {
   useEffect(() => {
     let active = true;
     const loadMarketExtras = async () => {
-      try {
-        const [sentimentResponse, globalResponse, coinsResponse] = await Promise.all([
-          fetch("https://api.alternative.me/fng/?limit=1", { cache: "no-store" }),
-          fetch("https://api.coingecko.com/api/v3/global", { cache: "no-store" }),
-          fetch("https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=100&page=1&price_change_percentage=24h", { cache: "no-store" })
-        ]);
-        if (!sentimentResponse.ok || !globalResponse.ok || !coinsResponse.ok) throw new Error("Market overview unavailable");
-        const [sentimentPayload, globalPayload, coinsPayload] = await Promise.all([sentimentResponse.json(), globalResponse.json(), coinsResponse.json()]);
-        const sentiment = sentimentPayload?.data?.[0];
-        const global = globalPayload?.data;
-        if (!active) return;
-        if (sentiment && Number.isFinite(Number(sentiment.value))) setFearGreed({ value: Number(sentiment.value), label: String(sentiment.value_classification || "نامشخص") });
-        if (global) {
-          setMarketOverview({
-            marketCap: Number(global.total_market_cap?.usd) || 0,
-            volume: Number(global.total_volume?.usd) || 0,
-            btcDominance: Number(global.market_cap_percentage?.btc) || 0
-          });
-        }
-        if (Array.isArray(coinsPayload)) {
-          const valid = coinsPayload.filter((coin:any) => Number.isFinite(Number(coin.price_change_percentage_24h)));
+      const tasks = await Promise.allSettled([
+        (async () => {
+          const response = await fetch("https://api.alternative.me/fng/?limit=1", { cache: "no-store" });
+          if (!response.ok) throw new Error("Fear & Greed unavailable");
+          const payload = await response.json();
+          const item = payload?.data?.[0];
+          if (item && Number.isFinite(Number(item.value)) && active) {
+            setFearGreed({ value: Number(item.value), label: String(item.value_classification || "نامشخص") });
+          }
+        })(),
+        (async () => {
+          const response = await fetch("https://api.coingecko.com/api/v3/global", { cache: "no-store" });
+          if (!response.ok) throw new Error("Global market unavailable");
+          const payload = await response.json();
+          const global = payload?.data;
+          if (global && active) {
+            setMarketOverview({
+              marketCap: Number(global.total_market_cap?.usd) || 0,
+              volume: Number(global.total_volume?.usd) || 0,
+              btcDominance: Number(global.market_cap_percentage?.btc) || 0
+            });
+          }
+        })(),
+        (async () => {
+          const response = await fetch("https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=100&page=1&price_change_percentage=24h", { cache: "no-store" });
+          if (!response.ok) throw new Error("Market movers unavailable");
+          const payload = await response.json();
+          if (!Array.isArray(payload)) throw new Error("Invalid market movers response");
+          const valid = payload.filter((coin:any) => Number.isFinite(Number(coin.price_change_percentage_24h)));
           const sorted = [...valid].sort((a:any,b:any) => Number(b.price_change_percentage_24h)-Number(a.price_change_percentage_24h));
-          setMarketMovers({
+          if (active) setMarketMovers({
             gainers: sorted.filter((coin:any) => Number(coin.price_change_percentage_24h)>0).slice(0,3).map((coin:any)=>({symbol:String(coin.symbol).toUpperCase(),change:Number(coin.price_change_percentage_24h)})),
             losers: sorted.filter((coin:any) => Number(coin.price_change_percentage_24h)<0).slice(-3).reverse().map((coin:any)=>({symbol:String(coin.symbol).toUpperCase(),change:Number(coin.price_change_percentage_24h)}))
           });
-        }
-      } catch {
-        // Keep the last successful market snapshot visible if a provider is temporarily unavailable.
-      }
+        })()
+      ]);
+      if (!active) return;
+      tasks.forEach((task,index) => {
+        if (task.status === "rejected") console.warn("Market data source failed:", ["fear-greed","global-market","top-movers"][index], task.reason);
+      });
     };
-    loadMarketExtras();
-    const refresh = window.setInterval(loadMarketExtras, 5 * 60_000);
+    void loadMarketExtras();
+    const refresh = window.setInterval(() => { void loadMarketExtras(); }, 5 * 60_000);
     const refreshOnReturn = () => { if (document.visibilityState === "visible") void loadMarketExtras(); };
     document.addEventListener("visibilitychange", refreshOnReturn);
     window.addEventListener("focus", refreshOnReturn);
