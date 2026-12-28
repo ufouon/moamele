@@ -1382,3 +1382,71 @@ body{
   background:rgba(255,124,134,.10);
   border:1px solid rgba(255,124,134,.22);
 }
+
+
+/* Deposit flow layout refinements */
+.transaction-step-subhead{
+  direction:ltr!important;
+  flex-direction:row!important;
+  justify-content:flex-start!important;
+}
+.deposit-payment-status{
+  align-self:center;
+  text-align:center;
+  margin:2px auto 0;
+  min-width:150px;
+}
+.deposit-address-copy{
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  text-align:right;
+}
+.deposit-address-copy>span{
+  color:#91aac6;
+  font-size:11px;
+}
+.deposit-address-control{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  width:100%;
+  padding:7px;
+  border:1px solid rgba(139,197,255,.18);
+  border-radius:13px;
+  background:rgba(3,18,42,.35);
+}
+.deposit-address-control input{
+  flex:1;
+  min-width:0;
+  border:0;
+  outline:0;
+  background:transparent;
+  color:#dceeff;
+  text-align:left;
+  direction:ltr;
+  font:inherit;
+  font-size:11px;
+  padding:8px 6px;
+}
+.deposit-address-control input::placeholder{
+  color:#718cab;
+  text-align:right;
+  direction:rtl;
+}
+.deposit-address-control button{
+  width:38px;
+  height:38px;
+  flex:none;
+  display:grid;
+  place-items:center;
+  border:1px solid rgba(139,197,255,.2);
+  border-radius:10px;
+  background:rgba(72,145,207,.12);
+  color:#9bcdf5;
+}
+.deposit-address-control button:disabled{
+  opacity:.45;
+  cursor:not-allowed;
+}
