@@ -826,3 +826,9 @@ body{
 /* Center the footer copyright and remove the demo suffix */
 .footer-note{justify-content:center;text-align:center}
 .footer-note span{display:none!important}
+
+/* Header refinements: supplied brand artwork, lowered wordmark, notification bell */
+.brand-copy{transform:translateY(7px)}
+.brand-logo{object-fit:contain;padding:0;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+.notification-btn{color:#d9edff}
+.notification-btn svg{stroke-width:1.9}
