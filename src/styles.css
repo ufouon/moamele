@@ -1185,3 +1185,12 @@ body{
 .security-summary b{display:block;color:#e5f3ff;font-size:10px}
 .security-summary p{margin:4px 0 0;color:#8da7c6;font-size:8px;line-height:1.8}
 @media(max-width:360px){.account-detail-row{gap:7px}.account-detail-row>b{font-size:8px}}
+
+
+/* Centered wallet transaction dialogs and quick amount buttons */
+.transaction-modal-backdrop{align-items:center!important;padding:18px 15px max(18px,env(safe-area-inset-bottom))}
+.transaction-modal-backdrop .modal{max-height:calc(100dvh - 36px);overflow-y:auto;overscroll-behavior:contain}
+.amount-presets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:9px}
+.amount-presets button{min-width:0;height:35px;border:1px solid rgba(112,177,235,.22);border-radius:9px;background:rgba(9,34,76,.7);color:#a9c9e8;font-size:10px;font-weight:700;direction:ltr;transition:background .15s,border-color .15s}
+.amount-presets button.selected{border-color:#55a9ed;background:rgba(40,119,184,.35);color:#e5f5ff;box-shadow:inset 0 0 0 1px rgba(85,169,237,.18)}
+@media(max-width:360px){.amount-presets{gap:5px}.amount-presets button{font-size:9px}}
