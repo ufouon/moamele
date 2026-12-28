@@ -3800,3 +3800,37 @@ html body #root .app-shell > .modal-backdrop.notifications-backdrop > .modal.not
   .bot-signature-lockup span{font-size:14px!important;letter-spacing:1.2px!important}
   .bot-hero-signature>p{margin-top:7px!important;padding-top:8px!important}
 }
+
+
+/* Final small height reduction for the bot hero card. */
+.bot-hero-signature{
+  padding-top:10px!important;
+  padding-bottom:10px!important;
+}
+.bot-signature-top{
+  min-height:78px!important;
+}
+.bot-signature-visual{
+  flex-basis:96px!important;
+  width:96px!important;
+  height:96px!important;
+}
+.bot-signature-core{
+  width:72px!important;
+  height:72px!important;
+}
+.bot-signature-orbit-one{width:92px;height:72px}
+.bot-signature-orbit-two{width:102px;height:64px}
+.bot-hero-signature>p{
+  margin-top:5px!important;
+  padding-top:7px!important;
+}
+@media(max-width:390px){
+  .bot-hero-signature{padding-top:9px!important;padding-bottom:9px!important}
+  .bot-signature-top{min-height:74px!important}
+  .bot-signature-visual{flex-basis:88px!important;width:88px!important;height:88px!important}
+  .bot-signature-core{width:66px!important;height:66px!important}
+  .bot-signature-orbit-one{width:84px;height:66px}
+  .bot-signature-orbit-two{width:94px;height:58px}
+  .bot-hero-signature>p{margin-top:5px!important;padding-top:6px!important}
+}
