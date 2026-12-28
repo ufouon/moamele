@@ -3415,3 +3415,17 @@ html body #root .app-shell .bot-subscription-section .subscription-status-badge{
   right:auto!important;
   margin:0!important;
 }
+
+
+/* Make the complete header strip one continuous surface, including both side gutters. */
+html body #root .app-shell .topbar{
+  width:calc(100% + 36px)!important;
+  margin-left:-18px!important;
+  padding-left:18px!important;
+  padding-right:18px!important;
+  box-sizing:border-box!important;
+  background:#0a214b!important;
+  background-image:none!important;
+  border-bottom:1px solid rgba(139,190,239,.16)!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.035)!important;
+}
