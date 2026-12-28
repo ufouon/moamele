@@ -1702,3 +1702,17 @@ body{
 .subscriptions-page > .plan-list{
   transform:translateY(-12px);
 }
+
+
+/* Plan-specific artwork replaces the generic sparkle */
+.plan-index{
+  overflow:hidden;
+  padding:0;
+}
+.plan-index img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:inherit;
+}
