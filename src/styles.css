@@ -3703,3 +3703,52 @@ html body #root .app-shell > .modal-backdrop.notifications-backdrop > .modal.not
   min-height:42px;
   margin-top:8px;
 }
+
+
+/* Refined compact signature: no logo tile or enclosing wordmark capsule. */
+.bot-hero-signature{
+  padding:18px 20px 16px!important;
+}
+.bot-signature-top{
+  min-height:112px;
+  gap:12px;
+}
+.bot-signature-copy h1{
+  margin-bottom:7px!important;
+}
+.bot-signature-lockup{
+  display:inline-flex;
+  width:max-content;
+  min-height:0;
+  padding:0;
+  gap:9px;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+}
+.bot-signature-lockup span{
+  font-style:italic;
+  font-weight:800;
+  letter-spacing:1.2px;
+}
+.bot-signature-lockup small{
+  min-width:38px;
+  min-height:29px;
+  padding:2px 7px;
+  border-radius:10px;
+  font-size:14px;
+}
+.bot-hero-signature>p{
+  margin-top:10px!important;
+  padding-top:10px!important;
+}
+@media(max-width:390px){
+  .bot-hero-signature{padding:15px 14px 14px!important}
+  .bot-signature-top{min-height:98px;gap:8px}
+  .bot-signature-copy h1{margin-bottom:6px!important}
+  .bot-signature-lockup{min-height:0;gap:7px;padding:0}
+  .bot-signature-lockup span{font-size:14px;letter-spacing:1px}
+  .bot-signature-lockup small{min-width:34px;min-height:26px;font-size:12px}
+  .bot-hero-signature>p{margin-top:8px!important;padding-top:9px!important}
+}
