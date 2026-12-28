@@ -25,6 +25,9 @@ export default function App() {
   const [homeNow, setHomeNow] = useState(() => new Date());
   const [usdToman, setUsdToman] = useState<number | null>(null);
   const [btcUsd, setBtcUsd] = useState<number | null>(null);
+  const [fearGreed, setFearGreed] = useState<{value:number;label:string} | null>(null);
+  const [marketOverview, setMarketOverview] = useState<{marketCap:number;volume:number;btcDominance:number} | null>(null);
+  const [marketMovers, setMarketMovers] = useState<{gainers:{symbol:string;change:number}[];losers:{symbol:string;change:number}[]}>({gainers:[],losers:[]});
   const [usdUpdatedAt, setUsdUpdatedAt] = useState<string>("");
   const [usdLoading, setUsdLoading] = useState(false);
   const [notice, setNotice] = useState("");
@@ -58,6 +61,42 @@ export default function App() {
     };
     loadUsd();
     const refresh = window.setInterval(loadUsd, 60_000);
+    return () => { active = false; window.clearInterval(refresh); };
+  }, []);
+  useEffect(() => {
+    let active = true;
+    const loadMarketExtras = async () => {
+      try {
+        const [sentimentResponse, globalResponse, coinsResponse] = await Promise.all([
+          fetch("https://api.alternative.me/fng/?limit=1", { cache: "no-store" }),
+          fetch("https://api.coingecko.com/api/v3/global", { cache: "no-store" }),
+          fetch("https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=100&page=1&price_change_percentage=24h", { cache: "no-store" })
+        ]);
+        if (!sentimentResponse.ok || !globalResponse.ok || !coinsResponse.ok) throw new Error("Market overview unavailable");
+        const [sentimentPayload, globalPayload, coinsPayload] = await Promise.all([sentimentResponse.json(), globalResponse.json(), coinsResponse.json()]);
+        const sentiment = sentimentPayload?.data?.[0];
+        const global = globalPayload?.data;
+        if (!active) return;
+        if (sentiment && Number.isFinite(Number(sentiment.value))) setFearGreed({ value: Number(sentiment.value), label: String(sentiment.value_classification || "نامشخص") });
+        if (global) setMarketOverview({
+          marketCap: Number(global.total_market_cap?.usd) || 0,
+          volume: Number(global.total_volume?.usd) || 0,
+          btcDominance: Number(global.market_cap_percentage?.btc) || 0
+        });
+        if (Array.isArray(coinsPayload)) {
+          const valid = coinsPayload.filter((coin:any) => Number.isFinite(Number(coin.price_change_percentage_24h)));
+          const sorted = [...valid].sort((a:any,b:any) => Number(b.price_change_percentage_24h)-Number(a.price_change_percentage_24h));
+          setMarketMovers({
+            gainers: sorted.filter((coin:any) => Number(coin.price_change_percentage_24h)>0).slice(0,3).map((coin:any)=>({symbol:String(coin.symbol).toUpperCase(),change:Number(coin.price_change_percentage_24h)})),
+            losers: sorted.filter((coin:any) => Number(coin.price_change_percentage_24h)<0).slice(-3).reverse().map((coin:any)=>({symbol:String(coin.symbol).toUpperCase(),change:Number(coin.price_change_percentage_24h)}))
+          });
+        }
+      } catch {
+        // Keep the last successful market snapshot visible if a provider is temporarily unavailable.
+      }
+    };
+    loadMarketExtras();
+    const refresh = window.setInterval(loadMarketExtras, 5 * 60_000);
     return () => { active = false; window.clearInterval(refresh); };
   }, []);
   useEffect(() => {
@@ -164,6 +203,35 @@ export default function App() {
             <span className="home-currency-unit">تومان</span>
           </section>
         </div>
+        <section className="home-market-card">
+          <div className="home-section-heading"><div><span className="home-section-kicker">MARKET SENTIMENT</span><h2>شاخص ترس و طمع</h2></div><span className="home-live-dot">LIVE</span></div>
+          <div className="home-sentiment-row">
+            <div className="home-sentiment-gauge" style={{"--sentiment":`${fearGreed?.value ?? 0}%`} as React.CSSProperties}><div><strong>{fearGreed ? fearGreed.value : "—"}</strong><span>از ۱۰۰</span></div></div>
+            <div className="home-sentiment-copy"><b>{fearGreed?.label || "در حال دریافت..."}</b><span>نمایی از احساسات کلی فعالان بازار کریپتو</span></div>
+          </div>
+          <div className="home-sentiment-scale"><span>ترس</span><span>خنثی</span><span>طمع</span></div>
+        </section>
+        <section className="home-market-card">
+          <div className="home-section-heading"><div><span className="home-section-kicker">TOP MOVERS · 24H</span><h2>برترین تغییرات بازار</h2></div></div>
+          <div className="home-movers-grid">
+            <div className="home-mover-column"><b className="home-mover-title positive"><TrendingUp size={14}/> بیشترین رشد</b>
+              {marketMovers.gainers.length ? marketMovers.gainers.map(item=><div className="home-mover-row" key={item.symbol}><b>{item.symbol}</b><strong className="positive">+{item.change.toFixed(2)}٪</strong></div>) : <span className="home-market-loading">در حال دریافت داده‌ها...</span>}
+            </div>
+            <div className="home-mover-column"><b className="home-mover-title negative"><TrendingDown size={14}/> بیشترین افت</b>
+              {marketMovers.losers.length ? marketMovers.losers.map(item=><div className="home-mover-row" key={item.symbol}><b>{item.symbol}</b><strong className="negative">{item.change.toFixed(2)}٪</strong></div>) : <span className="home-market-loading">در حال دریافت داده‌ها...</span>}
+            </div>
+          </div>
+          <p className="home-market-footnote">تغییرات قیمت در ۲۴ ساعت گذشته · داده‌ها ممکن است با تأخیر به‌روزرسانی شوند.</p>
+        </section>
+        <section className="home-market-card">
+          <div className="home-section-heading"><div><span className="home-section-kicker">GLOBAL MARKET</span><h2>وضعیت کلی بازار</h2></div></div>
+          <div className="home-global-grid">
+            <div><span>ارزش کل بازار</span><strong>{marketOverview ? "$"+(marketOverview.marketCap/1e12).toFixed(2)+"T" : "—"}</strong></div>
+            <div><span>حجم معاملات ۲۴ ساعته</span><strong>{marketOverview ? "$"+(marketOverview.volume/1e9).toFixed(1)+"B" : "—"}</strong></div>
+            <div><span>دامیننس بیت‌کوین</span><strong>{marketOverview ? marketOverview.btcDominance.toFixed(1)+"٪" : "—"}</strong></div>
+          </div>
+          <p className="home-market-footnote">نمای کلی بازار رمزارزها · منبع: CoinGecko</p>
+        </section>
       </section>}
 
       {tab === "bot" && <>{page === "main" && <><section className="hero-card bot-hero"><div className="hero-top"><span className="live-pill"><i/> PLATFORM</span><span className="hero-code">01 / BOT</span></div><div className="bot-symbol"><Bot size={34}/></div><h1>ربات معاملاتی<br/><em>MOAMELE</em></h1><p>معرفی سرویس، مشاهده پلن‌ها و آغاز فرآیند راه‌اندازی حساب در یک مسیر یکپارچه.</p><div className="hero-stats"><div><b>03</b><span>پلن اشتراک</span></div><div><b>24/7</b><span>دسترسی پلتفرم</span></div><div><b>01</b><span>حساب کاربری</span></div></div></section><section className="section"><div className="section-title"><div><span className="eyebrow">SUBSCRIPTIONS</span><h2>پلن موردنظر را انتخاب کن</h2></div><span className="muted small">۳ پلن</span></div><div className="plan-list">{plans.map((p, i) => <button key={p.id} className={"plan-card " + p.tone} onClick={() => openPlan(p)}><div className="plan-index">0{i + 1}</div><div className="plan-info"><b>{p.name}</b><span>{p.detail}</span><small>بازدهی هدف روزانه اعلام‌شده: {p.daily}</small><small className="monthly">{p.monthly} · محاسبه نظری ۳۰ روزه</small></div><div className="plan-price"><strong>{money(p.price)}</strong><ChevronLeft size={18}/></div></button>)}</div><div className="risk-note"><ShieldCheck size={17}/><span>درصدهای نمایش‌داده‌شده، فرض‌های محاسباتی هستند و بازدهی واقعی یا تضمین‌شده محسوب نمی‌شوند. معاملات رمزارزی ممکن است به زیان منجر شوند.</span></div></section></>}
