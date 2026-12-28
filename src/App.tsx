@@ -269,7 +269,7 @@ export default function App() {
         </section>
         <section className="home-market-card home-pulse-card">
           <div className="home-section-heading"><div><span className="home-section-kicker">MARKET PULSE</span><h2>نبض بازار</h2></div></div>
-          {marketPulse ? <><div className={`home-pulse-status ${marketPulse.tone}`}><i/>{marketPulse.label}</div><p className="home-pulse-detail">{marketPulse.detail}</p><p className="home-market-footnote">برآورد خودکار بر پایه شاخص ترس و طمع و تغییرات ۲۴ ساعته بیت‌کوین.</p></> : <div className="home-chart-empty">برای محاسبه نبض بازار، داده‌های بازار در حال دریافت هستند...</div>}
+          {marketPulse ? <><div className={`home-pulse-status ${marketPulse.tone}`}><i/>{marketPulse.label}</div><p className="home-pulse-detail">{marketPulse.detail}</p><p className="home-market-footnote">این شاخص سیگنال خرید یا فروش نیست.</p></> : <div className="home-chart-empty">برای محاسبه نبض بازار، داده‌های بازار در حال دریافت هستند...</div>}
         </section>
         <section className="home-market-card">
           <div className="home-section-heading"><div><span className="home-section-kicker">GLOBAL MARKET</span><h2>وضعیت کلی بازار</h2></div></div>
