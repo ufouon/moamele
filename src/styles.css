@@ -2399,3 +2399,184 @@ body{
   letter-spacing:0;
   font-variant-numeric:tabular-nums;
 }
+
+
+/* Futuristic premium treatment for the subscription selection screen. */
+.subscriptions-page{
+  position:relative;
+  isolation:isolate;
+}
+.subscriptions-page:before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  pointer-events:none;
+  inset:55px -22px 80px;
+  background:
+    radial-gradient(ellipse at 82% 18%,rgba(0,177,255,.13),transparent 34%),
+    radial-gradient(ellipse at 12% 54%,rgba(0,224,255,.075),transparent 32%),
+    radial-gradient(ellipse at 75% 88%,rgba(43,100,255,.10),transparent 34%);
+  filter:blur(16px);
+}
+.subscriptions-page .page-intro{
+  position:relative;
+  padding:4px 2px 8px;
+}
+.subscriptions-page .page-intro:after{
+  content:"";
+  display:block;
+  width:58px;
+  height:2px;
+  margin:12px 0 0 auto;
+  border-radius:3px;
+  background:linear-gradient(90deg,transparent,#24d9f4,#438cff);
+  box-shadow:0 0 12px rgba(31,205,255,.55);
+}
+.subscriptions-page .page-intro .eyebrow{
+  color:#65d8ff;
+  letter-spacing:1.55px;
+  font-weight:800;
+  text-shadow:0 0 14px rgba(48,191,255,.24);
+}
+.subscriptions-page .page-intro h1{
+  text-shadow:0 5px 22px rgba(0,0,0,.24);
+}
+.subscriptions-page .page-intro p{
+  color:#a9c5e5;
+}
+.subscriptions-page .plan-list{
+  gap:11px;
+}
+.subscriptions-page .plan-card{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  border-width:1px;
+  border-color:rgba(94,187,255,.66);
+  background:
+    radial-gradient(ellipse at 88% 0%,rgba(42,161,255,.22),transparent 42%),
+    linear-gradient(128deg,rgba(18,70,137,.96),rgba(7,28,69,.98) 72%);
+  box-shadow:
+    inset 0 1px rgba(255,255,255,.13),
+    inset 0 -18px 34px rgba(0,8,35,.12),
+    0 0 0 1px rgba(47,150,255,.10),
+    0 9px 27px rgba(0,8,32,.22),
+    0 0 23px rgba(0,135,255,.10);
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.subscriptions-page .plan-card:before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  width:160px;
+  height:160px;
+  right:-65px;
+  top:-112px;
+  border-radius:50%;
+  border:1px solid rgba(115,220,255,.17);
+  box-shadow:0 0 0 15px rgba(88,194,255,.035),0 0 0 32px rgba(88,194,255,.025);
+  pointer-events:none;
+}
+.subscriptions-page .plan-card:after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  left:12%;
+  right:12%;
+  bottom:0;
+  height:1px;
+  background:linear-gradient(90deg,transparent,rgba(92,220,255,.48),transparent);
+  pointer-events:none;
+}
+.subscriptions-page .plan-card:active{
+  transform:scale(.985);
+  border-color:rgba(118,224,255,.95);
+  box-shadow:inset 0 1px rgba(255,255,255,.17),0 0 27px rgba(0,173,255,.25);
+}
+.subscriptions-page .plan-card.violet{
+  background:
+    radial-gradient(ellipse at 85% 0%,rgba(47,191,255,.27),transparent 44%),
+    linear-gradient(128deg,rgba(19,80,151,.98),rgba(7,30,73,.99) 72%);
+  box-shadow:inset 0 1px rgba(255,255,255,.15),0 0 0 1px rgba(65,177,255,.15),0 10px 30px rgba(0,92,190,.18),0 0 27px rgba(0,151,255,.14);
+}
+.subscriptions-page .plan-card.gold{
+  background:
+    radial-gradient(ellipse at 85% 0%,rgba(42,158,255,.22),transparent 44%),
+    linear-gradient(128deg,rgba(17,65,129,.98),rgba(6,27,67,.99) 72%);
+}
+.subscriptions-page .plan-index{
+  position:relative;
+  overflow:hidden;
+  border:1px solid rgba(116,209,255,.42);
+  background:linear-gradient(145deg,rgba(29,105,173,.38),rgba(3,19,51,.72));
+  box-shadow:inset 0 1px rgba(255,255,255,.15),0 0 17px rgba(0,165,255,.14);
+}
+.subscriptions-page .plan-index:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  background:linear-gradient(135deg,rgba(255,255,255,.10),transparent 42%);
+  pointer-events:none;
+}
+.subscriptions-page .plan-index img{
+  filter:drop-shadow(0 5px 9px rgba(0,0,0,.28));
+  transition:transform .2s ease,filter .2s ease;
+}
+.subscriptions-page .plan-card:active .plan-index img{
+  transform:scale(1.06);
+  filter:drop-shadow(0 0 10px rgba(70,213,255,.5));
+}
+.subscriptions-page .plan-tagline{
+  display:inline-flex;
+  align-items:center;
+  margin-inline-start:7px;
+  padding:2px 7px;
+  border:1px solid rgba(95,202,255,.2);
+  border-radius:20px;
+  color:#83c9ed;
+  background:rgba(21,101,158,.18);
+  font-size:7px;
+  font-weight:500;
+  letter-spacing:0;
+  white-space:nowrap;
+}
+.subscriptions-page .plan-daily span:before,
+.subscriptions-page .plan-winrate span:before{
+  display:inline-block;
+  margin-left:5px;
+  color:#4ed8f4;
+  font-size:9px;
+  text-shadow:0 0 8px rgba(62,212,255,.45);
+}
+.subscriptions-page .plan-daily span:before{content:"◈"}
+.subscriptions-page .plan-winrate span:before{content:"✧"}
+.subscriptions-page .plan-daily strong,
+.subscriptions-page .plan-winrate strong{
+  text-shadow:0 0 12px rgba(62,202,255,.18);
+}
+.subscriptions-page .plan-info .plan-return{
+  color:#c0d8f1;
+  border-top:1px solid rgba(122,194,255,.15);
+}
+.subscriptions-page .plan-price{
+  border-color:rgba(105,193,255,.36);
+  background:linear-gradient(145deg,rgba(15,62,119,.85),rgba(5,25,61,.92));
+  box-shadow:inset 0 1px rgba(255,255,255,.11),0 0 15px rgba(0,144,255,.10);
+}
+.subscriptions-page .plan-price strong{
+  text-shadow:0 0 13px rgba(91,211,255,.22);
+}
+.subscriptions-page .plan-period-note{
+  border-color:rgba(91,183,255,.24);
+  background:linear-gradient(110deg,rgba(12,42,82,.78),rgba(8,27,59,.72));
+  box-shadow:inset 0 1px rgba(255,255,255,.045);
+}
+@media (max-width:600px){
+  .subscriptions-page .plan-list{gap:9px}
+  .subscriptions-page .plan-tagline{font-size:6px;padding:2px 5px;margin-inline-start:4px}
+}
+@media (prefers-reduced-motion:reduce){
+  .subscriptions-page .plan-card,
+  .subscriptions-page .plan-index img{transition:none}
+}
