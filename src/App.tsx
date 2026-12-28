@@ -21,6 +21,7 @@ export default function App() {
   const [page, setPage] = useState("main");
   const [selected, setSelected] = useState<Plan>(plans[1]);
   const [testimonial, setTestimonial] = useState(0);
+  const [testimonialTouchX, setTestimonialTouchX] = useState<number | null>(null);
   const [notice, setNotice] = useState("");
   const [amount, setAmount] = useState("100");
   const [network, setNetwork] = useState("TRON (TRX)");
@@ -91,7 +92,9 @@ export default function App() {
           </section>
           <section className="section about-testimonials">
             <div className="section-title"><div><h2>صدای کاربران</h2></div></div>
-            <div className="testimonial-card"><div className="quote-mark">“</div><p>{testimonials[testimonial].text}</p><div className="testimonial-foot"><div className="avatar">{testimonials[testimonial].name.slice(-1)}</div><b>{testimonials[testimonial].name}</b><div className="dots">{testimonials.map((_, i) => <button key={i} className={i === testimonial ? "selected" : ""} onClick={() => setTestimonial(i)} aria-label={`نمایش رضایت شماره ${i + 1}`}/>)}</div></div></div>
+            <div className="testimonial-slider" onTouchStart={e => setTestimonialTouchX(e.touches[0].clientX)} onTouchEnd={e => { if (testimonialTouchX === null) return; const delta = e.changedTouches[0].clientX - testimonialTouchX; if (Math.abs(delta) > 45) setTestimonial(i => (i + (delta < 0 ? 1 : -1) + testimonials.length) % testimonials.length); setTestimonialTouchX(null); }}>
+              <div className="testimonial-card" key={testimonial}><div className="quote-mark">“</div><p>{testimonials[testimonial].text}</p><div className="testimonial-foot"><div className="avatar">{testimonials[testimonial].name.slice(-1)}</div><b>{testimonials[testimonial].name}</b><div className="testimonial-controls"><button className="testimonial-arrow" onClick={() => setTestimonial(i => (i - 1 + testimonials.length) % testimonials.length)} aria-label="رضایت قبلی"><ChevronLeft size={17}/></button><div className="dots">{testimonials.map((_, i) => <button key={i} className={i === testimonial ? "selected" : ""} onClick={() => setTestimonial(i)} aria-label={`نمایش رضایت شماره ${i + 1}`}/>)}</div><button className="testimonial-arrow" onClick={() => setTestimonial(i => (i + 1) % testimonials.length)} aria-label="رضایت بعدی"><ChevronLeft size={17}/></button></div></div></div>
+            </div>
           </section>
           <div className="about-signoff"><b>معامله؛ تلاقی هوش مصنوعی و بازارهای مالی.</b><span>معامله‌گری، با رویکردی هوشمندتر.</span></div>
         </article>
