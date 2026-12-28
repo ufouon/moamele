@@ -1716,3 +1716,27 @@ body{
   object-fit:cover;
   border-radius:inherit;
 }
+
+
+/* Larger plan artwork with extra breathing room for plan copy */
+.plan-card{
+  gap:16px;
+}
+.plan-index{
+  width:54px;
+  height:54px;
+  flex:0 0 54px;
+  border-radius:15px;
+}
+.plan-info{
+  gap:5px;
+  padding-inline:2px;
+}
+@media(max-width:380px){
+  .plan-card{gap:12px}
+  .plan-index{
+    width:48px;
+    height:48px;
+    flex-basis:48px;
+  }
+}
