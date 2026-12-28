@@ -3417,6 +3417,14 @@ html body #root .app-shell .bot-subscription-section .subscription-status-badge{
 }
 
 
+/* Balance the header controls: bell slightly right, brand lockup slightly left. */
+html body #root .app-shell .topbar > .notification-btn{
+  transform:translateX(8px)!important;
+}
+html body #root .app-shell .topbar > .brand{
+  transform:translateX(-8px)!important;
+}
+
 /* Restore the header to the app's normal content width and alignment. */
 html body #root .app-shell .topbar{
   width:auto!important;
