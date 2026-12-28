@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Bell, CalendarDays, DollarSign, ArrowDownLeft, ArrowLeft, ArrowLeftRight, ArrowUpLeft, BadgeCheck, Bot, ChevronLeft, CircleHelp, Clock3, Copy, CreditCard, Gift, History, House, Info, LogOut, Link2, Menu, Plus, QrCode, ShieldCheck, Sparkles, TrendingDown, TrendingUp, UserRound, Wallet, X } from "lucide-react";
 
 type Tab = "about" | "home" | "bot" | "account";
-type Plan = { id: string; name: string; price: number; daily: string; monthly: string; tone: string; detail: string };
+type Plan = { id: string; name: string; price: number; daily: string; winRate: string; monthly: string; tone: string; detail: string };
 const plans: Plan[] = [
   { id: "starter", name: "STARTER | ۳۰ روز", price: 20, daily: "۲–۳٪", winRate: "۶۶٪", monthly: "بازده تقریبی: ۴۸٪ تا ۸۱٪", tone: "blue", detail: "تارگت روزانه" },
   { id: "pro", name: "PRO | ۳۰ روز", price: 50, daily: "۴–۵٪", winRate: "۷۵٪", monthly: "بازده تقریبی: ۱۴۳٪ تا ۲۰۳٪", tone: "violet", detail: "تارگت روزانه" },
