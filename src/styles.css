@@ -1880,34 +1880,20 @@ body{
 }
 
 
-/* Green corner ribbon for the PRO plan */
-.plan-card{position:relative;overflow:hidden}
-.plan-ribbon{
-  position:absolute;
-  z-index:5;
-  top:18px;
-  right:-43px;
-  width:158px;
-  padding:2px 0;
-  transform:rotate(42deg);
-  transform-origin:center;
-  text-align:center;
-  color:#032b20;
-  background:linear-gradient(180deg,#35e59a 0%,#08c779 48%,#009f61 100%);
-  border-top:1px solid rgba(190,255,222,.7);
-  border-bottom:1px solid rgba(0,65,39,.7);
-  box-shadow:0 2px 10px rgba(0,220,128,.38);
-  font-family:Arial,sans-serif;
-  font-size:8px;
-  line-height:1.15;
-  letter-spacing:1.1px;
-  font-weight:900;
+/* PRO popularity badge uses the original compact pill treatment */
+.plan-price .plan-recommend{
+  order:-1;
+  margin-bottom:7px;
+  padding:4px 8px;
+  font-size:9px;
+  border-radius:18px;
+  color:#a9eaff;
+  border:1px solid rgba(95,213,255,.42);
+  background:linear-gradient(135deg,rgba(31,151,218,.22),rgba(17,70,133,.28));
+  box-shadow:inset 0 1px 5px rgba(115,210,255,.08);
   white-space:nowrap;
-  pointer-events:none;
 }
-@media(max-width:380px){
-  .plan-ribbon{top:17px;right:-46px;width:154px;padding:2px 0;font-size:7.5px}
-}
+
 
 
 /* Reliable touch hit-area and stacking for fixed mobile navigation */
