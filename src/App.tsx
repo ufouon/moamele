@@ -29,7 +29,6 @@ export default function App() {
   const [marketOverview, setMarketOverview] = useState<{marketCap:number;volume:number;btcDominance:number} | null>(null);
   const [marketMovers, setMarketMovers] = useState<{gainers:{symbol:string;change:number}[];losers:{symbol:string;change:number}[]}>({gainers:[],losers:[]});
   const [btcChange24h, setBtcChange24h] = useState<number | null>(null);
-  const [marketCapChange24h, setMarketCapChange24h] = useState<number | null>(null);
   const [btcWeek, setBtcWeek] = useState<number[]>([]);
   const [usdUpdatedAt, setUsdUpdatedAt] = useState<string>("");
   const [usdLoading, setUsdLoading] = useState(false);
@@ -87,13 +86,9 @@ export default function App() {
             volume: Number(global.total_volume?.usd) || 0,
             btcDominance: Number(global.market_cap_percentage?.btc) || 0
           });
-          const capChange = Number(global.market_cap_change_percentage_24h_usd);
-          if (Number.isFinite(capChange)) setMarketCapChange24h(capChange);
         }
         if (Array.isArray(coinsPayload)) {
           const valid = coinsPayload.filter((coin:any) => Number.isFinite(Number(coin.price_change_percentage_24h)));
-          const bitcoin = valid.find((coin:any) => coin.id === "bitcoin");
-          if (bitcoin) setBtcChange24h(Number(bitcoin.price_change_percentage_24h));
           const sorted = [...valid].sort((a:any,b:any) => Number(b.price_change_percentage_24h)-Number(a.price_change_percentage_24h));
           setMarketMovers({
             gainers: sorted.filter((coin:any) => Number(coin.price_change_percentage_24h)>0).slice(0,3).map((coin:any)=>({symbol:String(coin.symbol).toUpperCase(),change:Number(coin.price_change_percentage_24h)})),
@@ -112,11 +107,18 @@ export default function App() {
     let active = true;
     const loadBtcWeek = async () => {
       try {
-        const response = await fetch("https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=4h&limit=42", { cache: "no-store" });
-        if (!response.ok) throw new Error("BTC chart unavailable");
-        const rows = await response.json();
+        const [chartResponse, tickerResponse] = await Promise.all([
+          fetch("https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=4h&limit=42", { cache: "no-store" }),
+          fetch("https://data-api.binance.vision/api/v3/ticker/24hr?symbol=BTCUSDT", { cache: "no-store" })
+        ]);
+        if (!chartResponse.ok || !tickerResponse.ok) throw new Error("BTC public market data unavailable");
+        const [rows, ticker] = await Promise.all([chartResponse.json(), tickerResponse.json()]);
         const values = Array.isArray(rows) ? rows.map((row:any) => Number(row[4])).filter((value:number) => Number.isFinite(value) && value > 0) : [];
+        const change = Number(ticker?.priceChangePercent);
         if (active && values.length > 5) setBtcWeek(values);
+        if (active && Number.isFinite(change)) setBtcChange24h(change);
+        const latestPrice = Number(ticker?.lastPrice);
+        if (active && Number.isFinite(latestPrice) && latestPrice > 0) setBtcUsd(latestPrice);
       } catch {
         // Keep the latest successful weekly chart if the public market endpoint is temporarily unavailable.
       }
@@ -145,9 +147,8 @@ export default function App() {
 
   const btcChartPoints = btcWeek.length > 1 ? btcWeek.map((price,index) => `${(index/(btcWeek.length-1))*320},${100-((price-Math.min(...btcWeek))/(Math.max(...btcWeek)-Math.min(...btcWeek)||1))*82}`).join(" ") : "";
   const marketPulse = (() => {
-    const signals = [btcChange24h, marketCapChange24h].filter((value): value is number => value !== null);
-    if (!fearGreed || signals.length < 2) return null;
-    const score = (fearGreed.value - 50) * 0.45 + signals.reduce((sum,value)=>sum+Math.max(-10,Math.min(10,value))*2.75,0);
+    if (!fearGreed || btcChange24h === null) return null;
+    const score = (fearGreed.value - 50) * 0.55 + Math.max(-10,Math.min(10,btcChange24h)) * 4;
     return score > 8 ? {label:"تمایل صعودی",tone:"positive",detail:"ترکیب شاخص احساسات و تغییرات ۲۴ ساعته، فعلاً به نفع خریداران است."} : score < -8 ? {label:"تمایل نزولی",tone:"negative",detail:"ترکیب شاخص احساسات و تغییرات ۲۴ ساعته، فعلاً فشار بیشتری از سمت فروشندگان نشان می‌دهد."} : {label:"وضعیت خنثی",tone:"neutral",detail:"داده‌های فعلی جهت غالب و قدرتمندی را در بازار نشان نمی‌دهند."};
   })();
   const go = (next: Tab) => { setTab(next); setPage("main"); setModal(null); };
