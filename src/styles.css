@@ -3352,3 +3352,28 @@ html body .modal-backdrop.notifications-backdrop .modal.notifications-modal{
   from{opacity:0;transform:translate(-8px,-5px) scale(.97)}
   to{opacity:1;transform:translate(0,0) scale(1)}
 }
+
+
+/* Spread the subscription title and inactive badge to opposite edges. */
+.bot-subscription-section .subscription-heading{
+  width:100%!important;
+  align-items:stretch!important;
+}
+.bot-subscription-section .subscription-heading-line{
+  width:100%!important;
+  display:flex!important;
+  flex-direction:row!important;
+  direction:rtl!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:12px!important;
+}
+.bot-subscription-section .subscription-heading-line h2{
+  flex:0 1 auto!important;
+  margin:0!important;
+}
+.bot-subscription-section .subscription-status-badge{
+  flex:0 0 auto!important;
+  margin-left:auto!important;
+  margin-right:0!important;
+}
