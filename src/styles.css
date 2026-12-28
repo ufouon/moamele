@@ -3316,3 +3316,11 @@ html body #root .modal-backdrop.notifications-backdrop > .modal.notifications-mo
   from{opacity:0;transform:translate(-8px,-6px) scale(.97)}
   to{opacity:1;transform:translate(0,0) scale(1)}
 }
+
+/* Keep the inactive subscription state visually attached to its heading. */
+.bot-subscription-section .section-title{display:flex;justify-content:flex-start;align-items:flex-start}
+.bot-subscription-section .subscription-heading{display:flex;flex-direction:column;align-items:flex-start;gap:7px;width:100%}
+.bot-subscription-section .subscription-heading-line{display:flex;align-items:center;justify-content:flex-start;gap:10px;flex-wrap:wrap}
+.bot-subscription-section .subscription-heading-line h2{margin:0}
+.bot-subscription-section .subscription-status-badge{min-height:25px;padding:0 9px;gap:6px;font-size:10px;background:rgba(13,49,96,.82);border-color:rgba(103,185,255,.32);box-shadow:inset 0 1px rgba(255,255,255,.07)}
+.bot-subscription-section .subscription-status-badge i{width:6px;height:6px}
