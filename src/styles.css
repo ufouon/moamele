@@ -1937,3 +1937,7 @@ body{
 .plan-period-note{margin:2px 2px 18px;padding:12px 14px;border:1px solid rgba(112,177,235,.18);border-radius:13px;background:rgba(13,34,65,.58);color:#91a9c8;font-size:10px;line-height:1.9;text-align:right}
 .plan-period-note p{margin:0}
 .plan-period-note p+p{margin-top:4px}
+
+/* Center subscription detail modal */
+.modal-backdrop{align-items:center!important;padding:18px 15px max(18px,env(safe-area-inset-bottom))}
+.modal-backdrop .modal{max-height:calc(100dvh - 36px);overflow-y:auto;overscroll-behavior:contain}
