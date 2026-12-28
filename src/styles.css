@@ -1065,3 +1065,16 @@ body{
 
 /* Notifications center */
 .notification-list{display:flex;flex-direction:column;gap:12px;margin-top:18px}.notification-item{display:flex;align-items:flex-start;gap:11px;padding:13px;border:1px solid rgba(153,215,255,.18);border-radius:14px;background:rgba(3,18,51,.42)}.notification-icon{width:34px;height:34px;flex-shrink:0;display:grid;place-items:center;border-radius:11px;background:rgba(44,139,220,.18);color:#8edcff}.notification-item>div{flex:1;min-width:0}.notification-item b{display:block;font-size:11px;color:#e8f5ff}.notification-item p{font-size:10px;line-height:1.9;color:#a8bdd9;margin:5px 0}.notification-item small{font-size:8px;color:#70c9ed}.notification-note{font-size:9px;line-height:1.9;color:#819bbd;margin:2px 3px 0}
+
+
+/* Compact notification popover anchored to the header bell */
+.notifications-backdrop{align-items:flex-start;justify-content:flex-end;padding:62px 18px 0;background:rgba(0,6,25,.22);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+.notifications-modal{width:min(310px,calc(100vw - 36px));max-height:min(390px,calc(100dvh - 90px));overflow:auto;margin:0;border-radius:17px;padding:15px;animation:notificationDrop .18s ease;transform-origin:top right}
+.notifications-modal .modal-head h2{font-size:15px}
+.notifications-modal .notification-list{gap:9px;margin-top:12px}
+.notifications-modal .notification-item{padding:10px;gap:8px}
+.notifications-modal .notification-icon{width:29px;height:29px;border-radius:9px}
+.notifications-modal .notification-item b{font-size:10px}
+.notifications-modal .notification-item p{font-size:9px;line-height:1.75}
+.notifications-modal .notification-note{font-size:8px;line-height:1.8}
+@keyframes notificationDrop{from{transform:translateY(-7px) scale(.97);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
