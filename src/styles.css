@@ -1199,3 +1199,9 @@ body{
 /* Subscription selection back button alignment */
 .subscriptions-subhead{flex-direction:row-reverse}
 .subscriptions-subhead>b{direction:rtl}
+
+
+/* Wallet balance: label right, amount left */
+.wallet-balance-row{display:flex;align-items:center;justify-content:space-between;gap:12px;direction:rtl;margin:0 0 18px}
+.wallet-balance-row .balance-label{margin-top:22px;flex:1;text-align:right}
+.wallet-balance-row .wallet-total{margin:5px 0 0;direction:ltr;text-align:left;unicode-bidi:isolate}
