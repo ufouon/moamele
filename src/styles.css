@@ -891,3 +891,5 @@ body{
 .testimonial-controls .dots{margin:0;display:flex;align-items:center;gap:5px}
 .testimonial-controls .dots button{transition:width .25s ease,background .25s ease,opacity .25s ease}
 @media(prefers-reduced-motion:reduce){.testimonial-card{animation:none}}
+
+.testimonial-controls .testimonial-arrow:last-child svg{transform:rotate(180deg)}
