@@ -1092,3 +1092,29 @@ body{
   object-fit:contain;
   opacity:1;
 }
+
+
+/* Account wallet and transaction form refinement */
+.account-heading>div:first-child>p{display:none}
+.wallet-card .demo-tag{display:none!important}
+.wallet-card .balance-label{font-size:10px;letter-spacing:.2px}
+.transaction-form{margin-top:17px}
+.transaction-intro{display:flex;align-items:center;gap:11px;padding:13px;border:1px solid rgba(126,190,245,.16);border-radius:14px;background:linear-gradient(135deg,rgba(42,112,177,.17),rgba(4,22,54,.25))}
+.transaction-intro-icon{width:38px;height:38px;display:grid;place-items:center;flex:none;border-radius:12px;background:rgba(66,163,231,.16);color:#83d7ff}
+.transaction-intro>div{min-width:0}
+.transaction-intro b{display:block;color:#e8f5ff;font-size:11px}
+.transaction-intro p{margin:4px 0 0;color:#91aacb;font-size:9px;line-height:1.7}
+.transaction-amount-label{display:flex;align-items:center;justify-content:space-between;margin-top:16px}
+.transaction-amount-label .field-label{margin:0}
+.transaction-amount-label>span{font-size:9px;color:#75cfff;letter-spacing:1px}
+.transaction-amount-wrap{position:relative;margin-top:7px}
+.transaction-amount-wrap>span{position:absolute;left:13px;top:50%;transform:translateY(-50%);z-index:1;color:#83bce8;font-size:16px}
+.transaction-amount.field{height:52px;padding-left:34px;font-size:19px;font-weight:700;letter-spacing:.4px;direction:ltr;text-align:left;border-color:rgba(105,177,235,.25);background:rgba(4,17,42,.72)}
+.transaction-select{height:46px;margin-top:7px}
+.transaction-summary{display:grid;grid-template-columns:1fr auto;gap:11px 8px;margin-top:16px;padding:13px;border:1px solid rgba(139,197,255,.13);border-radius:13px;background:rgba(3,19,51,.27);font-size:9px}
+.transaction-summary span{color:#8fa9c8}
+.transaction-summary b{color:#dcecff;text-align:left;font-size:10px}
+.transaction-hint{display:flex;align-items:flex-start;gap:7px;margin:12px 2px 0;color:#d9bd82;font-size:9px;line-height:1.8}
+.transaction-hint svg{flex:none;margin-top:2px}
+.transaction-submit{height:46px;margin-top:17px;border-radius:12px;background:linear-gradient(105deg,#1689c8,#245eaa);box-shadow:0 8px 20px rgba(13,100,174,.2)}
+.transaction-disclaimer{margin:10px 3px 0;text-align:center;color:#718cab;font-size:8px;line-height:1.8}
