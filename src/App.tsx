@@ -4,9 +4,9 @@ import { Bell, CalendarDays, DollarSign, ArrowDownLeft, ArrowLeft, ArrowLeftRigh
 type Tab = "about" | "home" | "bot" | "account";
 type Plan = { id: string; name: string; price: number; daily: string; winRate: string; monthly: string; tone: string; detail: string };
 const plans: Plan[] = [
-  { id: "starter", name: "STARTER | ۳۰ روز", price: 20, daily: "۲–۳٪", winRate: "۶۶٪", monthly: "بازده تقریبی: ۴۸٪ تا ۸۱٪", tone: "blue", detail: "تارگت روزانه" },
-  { id: "pro", name: "PRO | ۳۰ روز", price: 50, daily: "۴–۵٪", winRate: "۷۵٪", monthly: "بازده تقریبی: ۱۴۳٪ تا ۲۰۳٪", tone: "violet", detail: "تارگت روزانه" },
-  { id: "elite", name: "ELITE | ۳۰ روز", price: 100, daily: "۸–۱۰٪", winRate: "۸۵٪", monthly: "بازده تقریبی: ۶۰۹٪ تا ۱۰۸۰٪", tone: "gold", detail: "تارگت روزانه" }
+  { id: "starter", name: "STARTER", price: 20, daily: "۲–۳٪", winRate: "۶۶٪", monthly: "بازده تقریبی: ۴۸٪ تا ۸۱٪", tone: "blue", detail: "تارگت روزانه" },
+  { id: "pro", name: "PRO", price: 50, daily: "۴–۵٪", winRate: "۷۵٪", monthly: "بازده تقریبی: ۱۴۳٪ تا ۲۰۳٪", tone: "violet", detail: "تارگت روزانه" },
+  { id: "elite", name: "ELITE", price: 100, daily: "۸–۱۰٪", winRate: "۸۵٪", monthly: "بازده تقریبی: ۶۰۹٪ تا ۱۰۸۰٪", tone: "gold", detail: "تارگت روزانه" }
 ];
 const testimonials = [
   { name: "امیرحسین مهدوی", text: "فقط خواستم یه خسته‌نباشید حسابی به شما و تیمتون بگم. می‌دونم پشت این کار چقدر زحمت هست؛ واقعاً دمتون گرم و خداقوت 🫀🫡" },
