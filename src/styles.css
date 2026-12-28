@@ -959,3 +959,6 @@ body{
 .welcome-sparkles i{position:absolute;right:0;top:-3px;font-style:normal;font-size:19px;line-height:1}
 .welcome-sparkles b{position:absolute;left:0;bottom:0;font-size:11px;line-height:1;font-weight:400;color:#b2eaff}
 .home-btc-card .home-dollar{font-size:18px;direction:ltr;unicode-bidi:isolate}
+
+/* Center the compact date and time above the welcome card */
+.home-datetime{justify-content:center;text-align:center}
