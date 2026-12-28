@@ -2580,3 +2580,30 @@ body{
   .subscriptions-page .plan-card,
   .subscriptions-page .plan-index img{transition:none}
 }
+
+
+/* Render the estimated return range as three isolated RTL/LTR text segments. */
+.plan-detail-metric-wide .plan-return-range{
+  display:inline-flex !important;
+  flex-direction:row;
+  align-items:center;
+  justify-content:flex-start;
+  gap:5px;
+  direction:rtl !important;
+  unicode-bidi:isolate;
+  white-space:nowrap;
+  text-align:right;
+  font-variant-numeric:tabular-nums;
+}
+.plan-detail-metric-wide .plan-return-range .return-value{
+  display:inline-block;
+  direction:ltr !important;
+  unicode-bidi:isolate;
+  white-space:nowrap;
+}
+.plan-detail-metric-wide .plan-return-range .return-connector{
+  display:inline-block;
+  direction:rtl !important;
+  unicode-bidi:isolate;
+  white-space:nowrap;
+}
