@@ -934,3 +934,16 @@ body{
 .home-currency-unit{font-size:10px;color:#a9c4e5;margin-top:-8px}
 .home-rate-update{font-size:9px;color:#7898c0;line-height:1.5}
 @media(max-width:370px){.home-info-grid{gap:7px}.home-info-card{padding:13px 10px}.home-date{font-size:12px}.home-dollar{font-size:17px}}
+
+/* Compact home welcome and half-height quote/date tiles */
+.home-welcome{padding:16px 18px}
+.home-welcome h1{font-size:21px;margin:5px 0 1px;line-height:1.45}
+.home-welcome p{font-size:11px;line-height:1.7}
+.home-info-card{min-height:0;height:76px;padding:10px 12px;gap:4px;justify-content:center}
+.home-info-heading{font-size:10px;gap:5px}
+.home-info-heading svg{width:14px;height:14px}
+.home-date{font-size:12px;line-height:1.5;white-space:normal}
+.home-time{font-size:14px;line-height:1.4}
+.home-dollar{font-size:17px;line-height:1.25}
+.home-currency-unit{font-size:9px;margin-top:-3px}
+.home-clock-card{align-items:flex-start}
