@@ -145,8 +145,17 @@ export default function App() {
     return () => { active = false; window.clearInterval(refresh); };
   }, []);
 
-  const btcChartPoints = btcWeek.length > 1 ? btcWeek.map((price,index) => `${(index/(btcWeek.length-1))*320},${100-((price-Math.min(...btcWeek))/(Math.max(...btcWeek)-Math.min(...btcWeek)||1))*82}`).join(" ") : "";
-  const btcChartPriceTicks = btcWeek.length > 1 ? [Math.max(...btcWeek), (Math.max(...btcWeek)+Math.min(...btcWeek))/2, Math.min(...btcWeek)].map(price => "$"+Math.round(price).toLocaleString("en-US")) : [];
+  const btcChartRawRange = btcWeek.length > 1 ? {min:Math.min(...btcWeek),max:Math.max(...btcWeek)} : null;
+  const btcChartPadding = btcChartRawRange ? (btcChartRawRange.max-btcChartRawRange.min)*0.12 || btcChartRawRange.max*0.001 : 0;
+  const btcChartBounds = btcChartRawRange ? {min:btcChartRawRange.min-btcChartPadding,max:btcChartRawRange.max+btcChartPadding} : null;
+  const btcChartTop = 12;
+  const btcChartBottom = 132;
+  const btcChartY = (price:number) => btcChartBounds ? btcChartTop+((btcChartBounds.max-price)/(btcChartBounds.max-btcChartBounds.min))*(btcChartBottom-btcChartTop) : 0;
+  const btcChartTicks = btcChartBounds ? Array.from({length:5},(_,index)=>btcChartBounds.max-((btcChartBounds.max-btcChartBounds.min)*index/4)) : [];
+  const btcChartPoints = btcChartBounds && btcWeek.length > 1 ? btcWeek.map((price,index)=>`${(index/(btcWeek.length-1))*320},${btcChartY(price)}`).join(" ") : "";
+  const formatBtcPrice = (price:number) => "$"+Math.round(price).toLocaleString("en-US");
+  const btcChartStartY = btcWeek.length > 1 ? btcChartY(btcWeek[0]) : 0;
+  const btcChartEndY = btcWeek.length > 1 ? btcChartY(btcWeek[btcWeek.length-1]) : 0;
   const marketPulse = (() => {
     if (!fearGreed || btcChange24h === null) return null;
     const score = (fearGreed.value - 50) * 0.55 + Math.max(-10,Math.min(10,btcChange24h)) * 4;
@@ -263,10 +272,45 @@ export default function App() {
           <p className="home-market-footnote">تغییرات قیمت در ۲۴ ساعت گذشته · داده‌ها ممکن است با تأخیر به‌روزرسانی شوند.</p>
         </section>
         <section className="home-market-card home-btc-chart-card">
-          <div className="home-section-heading"><div><span className="home-section-kicker">BITCOIN · 7 DAYS</span><h2>روند هفتگی بیت‌کوین</h2></div><span className={btcChange24h === null ? "home-chart-change" : btcChange24h >= 0 ? "home-chart-change positive" : "home-chart-change negative"}>{btcChange24h === null ? "—" : `۲۴ ساعت · ${btcChange24h >= 0 ? "+" : ""}${btcChange24h.toFixed(2)}٪`}</span></div>
-          {btcChartPoints ? <div className="home-btc-chart-wrap"><div className="home-chart-price-axis" aria-label="سطوح قیمت به دلار">{btcChartPriceTicks.map((price,index) => <span key={index}>{price}</span>)}</div><div className="home-btc-chart"><svg viewBox="0 0 320 110" role="img" aria-label="نمودار روند هفت روزه قیمت بیت‌کوین از چپ به راست"><defs><linearGradient id="btcChartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stopColor="#58c9ff" stopOpacity=".28"/><stop offset="100%" stopColor="#58c9ff" stopOpacity="0"/></linearGradient></defs><polygon points={`0,110 ${btcChartPoints} 320,110`} fill="url(#btcChartFill)"/><polyline points={btcChartPoints} fill="none" stroke="#63d5ff" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/></svg></div></div> : <div className="home-chart-empty">در حال دریافت نمودار قیمت...</div>}
-          <div className="home-chart-axis"><span>۷ روز قبل</span><span>اکنون</span></div>
-          <p className="home-market-footnote">تایم فریم ۴ ساعته</p>
+          <div className="home-btc-heading">
+            <div className="home-btc-title">
+              <span className="home-section-kicker">BITCOIN <i>·</i> 7 DAYS</span>
+              <h2>روند هفتگی بیت‌کوین</h2>
+            </div>
+            <div className={`home-btc-change ${btcChange24h === null ? "neutral" : btcChange24h >= 0 ? "positive" : "negative"}`}>
+              <span>تغییر ۲۴ ساعت</span>
+              <strong dir="ltr">{btcChange24h === null ? "—" : `${btcChange24h >= 0 ? "+" : ""}${btcChange24h.toFixed(2)}%`}</strong>
+            </div>
+          </div>
+          {btcChartPoints && btcChartBounds ? <>
+            <div className="home-btc-summary">
+              <div className="home-btc-summary-item">
+                <span>شروع بازه</span>
+                <strong dir="ltr">{formatBtcPrice(btcWeek[0])}</strong>
+              </div>
+              <div className="home-btc-summary-item is-current">
+                <span>قیمت فعلی</span>
+                <strong dir="ltr">{formatBtcPrice(btcUsd > 0 ? btcUsd : btcWeek[btcWeek.length-1])}</strong>
+              </div>
+            </div>
+            <div className="home-btc-chart-wrap">
+              <div className="home-chart-price-axis" aria-label="مقیاس قیمت به دلار">
+                {btcChartTicks.map((price,index)=><span key={index}>{formatBtcPrice(price)}</span>)}
+              </div>
+              <div className="home-btc-chart">
+                <svg viewBox="0 0 320 150" preserveAspectRatio="none" role="img" aria-label="نمودار قیمت بیت‌کوین در هفت روز گذشته، از چپ به راست">
+                  <defs><linearGradient id="btcChartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stopColor="#58c9ff" stopOpacity=".27"/><stop offset="100%" stopColor="#58c9ff" stopOpacity="0"/></linearGradient></defs>
+                  {btcChartTicks.map((price,index)=><line key={index} x1="0" y1={btcChartY(price)} x2="320" y2={btcChartY(price)} stroke="rgba(151,190,230,.15)" strokeWidth="1" strokeDasharray="3 5"/>)}
+                  <polygon points={`0,150 ${btcChartPoints} 320,150`} fill="url(#btcChartFill)"/>
+                  <polyline points={btcChartPoints} fill="none" stroke="#63d5ff" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round"/>
+                  <circle cx="0" cy={btcChartStartY} r="3.2" fill="#9ce8ff" stroke="#102d57" strokeWidth="1.5"/>
+                  <circle cx="320" cy={btcChartEndY} r="4.2" fill="#eafaff" stroke="#53cfff" strokeWidth="2"/>
+                </svg>
+              </div>
+            </div>
+            <div className="home-chart-axis"><span>۷ روز قبل</span><span>اکنون</span></div>
+          </> : <div className="home-chart-empty">در حال دریافت اطلاعات نمودار...</div>}
+          <div className="home-btc-footer"><span>هر کندل: ۴ ساعت</span><span>منبع داده: Binance</span></div>
         </section>
         <section className="home-market-card home-pulse-card">
           <div className="home-section-heading"><div><span className="home-section-kicker">MARKET PULSE</span><h2>نبض بازار</h2></div></div>
