@@ -2387,3 +2387,15 @@ body{
   margin:0 !important;
   transform:none !important;
 }
+
+
+/* Keep estimated return percentages in a stable left-to-right reading order. */
+.plan-detail-metric-wide .plan-return-range{
+  direction:ltr !important;
+  unicode-bidi:isolate;
+  display:inline-block;
+  white-space:nowrap;
+  text-align:left;
+  letter-spacing:0;
+  font-variant-numeric:tabular-nums;
+}
