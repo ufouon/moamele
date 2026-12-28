@@ -285,11 +285,11 @@ export default function App() {
           {btcChartPoints && btcChartBounds ? <>
             <div className="home-btc-summary">
               <div className="home-btc-summary-item">
-                <span>شروع بازه</span>
+                <span>شروع بازه:</span>
                 <strong dir="ltr">{formatBtcPrice(btcWeek[0])}</strong>
               </div>
               <div className="home-btc-summary-item is-current">
-                <span>قیمت فعلی</span>
+                <span>قیمت فعلی:</span>
                 <strong dir="ltr">{formatBtcPrice(btcUsd !== null && btcUsd > 0 ? btcUsd : btcWeek[btcWeek.length-1])}</strong>
               </div>
             </div>
