@@ -3685,3 +3685,21 @@ html body #root .app-shell > .modal-backdrop.notifications-backdrop > .modal.not
   .bot-signature-lockup small{min-width:39px;min-height:31px;font-size:14px;border-radius:10px}
   .bot-hero-signature>p{margin-top:11px!important;padding-top:10px!important;line-height:1.85!important}
 }
+
+
+/* Slightly reduce the height of the bot subscription panel. */
+.bot-subscription-section .subscription-card{
+  padding:13px;
+}
+.bot-subscription-section .subscription-details{
+  margin-top:12px;
+  padding:9px 0;
+  gap:7px;
+}
+.bot-subscription-section .subscription-card .outline-wide{
+  margin-top:10px;
+}
+.bot-subscription-section .user-panel-entry{
+  min-height:42px;
+  margin-top:8px;
+}
