@@ -278,7 +278,7 @@ export default function App() {
               <h2>روند هفتگی بیت‌کوین</h2>
             </div>
             <div className={`home-btc-change ${btcChange24h === null ? "neutral" : btcChange24h >= 0 ? "positive" : "negative"}`}>
-              <span>تغییر ۲۴ ساعت</span>
+              <span>تغییر ۲۴ ساعت:</span>
               <strong dir="ltr">{btcChange24h === null ? "—" : `${btcChange24h >= 0 ? "+" : ""}${btcChange24h.toFixed(2)}%`}</strong>
             </div>
           </div>
