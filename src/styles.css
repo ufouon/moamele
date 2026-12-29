@@ -5615,3 +5615,14 @@ button:disabled .button-loading-spinner{opacity:.9}
   text-align:center!important;
   margin-inline:auto;
 }
+
+
+/* Slightly lower the home date/time pill */
+.main-content:has(.home-dashboard) .home-datetime{
+  transform:translateY(2px);
+}
+@media(max-width:390px){
+  .main-content:has(.home-dashboard) .home-datetime{
+    transform:translateY(2px);
+  }
+}
