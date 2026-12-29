@@ -6481,3 +6481,88 @@ button:disabled .button-loading-spinner{opacity:.9}
     width:100%;
   }
 }
+
+
+/* Fixed-address BEP20 subscription payment page */
+.subscription-payment-page{
+  width:100%;
+  max-width:560px;
+  margin:0 auto;
+  padding:7px 0 24px;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+.payment-order-summary{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:14px 16px;
+  border:1px solid rgba(76,166,239,.45);
+  border-radius:18px;
+  background:linear-gradient(135deg,rgba(18,62,116,.88),rgba(7,29,69,.9));
+  box-shadow:inset 0 1px rgba(255,255,255,.08);
+}
+.payment-order-summary .eyebrow{font-size:8px;letter-spacing:1.2px;color:#62c8ee}
+.payment-order-summary h2{margin:3px 0;font-size:23px;color:#f5f9ff}
+.payment-order-summary p{margin:0;color:#a8bdd9;font-size:10px}
+.payment-order-summary>strong{font-size:25px;color:#5ee0e9;white-space:nowrap}
+.payment-order-summary>strong small{font-size:10px;color:#9cc8e7}
+.payment-step-card{
+  padding:14px;
+  border:1px solid rgba(75,151,222,.38);
+  border-radius:17px;
+  background:linear-gradient(145deg,rgba(15,48,94,.8),rgba(5,24,59,.86));
+  box-shadow:inset 0 1px rgba(255,255,255,.05);
+}
+.payment-step-heading{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.payment-step-heading>span{
+  display:grid;place-items:center;width:29px;height:29px;flex:0 0 29px;
+  border:1px solid rgba(91,182,245,.55);border-radius:50%;color:#9edfff;font-weight:800;
+  background:rgba(35,104,171,.22)
+}
+.payment-step-heading div{display:flex;flex-direction:column;gap:2px}
+.payment-step-heading b{font-size:14px;color:#f3f8ff}
+.payment-step-heading small{font-size:9px;color:#91b5d8}
+.payment-instruction{margin:0 0 11px;color:#b5c9e2;font-size:10px;line-height:1.9}
+.payment-instruction b{color:#65e0e9}
+.payment-address-box{
+  display:flex;align-items:center;gap:8px;min-width:0;padding:9px;
+  border:1px solid rgba(81,160,231,.45);border-radius:12px;
+  background:rgba(3,19,49,.55)
+}
+.payment-address-box code{
+  flex:1;min-width:0;overflow-wrap:anywhere;direction:ltr;text-align:left;
+  color:#e7f4ff;font-size:9px;line-height:1.6;font-family:ui-monospace,SFMono-Regular,monospace
+}
+.payment-network-mark{display:flex;align-items:center;gap:5px;color:#c5d8ef;font-size:9px;white-space:nowrap}
+.payment-network-mark i{width:8px;height:8px;border-radius:50%;background:#f0b90b;box-shadow:0 0 9px rgba(240,185,11,.7)}
+.payment-address-box button{
+  display:grid;place-items:center;width:34px;height:34px;flex:0 0 34px;
+  color:#9bdfff;border:1px solid rgba(91,175,241,.35);border-radius:9px;background:rgba(24,78,139,.48)
+}
+.payment-safety-note{display:flex;align-items:center;gap:6px;margin-top:10px;color:#8fb4d6;font-size:9px;line-height:1.7}
+.payment-safety-note svg{flex:0 0 auto;color:#55d9e8}
+.payment-txid-label{display:block;margin:10px 0 6px;color:#b9cde5;font-size:10px}
+.payment-txid-input{
+  width:100%;height:44px;padding:0 12px;border:1px solid rgba(81,160,231,.45);
+  border-radius:11px;background:rgba(3,19,49,.58);color:#f3f8ff;font-size:12px;
+  outline:none;text-align:left
+}
+.payment-txid-input:focus{border-color:#42c7e9;box-shadow:0 0 0 2px rgba(66,199,233,.12)}
+.payment-verification-hint{margin:8px 0 12px;color:#88a9ca;font-size:9px;line-height:1.8}
+.payment-verify-btn{width:100%;min-height:44px;display:flex;align-items:center;justify-content:center;gap:9px}
+.payment-verify-btn:disabled{opacity:.55;cursor:not-allowed}
+@media(max-width:390px){
+  .subscription-payment-page{gap:11px;padding-top:5px}
+  .payment-order-summary{padding:11px 12px;border-radius:15px}
+  .payment-order-summary h2{font-size:21px}
+  .payment-order-summary>strong{font-size:22px}
+  .payment-step-card{padding:11px;border-radius:14px}
+  .payment-step-heading b{font-size:13px}
+  .payment-address-box{gap:6px;padding:7px}
+  .payment-address-box code{font-size:8px}
+  .payment-network-mark{font-size:8px}
+  .payment-address-box button{width:30px;height:30px;flex-basis:30px}
+}
