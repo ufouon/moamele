@@ -462,7 +462,7 @@ export default function App() {
         </section>
         <section className="section bot-capabilities-section">
           <div className="section-title"><div><span className="eyebrow">PLATFORM TOOLS</span><h2>امکانات پلتفرم</h2></div><Sparkles size={19}/></div>
-          <p className="bot-capabilities-lead">با ابزارهای MOAMELE، مسیر بررسی و تصمیم‌گیری معاملاتی را منظم‌تر دنبال کن.</p>
+          <p className="bot-capabilities-lead">تحلیل، معامله و مدیریت سرمایه؛ همه در یک پلتفرم هوشمند.</p>
           <div className="bot-capabilities-grid">
             <article className="bot-capability-card"><span><Sparkles size={19}/></span><div><b>تحلیل هوشمند بازار</b><small>بررسی ساختار و شرایط بازار با ابزارهای هوش مصنوعی</small></div></article>
             <article className="bot-capability-card"><span><Bot size={19}/></span><div><b>موتور معاملاتی هوشمند</b><small>معاملات خودکار بدون نیاز به دخالت کاربر</small></div></article>
