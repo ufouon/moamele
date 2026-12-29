@@ -5650,3 +5650,12 @@ button:disabled .button-loading-spinner{opacity:.9}
 .main-content:has(.home-dashboard) .home-datetime{
   transform:none!important;
 }
+
+
+/* Daily results: day 1 starts at the left and progresses left-to-right */
+.robot-performance-days{
+  direction:ltr;
+}
+.robot-performance-days .robot-performance-day{
+  direction:rtl;
+}
