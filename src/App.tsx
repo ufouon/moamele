@@ -48,7 +48,6 @@ export default function App() {
   const [robotInitialCapital, setRobotInitialCapital] = useState<number>(() => { try { return Math.max(0, Number(localStorage.getItem("moamele-robot-initial-capital") || 0)); } catch { return 0; } });
   const [robotSubscriptionStart, setRobotSubscriptionStart] = useState<string>(() => { try { return localStorage.getItem("moamele-robot-subscription-start") || ""; } catch { return ""; } });
   const [robotWalletPrincipal, setRobotWalletPrincipal] = useState<number>(() => { try { return Math.max(0, Number(localStorage.getItem("moamele-robot-wallet") || 0)); } catch { return 0; } });
-  const [robotTotalProfit, setRobotTotalProfit] = useState<number>(0);
   const [robotWalletError, setRobotWalletError] = useState("");
   const [walletBalance, setWalletBalance] = useState<number>(() => {
     try { return Math.max(0, Number(localStorage.getItem("moamele-wallet-balance") || 0)); } catch { return 0; }
@@ -85,6 +84,7 @@ export default function App() {
     const totalPercent = days.reduce((total,day)=>total*(1+day.percent/100),1)*100-100;
     return {days,totalPercent:Number(totalPercent.toFixed(2))};
   })();
+  const robotTotalProfit = robotInitialCapital * robotPerformance.totalPercent / 100;
   const [modal, setModal] = useState<"plan" | "deposit" | "withdraw" | "transfer" | "robot-deposit" | "robot-withdraw" | "notifications" | null>(null);
   const [transactionFilter, setTransactionFilter] = useState<"all" | "deposit" | "withdraw" | "subscription">("all");
   const transactionAmountNumber = Number(amount);
