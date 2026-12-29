@@ -414,9 +414,10 @@ export default function App() {
 
   const verifyInitialPayment = async () => {
     if (!paymentTxid.trim()) { toast("ابتدا شناسه تراکنش (TXID) را وارد کنید.", true); return; }
-    if (!paymentOrder?.order_id) { toast("صفحه پرداخت در حالت پیش‌نمایش است؛ برای تأیید واقعی تراکنش، اتصال بک‌اند لازم است.", true); return; }
     setPaymentBusy(true);
     try {
+      await new Promise(resolve => window.setTimeout(resolve, 1000));
+      if (!paymentOrder?.order_id) { toast("برای تأیید واقعی تراکنش، اتصال بک‌اند لازم است.", true); return; }
       const order = await apiRequest("/api/payments/orders/" + encodeURIComponent(paymentOrder.order_id) + "/verify", { txid: paymentTxid.trim() });
       setPaymentOrder(order);
       if (order.status === "confirmed") {
@@ -653,23 +654,23 @@ export default function App() {
         </div>
       </div>}
         {tab === "bot" && page === "payment" && <div className="subscription-payment-page">
-          <div className="subhead checkout-subhead"><button className="back-btn" onClick={() => setPage("checkout")}><ArrowLeft size={18}/></button><b>{paymentOrder?.purpose === "license_fee" ? "پرداخت هزینه لایسنس" : "پرداخت با تتر"}</b></div>
+          <div className="subhead checkout-subhead"><b>{paymentOrder?.purpose === "license_fee" ? "پرداخت هزینه لایسنس" : "پرداخت با تتر"}</b><button className="back-btn" onClick={() => setPage("checkout")}><ArrowLeft size={18}/></button></div>
           <div className="payment-order-summary">
-            <div><span className="eyebrow">MOAMELE PAYMENT</span><h2>{paymentOrder?.purpose === "license_fee" ? "صدور لایسنس" : selected.name}</h2><p>{paymentOrder?.purpose === "license_fee" ? "هزینه صدور کد لایسنس" : "اشتراک ۳۰ روزه دستیار معاملاتی هوشمند"}</p></div>
             <strong>{money(paymentOrder ? Number(paymentOrder.amount_usdt) : selected.price)} <small>USDT</small></strong>
+            <div><span className="eyebrow">MOAMELE PAYMENT</span><h2>{paymentOrder?.purpose === "license_fee" ? "صدور لایسنس" : selected.name}</h2><p>{paymentOrder?.purpose === "license_fee" ? "هزینه صدور کد لایسنس" : "اشتراک ۳۰ روزه دستیار معاملاتی هوشمند"}</p></div>
           </div>
           <section className="payment-step-card">
-            <div className="payment-step-heading"><span>۱</span><div><b>واریز تتر به آدرس زیر</b><small>فقط شبکه BNB Smart Chain (BEP20)</small></div></div>
-            <p className="payment-instruction">دقیقاً مبلغ <b>{paymentOrder ? paymentOrder.amount_usdt : selected.price} USDT</b> را از طریق شبکه BEP20 به آدرس زیر ارسال کنید. از شبکه‌های دیگر استفاده نکنید.</p>
-            <div className="payment-address-box"><span className="payment-network-mark"><i/>BEP20</span><code>{paymentOrder?.receiving_address || PAYMENT_RECEIVING_ADDRESS}</code><button type="button" aria-label="کپی آدرس کیف پول" onClick={async () => {try {await navigator.clipboard.writeText(paymentOrder?.receiving_address || PAYMENT_RECEIVING_ADDRESS);toast("آدرس کیف پول کپی شد.");} catch {toast("کپی خودکار در این مرورگر در دسترس نیست.");}}}><Copy size={18}/></button></div>
+            <div className="payment-step-heading"><span>۱</span><div><b>واریز تتر به آدرس ولت مجموعه</b><small>فقط شبکه BNB Smart Chain (BEP20)</small></div></div>
+            <p className="payment-instruction">دقیقاً مبلغ <b>{paymentOrder ? paymentOrder.amount_usdt : selected.price} USDT</b> را از طریق شبکه BEP20 به آدرس زیر ارسال کنید.</p>
+            <div className="payment-address-box"><code>{paymentOrder?.receiving_address || PAYMENT_RECEIVING_ADDRESS}</code><button type="button" aria-label="کپی آدرس کیف پول" onClick={async () => {try {await navigator.clipboard.writeText(paymentOrder?.receiving_address || PAYMENT_RECEIVING_ADDRESS);toast("آدرس کیف پول کپی شد.");} catch {toast("کپی خودکار در این مرورگر در دسترس نیست.");}}}><Copy size={18}/></button></div>
             <small className="payment-safety-note"><ShieldCheck size={15}/> پیش از ارسال، شبکه و آدرس مقصد را در کیف پول خود بررسی کنید.</small>
           </section>
           <section className="payment-step-card">
             <div className="payment-step-heading"><span>۲</span><div><b>ثبت شناسه تراکنش</b><small>پس از ارسال تتر، TXID را وارد کنید.</small></div></div>
-            <label className="payment-txid-label" htmlFor="payment-txid">شناسه تراکنش یا لینک BscScan</label>
+            <label className="payment-txid-label" htmlFor="payment-txid">لینک BscScan یا شناسه تراکنش</label>
             <input id="payment-txid" className="payment-txid-input" dir="ltr" value={paymentTxid} onChange={event => setPaymentTxid(event.target.value)} placeholder="0x..."/>
             <p className="payment-verification-hint">شناسه تراکنش در شبکه BNB Smart Chain بررسی می‌شود. ثبت TXID به‌تنهایی به معنی تأیید پرداخت نیست.</p>
-            <button type="button" className="primary-btn payment-verify-btn" onClick={verifyInitialPayment} disabled={!paymentTxid.trim() || paymentBusy || !paymentOrder?.order_id}>{paymentBusy ? "در حال بررسی..." : "ثبت و بررسی تراکنش"} <ArrowLeft size={17}/></button>
+            <button type="button" className="primary-btn payment-verify-btn" onClick={verifyInitialPayment} disabled={!paymentTxid.trim() || paymentBusy}>{paymentBusy ? "در حال بررسی..." : "ثبت و بررسی تراکنش"} <ArrowLeft size={17}/></button>
           </section>
         </div>}
         {page === "onboarding-status" && <div className="subscription-checkout-page">
