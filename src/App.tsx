@@ -347,8 +347,12 @@ export default function App() {
     setCheckoutBusy("usdt");
     try {
       await new Promise(resolve => window.setTimeout(resolve, 1000));
-      const order = await apiRequest("/api/payments/orders", { plan_id: selected.id, purpose: "initial_plan" });
-      setPaymentOrder(order);
+      if (!API_BASE_URL) {
+        setPaymentOrder({ purpose: "initial_plan", amount_usdt: selected.price, receiving_address: PAYMENT_RECEIVING_ADDRESS, status: "preview" });
+      } else {
+        const order = await apiRequest("/api/payments/orders", { plan_id: selected.id, purpose: "initial_plan" });
+        setPaymentOrder(order);
+      }
       setPaymentTxid("");
       setPage("payment");
     } catch (error) {
@@ -409,7 +413,8 @@ export default function App() {
   };
 
   const verifyInitialPayment = async () => {
-    if (!paymentOrder?.order_id || !paymentTxid.trim()) return;
+    if (!paymentTxid.trim()) { toast("ابتدا شناسه تراکنش (TXID) را وارد کنید.", true); return; }
+    if (!paymentOrder?.order_id) { toast("صفحه پرداخت در حالت پیش‌نمایش است؛ برای تأیید واقعی تراکنش، اتصال بک‌اند لازم است.", true); return; }
     setPaymentBusy(true);
     try {
       const order = await apiRequest("/api/payments/orders/" + encodeURIComponent(paymentOrder.order_id) + "/verify", { txid: paymentTxid.trim() });
