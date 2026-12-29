@@ -523,7 +523,7 @@ export default function App() {
           <section className="user-performance-card robot-daily-performance">
             <div className="user-performance-heading"><div><span className="eyebrow">DAILY RESULTS</span><h2>عملکرد معاملاتی</h2><p>نتیجه روزانه دوره ۳۰ روزه</p></div><span className="robot-daily-count">{robotPerformance.days.length} / ۳۰</span></div>
             <div className="robot-performance-days">{Array.from({length:30},(_,index)=>{const result=robotPerformance.days[index];return <div key={index} className={"robot-performance-day"+(result?(result.percent>=0?" is-win":" is-loss"):" is-pending")}><small>{index+1}</small><b>{result?(result.percent>0?"+":"")+result.percent.toFixed(2)+"٪":"—"}</b></div>;})}</div>
-            <p className="robot-wallet-hint">درصد هر روز نسبت به عملکرد شبیه‌سازی‌شده پلن محاسبه می‌شود.</p>
+            <p className="robot-wallet-hint"></p>
           </section>
         </>}
  
