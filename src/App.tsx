@@ -37,6 +37,7 @@ export default function App() {
   const [usdUpdatedAt, setUsdUpdatedAt] = useState<string>("");
   const [usdLoading, setUsdLoading] = useState(false);
   const [notice, setNotice] = useState("");
+  const [noticeIsError, setNoticeIsError] = useState(false);
   const [planProceedLoading, setPlanProceedLoading] = useState(false);
   const [paymentTxid, setPaymentTxid] = useState("");
   const [paymentOrder, setPaymentOrder] = useState<any>(null);
@@ -321,7 +322,7 @@ export default function App() {
     return score > 8 ? {label:"تمایل صعودی",tone:"positive",detail:"ترکیب شاخص ترس و طمع و تغییرات ۲۴ ساعته، فعلاً به نفع خریداران است."} : score < -8 ? {label:"تمایل نزولی",tone:"negative",detail:"ترکیب شاخص ترس و طمع و تغییرات ۲۴ ساعته، فعلاً فشار بیشتری از سمت فروشندگان نشان می‌دهد."} : {label:"وضعیت خنثی",tone:"neutral",detail:"داده‌های فعلی جهت غالب و قدرتمندی را در بازار نشان نمی‌دهند."};
   })();
   const go = (next: Tab) => { setTab(next); setPage("main"); setModal(null); };
-  const toast = (message: string) => { setNotice(message); window.setTimeout(() => setNotice(""), 2600); };
+  const toast = (message: string, isError = false) => { setNotice(message); setNoticeIsError(isError); window.setTimeout(() => setNotice(""), 2600); };
   const openPlan = (plan: Plan) => { setSelected(plan); setModal("plan"); };
   const telegramInitData = () => {
     const webApp = (window as any).Telegram?.WebApp;
@@ -355,7 +356,7 @@ export default function App() {
   const payInitialPlanFromWallet = async () => {
     if (paymentBusy) return;
     if (walletBalance < selected.price) {
-      toast("موجودی کیف پول برای پرداخت این اشتراک کافی نیست.");
+      toast("موجودی کیف پول کافی نیست.", true);
       return;
     }
     setPaymentBusy(true);
@@ -769,7 +770,7 @@ export default function App() {
         <button className="primary-btn transaction-submit" disabled={!transactionAmountValid || loadingAction==="account-transaction"} onClick={() => {if (!transactionAmountValid) return; if (modal === "withdraw" && withdrawalInsufficient) {setWithdrawalSubmitError(true);return;} runWithButtonLoading("account-transaction",()=>{if (modal === "deposit") {setModal(null);setTab("account");setPage("deposit-confirm");} else {setModal(null);setTab("account");setPage("withdraw-details");}});}}>{loadingAction==="account-transaction" ? <><span className="button-loading-spinner"/> در حال ثبت...</> : <>{modal === "deposit" ? "ادامه شارژ کیف پول" : "ثبت درخواست برداشت"} <ArrowLeft size={17}/></>}</button>
       </div>}
     </div></div>}
-    {notice && <div className="toast"><BadgeCheck size={17}/>{notice}</div>}
+    {notice && <div className={"toast" + (noticeIsError ? " toast-error" : "")}>{noticeIsError ? <X size={17}/> : <BadgeCheck size={17}/ >}{notice}</div>}
     <footer className="footer-note">MOAMELE © 2027 <span>نسخه اولیه · Demo</span></footer>
   </div>;
 }
