@@ -1,6 +1,8 @@
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal
 from uuid import uuid4
+import re
+import secrets
 
 from fastapi import Depends, FastAPI, HTTPException
 from pydantic import BaseModel, Field
@@ -10,7 +12,7 @@ from sqlalchemy.orm import Session
 from .auth import require_telegram_user
 from .config import get_settings
 from .database import Base, engine, get_db
-from .models import PaymentOrder, utcnow
+from .models import CustomerCredential, CustomerProfile, PaymentOrder, utcnow
 from .payment_verifier import BscPaymentConfig, BscUsdtVerifier, VerificationError
 
 settings = get_settings()
@@ -48,7 +50,144 @@ def serialize_order(order: PaymentOrder) -> dict:
     }
 
 
-@app.get("/health")
+
+
+class ProfileRequest(BaseModel):
+    first_name: str = Field(min_length=1, max_length=100)
+    last_name: str = Field(min_length=1, max_length=100)
+    email: str = Field(min_length=5, max_length=254)
+    phone: str = Field(min_length=6, max_length=32)
+
+    @classmethod
+    def validate_email(cls, value: str) -> str:
+        value = value.strip().lower()
+        if not re.fullmatch(r"[^@\\s]+@[^@\\s]+\\.[^@\\s]+", value):
+            raise ValueError("Invalid email address")
+        return value
+
+
+class ExchangeRequest(BaseModel):
+    exchange: str = Field(min_length=2, max_length=24)
+
+
+def require_confirmed_order(db: Session, order_id: str, user_id: int, purpose: str) -> PaymentOrder:
+    order = db.get(PaymentOrder, order_id)
+    if not order or order.telegram_user_id != user_id:
+        raise HTTPException(status_code=404, detail="Payment order not found")
+    if order.purpose != purpose or order.status != "confirmed":
+        raise HTTPException(status_code=409, detail="Required payment is not confirmed")
+    return order
+
+
+def make_customer_code(prefix: str) -> str:
+    # Cryptographically secure, MOAMELE-issued display identifier; not an exchange credential.
+    raw = secrets.token_hex(8).upper()
+    return f"{prefix}-" + "-".join((raw[:4], raw[4:8], raw[8:12], raw[12:16]))
+
+
+@app.put("/api/onboarding/profile")
+def save_customer_profile(payload: ProfileRequest, user: dict = Depends(require_telegram_user),
+                          db: Session = Depends(get_db)):
+    initial = db.query(PaymentOrder).filter_by(
+        telegram_user_id=user["id"], purpose="initial_plan", status="confirmed"
+    ).first()
+    if not initial:
+        raise HTTPException(status_code=409, detail="Initial plan payment must be confirmed first")
+    email = payload.email.strip().lower()
+    if not re.fullmatch(r"[^@\\s]+@[^@\\s]+\\.[^@\\s]+", email):
+        raise HTTPException(status_code=422, detail="Invalid email address")
+    profile = db.get(CustomerProfile, user["id"])
+    if profile is None:
+        profile = CustomerProfile(
+            telegram_user_id=user["id"], first_name=payload.first_name.strip(),
+            last_name=payload.last_name.strip(), email=email, phone=payload.phone.strip()
+        )
+        db.add(profile)
+    else:
+        profile.first_name = payload.first_name.strip()
+        profile.last_name = payload.last_name.strip()
+        profile.email = email
+        profile.phone = payload.phone.strip()
+    db.commit()
+    return {"status": "saved", "message": "اطلاعات شما با موفقیت ثبت شد"}
+
+
+@app.get("/api/onboarding/profile")
+def get_customer_profile(user: dict = Depends(require_telegram_user), db: Session = Depends(get_db)):
+    profile = db.get(CustomerProfile, user["id"])
+    if not profile:
+        raise HTTPException(status_code=404, detail="Customer profile not found")
+    return {
+        "first_name": profile.first_name, "last_name": profile.last_name,
+        "email": profile.email, "phone": profile.phone,
+    }
+
+
+@app.put("/api/onboarding/exchange")
+def save_selected_exchange(payload: ExchangeRequest, user: dict = Depends(require_telegram_user),
+                           db: Session = Depends(get_db)):
+    exchange = payload.exchange.strip().lower()
+    allowed = {"toobit", "lbank", "ourbit"}
+    if exchange not in allowed:
+        raise HTTPException(status_code=400, detail="Unsupported exchange")
+    profile = db.get(CustomerProfile, user["id"])
+    if not profile:
+        raise HTTPException(status_code=409, detail="Complete customer information first")
+    credentials = db.get(CustomerCredential, user["id"])
+    if credentials is None:
+        credentials = CustomerCredential(telegram_user_id=user["id"], selected_exchange=exchange)
+        db.add(credentials)
+    else:
+        credentials.selected_exchange = exchange
+    db.commit()
+    return {"status": "saved", "exchange": exchange}
+
+
+@app.get("/api/onboarding/credentials")
+def get_customer_credentials(user: dict = Depends(require_telegram_user), db: Session = Depends(get_db)):
+    credentials = db.get(CustomerCredential, user["id"])
+    if not credentials:
+        return {"license_code": None, "api_token_code": None, "selected_exchange": None}
+    return {
+        "license_code": credentials.license_code,
+        "api_token_code": credentials.api_token_code,
+        "selected_exchange": credentials.selected_exchange,
+    }
+
+
+@app.post("/api/onboarding/license/{order_id}/issue")
+def issue_license_code(order_id: str, user: dict = Depends(require_telegram_user),
+                       db: Session = Depends(get_db)):
+    require_confirmed_order(db, order_id, user["id"], "license_fee")
+    credentials = db.get(CustomerCredential, user["id"])
+    if credentials is None:
+        credentials = CustomerCredential(telegram_user_id=user["id"])
+        db.add(credentials)
+        db.flush()
+    if not credentials.license_code:
+        credentials.license_code = make_customer_code("MOA-LIC")
+        credentials.license_issued_at = utcnow()
+    db.commit()
+    return {"license_code": credentials.license_code, "issued_at": credentials.license_issued_at.isoformat()}
+
+
+@app.post("/api/onboarding/api-token/{order_id}/issue")
+def issue_api_token_code(order_id: str, user: dict = Depends(require_telegram_user),
+                         db: Session = Depends(get_db)):
+    require_confirmed_order(db, order_id, user["id"], "api_token_fee")
+    credentials = db.get(CustomerCredential, user["id"])
+    if credentials is None or not credentials.selected_exchange:
+        raise HTTPException(status_code=409, detail="Select an exchange before issuing the API Token code")
+    if not credentials.api_token_code:
+        credentials.api_token_code = make_customer_code("MOA-API")
+        credentials.api_token_issued_at = utcnow()
+    db.commit()
+    return {
+        "api_token_code": credentials.api_token_code,
+        "selected_exchange": credentials.selected_exchange,
+        "issued_at": credentials.api_token_issued_at.isoformat(),
+    }
+\n\n@app.get("/health")
 def health():
     return {"status": "ok", "service": "moamele-payment-api"}
 
