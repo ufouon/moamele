@@ -5290,3 +5290,59 @@ button:disabled .button-loading-spinner{opacity:.9}
   .user-performance-heading .user-performance-total>strong{font-size:19px}
   .user-performance-heading .user-performance-total>small{font-size:9px;padding-top:4px}
 }
+
+
+/* Bottom navigation — unified icon proportions and refined label typography */
+.bottom-nav button{
+  gap:6px;
+  color:#8299b8;
+  font-size:10px;
+  font-weight:500;
+  letter-spacing:0;
+  -webkit-tap-highlight-color:transparent;
+}
+.bottom-nav .nav-icon{
+  width:36px;
+  height:31px;
+  display:grid;
+  place-items:center;
+  transform:none;
+  filter:none;
+}
+.bottom-nav .nav-icon svg{
+  width:25px;
+  height:25px;
+  stroke-width:1.75;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.bottom-nav .nav-label{
+  font-size:10px;
+  font-weight:500;
+  line-height:1.45;
+  letter-spacing:0;
+  color:inherit;
+  text-shadow:none;
+}
+.bottom-nav button.active{
+  color:#eafaff;
+  transform:none;
+}
+.bottom-nav button.active .nav-icon{
+  transform:translateY(-1px);
+  filter:drop-shadow(0 0 5px rgba(67,211,255,.32));
+}
+.bottom-nav button.active .nav-icon svg{
+  stroke-width:2.05;
+}
+.bottom-nav button.active .nav-label{
+  color:#f3fbff;
+  font-weight:650;
+  text-shadow:0 0 9px rgba(70,208,255,.2);
+}
+@media(max-width:390px){
+  .bottom-nav button{gap:5px}
+  .bottom-nav .nav-icon{width:34px;height:29px}
+  .bottom-nav .nav-icon svg{width:24px;height:24px}
+  .bottom-nav .nav-label{font-size:9px}
+}
