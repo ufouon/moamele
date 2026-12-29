@@ -42,6 +42,7 @@ export default function App() {
   const [paymentOrder, setPaymentOrder] = useState<any>(null);
   const [paymentBusy, setPaymentBusy] = useState(false);
   const [onboardingStatus, setOnboardingStatus] = useState<any>(null);
+  const [issuedLicenseCode, setIssuedLicenseCode] = useState("");
   const [profileForm, setProfileForm] = useState({ first_name: "", last_name: "", email: "", phone: "" });
 
   const [amount, setAmount] = useState("100");
@@ -350,6 +351,18 @@ export default function App() {
       toast(error instanceof Error ? error.message : "ساخت سفارش ناموفق بود.");
     } finally { setPaymentBusy(false); }
   };
+  const createOnboardingPaymentOrder = async (purpose: "license_fee") => {
+    setPaymentBusy(true);
+    try {
+      const order = await apiRequest("/api/payments/orders", { plan_id: selected.id, purpose });
+      setPaymentOrder(order);
+      setPaymentTxid("");
+      setPage("payment");
+    } catch (error) {
+      toast(error instanceof Error ? error.message : "ساخت سفارش ناموفق بود.");
+    } finally { setPaymentBusy(false); }
+  };
+
   const saveOnboardingProfile = async () => {
     setPaymentBusy(true);
     try {
@@ -369,13 +382,19 @@ export default function App() {
       const order = await apiRequest("/api/payments/orders/" + encodeURIComponent(paymentOrder.order_id) + "/verify", { txid: paymentTxid.trim() });
       setPaymentOrder(order);
       if (order.status === "confirmed") {
-        toast("پرداخت اولیه تأیید شد. این مرحله اشتراک را فعال نمی‌کند.");
         try {
+          if (paymentOrder.purpose === "license_fee") {
+            const issued = await apiRequest("/api/onboarding/license/" + encodeURIComponent(paymentOrder.order_id) + "/issue", undefined, "POST");
+            setIssuedLicenseCode(issued.license_code || "");
+            toast("پرداخت تأیید شد و کد لایسنس صادر شد.");
+          } else {
+            toast("پرداخت اولیه تأیید شد. این مرحله اشتراک را فعال نمی‌کند.");
+          }
           const status = await apiRequest("/api/onboarding/status");
           setOnboardingStatus(status);
           setPage("onboarding-status");
         } catch (error) {
-          toast(error instanceof Error ? error.message : "دریافت وضعیت ثبت‌نام ناموفق بود.");
+          toast(error instanceof Error ? error.message : "ادامه ثبت‌نام ناموفق بود.");
         }
       } else if (order.status === "pending_confirmations") {
         toast("تراکنش پیدا شد؛ در انتظار تأیید شبکه هستیم.");
@@ -596,9 +615,9 @@ export default function App() {
         </div>
       </div>}
         {tab === "bot" && page === "payment" && <div className="subscription-payment-page">
-          <div className="subhead checkout-subhead"><button className="back-btn" onClick={() => setPage("checkout")}><ArrowLeft size={18}/></button><b>پرداخت با تتر</b></div>
+          <div className="subhead checkout-subhead"><button className="back-btn" onClick={() => setPage("checkout")}><ArrowLeft size={18}/></button><b>{paymentOrder?.purpose === "license_fee" ? "پرداخت هزینه لایسنس" : "پرداخت با تتر"}</b></div>
           <div className="payment-order-summary">
-            <div><span className="eyebrow">MOAMELE SUBSCRIPTION</span><h2>{selected.name}</h2><p>اشتراک ۳۰ روزه دستیار معاملاتی هوشمند</p></div>
+            <div><span className="eyebrow">MOAMELE PAYMENT</span><h2>{paymentOrder?.purpose === "license_fee" ? "صدور لایسنس" : selected.name}</h2><p>{paymentOrder?.purpose === "license_fee" ? "هزینه صدور کد لایسنس" : "اشتراک ۳۰ روزه دستیار معاملاتی هوشمند"}</p></div>
             <strong>{money(paymentOrder ? Number(paymentOrder.amount_usdt) : selected.price)} <small>USDT</small></strong>
           </div>
           <section className="payment-step-card">
@@ -629,6 +648,8 @@ export default function App() {
               trading_capital_payment: "واریز سرمایه اولیه (۱۰۰ تا ۱۰۰۰ دلار)",
               awaiting_final_activation_review: "بررسی نهایی و فعال‌سازی اشتراک"
             } as Record<string,string>)[onboardingStatus?.next_step] || "ادامه مراحل ثبت‌نام"}</b></p>
+            {issuedLicenseCode && <p className="payment-instruction">کد لایسنس شما: <b dir="ltr">{issuedLicenseCode}</b></p>}
+            {onboardingStatus?.next_step === "license_fee_payment" && <button type="button" className="primary-btn payment-verify-btn" disabled={paymentBusy} onClick={() => createOnboardingPaymentOrder("license_fee")}>{paymentBusy ? "در حال ساخت سفارش..." : "پرداخت هزینه لایسنس · ۴۰ USDT"} <ArrowLeft size={17}/></button>}
             {onboardingStatus?.next_step === "customer_profile" ? <>
               <div className="transaction-form">
                 <label className="payment-txid-label">نام</label>
