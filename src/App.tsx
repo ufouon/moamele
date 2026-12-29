@@ -447,7 +447,6 @@ export default function App() {
             <div className="bot-signature-copy"><span className="eyebrow">MOAMELE · TRADING ASSISTANT</span><h1>دستیار هوشمند معامله‌گر</h1><div className="bot-signature-lockup"><span>MOAMELE</span><small>V.1</small></div></div>
           </div>
           <p>ربات معامله‌گر یک سیستم هوشمند در بازار رمزارز است که با بهره‌گیری از هوش مصنوعی و ابزارهای تحلیلی، به‌صورت خودکار بازار را تحلیل کرده و با دقت بالا استراتژی‌های معاملاتی را اجرا می‌کند.</p>
-          <div className="bot-intro-foot"><span><ShieldCheck size={14}/> تصمیم نهایی همیشه با شماست</span></div>
         </section>
         <section className="section bot-subscription-section">
           <div className="section-title"><div className="subscription-heading"><span className="eyebrow">YOUR ACCESS</span><div className="subscription-heading-line"><h2>وضعیت اشتراک</h2><span className="status inactive subscription-status-badge"><i aria-hidden="true"/>بدون اشتراک</span></div></div></div>
