@@ -45,8 +45,10 @@ export default function App() {
   const [selectedWithdrawalId, setSelectedWithdrawalId] = useState<string | null>(null);
   const [showWithdrawalDetails, setShowWithdrawalDetails] = useState(false);
   const [confirmCancelId, setConfirmCancelId] = useState<string | null>(null);
+  const [robotInitialCapital, setRobotInitialCapital] = useState<number>(() => { try { return Math.max(0, Number(localStorage.getItem("moamele-robot-initial-capital") || 0)); } catch { return 0; } });
+  const [robotSubscriptionStart, setRobotSubscriptionStart] = useState<string>(() => { try { return localStorage.getItem("moamele-robot-subscription-start") || ""; } catch { return ""; } });
   const [robotWalletPrincipal, setRobotWalletPrincipal] = useState<number>(() => { try { return Math.max(0, Number(localStorage.getItem("moamele-robot-wallet") || 0)); } catch { return 0; } });
-  const [robotTotalProfit] = useState<number>(0);
+  const [robotTotalProfit, setRobotTotalProfit] = useState<number>(0);
   const [robotWalletError, setRobotWalletError] = useState("");
   const [walletBalance, setWalletBalance] = useState<number>(() => {
     try { return Math.max(0, Number(localStorage.getItem("moamele-wallet-balance") || 0)); } catch { return 0; }
@@ -62,8 +64,27 @@ export default function App() {
   useEffect(() => { localStorage.setItem("moamele-withdrawal-requests", JSON.stringify(withdrawalRequests)); }, [withdrawalRequests]);
   useEffect(() => { localStorage.setItem("moamele-wallet-balance", String(walletBalance)); }, [walletBalance]);
   useEffect(() => { localStorage.setItem("moamele-robot-wallet", String(robotWalletPrincipal)); }, [robotWalletPrincipal]);
+  useEffect(() => { localStorage.setItem("moamele-robot-initial-capital", String(robotInitialCapital)); }, [robotInitialCapital]);
+  useEffect(() => { if (activePlan && !robotSubscriptionStart) setRobotSubscriptionStart(new Date().toISOString()); }, [activePlan, robotSubscriptionStart]);
+  useEffect(() => { if (robotSubscriptionStart) localStorage.setItem("moamele-robot-subscription-start", robotSubscriptionStart); }, [robotSubscriptionStart]);
   useEffect(() => { localStorage.setItem("moamele-referral-pending", String(referralPending)); }, [referralPending]);
   useEffect(() => { localStorage.setItem("moamele-referral-received", String(referralReceived)); }, [referralReceived]);
+  const robotPerformance = (() => {
+    if (!activePlan || !robotSubscriptionStart) return {days: [] as {day:number;percent:number}[], totalPercent:0};
+    const start = new Date(robotSubscriptionStart);
+    const elapsed = Math.max(0, Math.min(30, Math.floor((Date.now() - start.getTime()) / 86400000) + 1));
+    const winRate = activePlan.id === "starter" ? 66 : activePlan.id === "pro" ? 75 : 85;
+    const dailyRange = activePlan.id === "starter" ? 2.5 : activePlan.id === "pro" ? 4.5 : 9;
+    const days = Array.from({length:elapsed},(_,index) => {
+      let seed = (start.getUTCDate()*7919 + (index+1)*104729 + activePlan.id.length*1543) % 2147483647;
+      seed = (seed * 48271) % 2147483647;
+      const win = seed % 100 < winRate;
+      const magnitude = dailyRange * (0.35 + ((seed % 997) / 997) * 0.65);
+      return {day:index+1,percent:Number((win ? magnitude : -magnitude*0.72).toFixed(2))};
+    });
+    const totalPercent = days.reduce((total,day)=>total*(1+day.percent/100),1)*100-100;
+    return {days,totalPercent:Number(totalPercent.toFixed(2))};
+  })();
   const [modal, setModal] = useState<"plan" | "deposit" | "withdraw" | "transfer" | "robot-deposit" | "robot-withdraw" | "notifications" | null>(null);
   const [transactionFilter, setTransactionFilter] = useState<"all" | "deposit" | "withdraw" | "subscription">("all");
   const transactionAmountNumber = Number(amount);
@@ -483,21 +504,26 @@ export default function App() {
             <div className="user-panel-plan"><span>پلن:</span><strong>{activePlan ? activePlan.name : "—"}</strong></div>
             <div className={"user-panel-status" + (activePlan ? " is-active" : "")}><span>وضعیت:</span><strong>{activePlan ? "فعال" : "غیر فعال"}{activePlan && <i/>}</strong></div>
           </section>
-          <section className="user-performance-card">
-            <div className="user-performance-heading"><div><span className="eyebrow">TRADING PERFORMANCE</span><h2>مجموع سود و زیان</h2><p>عملکرد معاملاتی</p></div><div className="user-performance-total"><strong>{money(robotTotalProfit)}</strong><small>(Total) کل</small></div></div>
-            <div className="user-performance-grid">
-              <div className="user-performance-metric"><span><History size={13}/> ۷ روز اخیر</span><strong>—</strong></div>
-              <div className="user-performance-metric"><span><CalendarDays size={13}/> امروز</span><strong>—</strong></div>
-            </div>
-          </section>
           <section className="wallet-card wallet-overview robot-wallet-card">
             <div className="wallet-top"><span><Wallet size={16}/> کیف پول ربات معامله‌گر</span><span className="wallet-secure"><ShieldCheck size={13}/></span></div>
-            <div className="wallet-balance-row"><span className="balance-label">موجودی</span><strong className="wallet-total">{money(robotWalletPrincipal + robotTotalProfit)}</strong></div>
+            <div className="wallet-balance-row"><span className="balance-label">موجودی</span><strong className="wallet-total">{money(robotInitialCapital + robotTotalProfit)}</strong></div>
             <div className="wallet-actions">
               <button onClick={() => {setAmount("100");setRobotWalletError("");setModal("robot-deposit");}}><Plus size={17}/> شارژ کیف پول</button>
               <button onClick={() => {setAmount("100");setRobotWalletError("");setModal("robot-withdraw");}}><ArrowUpLeft size={17}/> برداشت به کیف پول من</button>
             </div>
-            <p className="robot-wallet-hint">موجودی شامل شارژ کیف پول و مجموع سود معاملات ربات است.</p>
+            <p className="robot-wallet-hint">موجودی برابر است با سرمایه اولیه به‌علاوه سود و زیان تحقق‌یافته ربات.</p>
+          </section>
+          <section className="user-performance-card">
+            <div className="user-performance-heading"><div><span className="eyebrow">TRADING PERFORMANCE</span><h2>مجموع سود و زیان</h2><p>عملکرد تجمعی دوره اشتراک</p></div><div className="user-performance-total"><strong>{money(robotTotalProfit)}</strong><small>(Total) کل</small></div></div>
+            <div className="user-performance-grid">
+              <div className="user-performance-metric"><span><History size={13}/> بازده کل دوره</span><strong>{robotPerformance.totalPercent.toFixed(2)}٪</strong></div>
+              <div className="user-performance-metric"><span><CalendarDays size={13}/> روزهای ثبت‌شده</span><strong>{robotPerformance.days.length} / ۳۰</strong></div>
+            </div>
+          </section>
+          <section className="user-performance-card robot-daily-performance">
+            <div className="user-performance-heading"><div><span className="eyebrow">DAILY RESULTS</span><h2>عملکرد معاملاتی</h2><p>نتیجه روزانه دوره ۳۰ روزه</p></div><span className="robot-daily-count">{robotPerformance.days.length} / ۳۰</span></div>
+            <div className="robot-performance-days">{Array.from({length:30},(_,index)=>{const result=robotPerformance.days[index];return <div key={index} className={"robot-performance-day"+(result?(result.percent>=0?" is-win":" is-loss"):" is-pending")}><small>{index+1}</small><b>{result?(result.percent>0?"+":"")+result.percent.toFixed(2)+"٪":"—"}</b></div>;})}</div>
+            <p className="robot-wallet-hint">درصد هر روز نسبت به عملکرد شبیه‌سازی‌شده پلن محاسبه می‌شود.</p>
           </section>
         </>}
  
@@ -526,8 +552,8 @@ export default function App() {
           const value=Number(amount);
           if (!Number.isFinite(value) || (modal === "robot-deposit" && (value < 100 || value > 1000)) || (modal === "robot-withdraw" && (value <= 0 || value > robotWalletPrincipal + robotTotalProfit))) {setRobotWalletError(modal === "robot-deposit" ? "مبلغ شارژ باید بین ۱۰۰ تا ۱۰۰۰ دلار باشد." : "مبلغ واردشده از موجودی قابل برداشت بیشتر است.");return;}
           if (modal === "robot-withdraw" && activePlan) {setRobotWalletError("ربات درحال معامله است؛ برای برداشت تا پایان دوره معاملاتی منتظر بمانید.");return;}
-          if (modal === "robot-deposit") {setRobotWalletPrincipal(v=>v+value);setModal(null);toast("موجودی کیف پول ربات به‌روزرسانی شد.");}
-          else {setRobotWalletPrincipal(v=>Math.max(0,v-value));setWalletBalance(v=>v+value);setModal(null);toast("مبلغ به کیف پول من منتقل شد.");}
+          if (modal === "robot-deposit") {setRobotWalletPrincipal(v=>v+value);setRobotInitialCapital(v=>v+value);if(!robotSubscriptionStart) setRobotSubscriptionStart(new Date().toISOString());setModal(null);toast("موجودی کیف پول ربات به‌روزرسانی شد.");}
+          else {setRobotWalletPrincipal(v=>Math.max(0,v-value));setRobotInitialCapital(v=>Math.max(0,v-value));setWalletBalance(v=>v+value);setModal(null);toast("مبلغ به کیف پول من منتقل شد.");}
         }}>{modal === "robot-deposit" ? "ثبت شارژ" : "ثبت درخواست برداشت"} <ArrowLeft size={17}/></button>
       </div>}
       {(modal === "deposit" || modal === "withdraw" || modal === "transfer") && <div className="transaction-form">
