@@ -3,6 +3,12 @@ name: Deploy MOAMELE to GitHub Pages
 on:
   # Deployment is intentionally manual until the owner declares the product ready.
   workflow_dispatch:
+    inputs:
+      confirm_deploy:
+        description: "Only enable when the owner declares the product ready"
+        required: true
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -33,6 +39,7 @@ jobs:
           path: ./dist
 
   deploy:
+    if: github.event_name == 'workflow_dispatch' && inputs.confirm_deploy == true
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
