@@ -3945,22 +3945,6 @@ html body #root .app-shell > .modal-backdrop.notifications-backdrop > .modal.not
   font-size:10px!important;
   line-height:2!important;
 }
-.bot-intro-foot{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  flex-wrap:wrap;
-  gap:7px 12px;
-  margin-top:9px;
-  color:#8fb4d8;
-  font-size:8px;
-}
-.bot-intro-foot span{
-  display:inline-flex;
-  align-items:center;
-  gap:5px;
-}
-.bot-intro-foot svg{color:#65dff4}
 .bot-subscription-section{margin-top:23px!important}
 .bot-subscription-section .section-title{margin-bottom:11px}
 .bot-subscription-section .subscription-heading-line{
@@ -4129,12 +4113,3 @@ html body #root .app-shell > .modal-backdrop.notifications-backdrop > .modal.not
 }
 
 
-/* Center the decision-making note beneath the bot introduction. */
-.bot-intro-foot{
-  justify-content:center!important;
-  text-align:center;
-}
-.bot-intro-foot span{
-  justify-content:center;
-  width:100%;
-}
