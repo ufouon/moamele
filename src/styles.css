@@ -5243,3 +5243,50 @@ button:disabled .button-loading-spinner{opacity:.9}
   .main-content:has(.about-content) .about-hero .hero-orbit{width:66px;height:66px;left:13px;bottom:12px}
   .main-content:has(.about-content) .about-hero .orbit-core{width:35px;height:35px}
 }
+
+
+/* Trading performance total — place amount and Total label inside one premium square */
+.user-performance-heading .user-performance-total{
+  width:112px;
+  min-width:112px;
+  height:112px;
+  box-sizing:border-box;
+  padding:12px 8px;
+  flex:none;
+  gap:7px;
+  align-items:center;
+  justify-content:center;
+  border:1px solid rgba(103,211,255,.3);
+  border-radius:19px;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(54,192,255,.18),transparent 68%),
+    linear-gradient(150deg,rgba(8,44,96,.86),rgba(4,24,61,.9));
+  box-shadow:inset 0 1px rgba(255,255,255,.12),0 8px 20px rgba(0,5,28,.16);
+}
+.user-performance-heading .user-performance-total>strong{
+  max-width:100%;
+  font-size:clamp(19px,5vw,24px);
+  line-height:1.25;
+  text-align:center;
+  overflow-wrap:anywhere;
+  font-variant-numeric:tabular-nums;
+}
+.user-performance-heading .user-performance-total>small{
+  padding-top:5px;
+  border-top:1px solid rgba(139,201,245,.16);
+  color:#a9c5e5;
+  font-size:10px;
+  line-height:1.4;
+}
+@media(max-width:390px){
+  .user-performance-heading .user-performance-total{
+    width:94px;
+    min-width:94px;
+    height:94px;
+    border-radius:16px;
+    padding:9px 6px;
+    gap:6px;
+  }
+  .user-performance-heading .user-performance-total>strong{font-size:19px}
+  .user-performance-heading .user-performance-total>small{font-size:9px;padding-top:4px}
+}
