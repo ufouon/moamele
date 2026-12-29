@@ -516,7 +516,6 @@ export default function App() {
           <div className="checkout-product-identity"><span className="eyebrow checkout-product-eyebrow">MOAMELE SUBSCRIPTION</span><h1>{selected.name}</h1><p className="checkout-product-title">اشتراک {selected.name === "STARTER" ? "استارتر" : selected.name === "PRO" ? "پرو" : "الیت"} – دستیار معاملاتی هوشمند</p><div className="checkout-product-duration"><CalendarDays size={15}/> ۳۰ روز اشتراک</div></div>
           <div className="checkout-amount-row"><span>مبلغ قابل پرداخت</span><strong>{money(selected.price)}</strong></div>
         </div>
-        <div className="checkout-methods-heading"><b>روش پرداخت</b><span>PAYMENT METHOD</span></div>
         <div className="checkout-methods">
           <button type="button" className="outline-wide checkout-wallet-action" onClick={() => toast(walletBalance >= selected.price ? "پرداخت از کیف پول در مرحله بعدی فعال می‌شود." : "موجودی کیف پول برای این سفارش کافی نیست.")}>پرداخت با کیف پول من <ArrowLeft size={17}/></button>
           <button type="button" className="primary-btn deposit-next-btn checkout-gateway-action" onClick={() => toast("اتصال به درگاه پرداخت در مرحله بعدی انجام می‌شود.")}>رفتن به درگاه پرداخت <ArrowLeft size={17}/></button>
