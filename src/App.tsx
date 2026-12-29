@@ -343,6 +343,7 @@ export default function App() {
   const createInitialPaymentOrder = async () => {
     setPaymentBusy(true);
     try {
+      await new Promise(resolve => window.setTimeout(resolve, 1000));
       const order = await apiRequest("/api/payments/orders", { plan_id: selected.id, purpose: "initial_plan" });
       setPaymentOrder(order);
       setPaymentTxid("");
@@ -351,6 +352,35 @@ export default function App() {
       toast(error instanceof Error ? error.message : "ساخت سفارش ناموفق بود.");
     } finally { setPaymentBusy(false); }
   };
+  const payInitialPlanFromWallet = async () => {
+    if (paymentBusy) return;
+    if (walletBalance < selected.price) {
+      toast("موجودی کیف پول برای پرداخت این اشتراک کافی نیست.");
+      return;
+    }
+    setPaymentBusy(true);
+    try {
+      await new Promise(resolve => window.setTimeout(resolve, 1000));
+      setWalletBalance(current => Math.max(0, Number((current - selected.price).toFixed(2))));
+      setOnboardingStatus({
+        initial_plan_confirmed: true,
+        profile_completed: false,
+        license_fee_confirmed: false,
+        license_issued: false,
+        exchange_selected: false,
+        api_token_fee_confirmed: false,
+        api_token_issued: false,
+        trading_capital_confirmed: false,
+        subscription_active: false,
+        next_step: "customer_profile"
+      });
+      setPage("onboarding-status");
+      toast("مبلغ اشتراک از کیف پول کسر شد.");
+    } finally {
+      setPaymentBusy(false);
+    }
+  };
+
   const createOnboardingPaymentOrder = async (purpose: "license_fee") => {
     setPaymentBusy(true);
     try {
@@ -610,8 +640,8 @@ export default function App() {
           <div className="checkout-amount-row"><span>مبلغ قابل پرداخت</span><strong>{money(selected.price)}</strong></div>
         </div>
         <div className="checkout-methods">
-          <button type="button" className="outline-wide checkout-wallet-action" onClick={() => toast(walletBalance >= selected.price ? "پرداخت از کیف پول در مرحله بعدی فعال می‌شود." : "موجودی کیف پول برای این سفارش کافی نیست.")}>پرداخت با کیف پول من <ArrowLeft size={17}/></button>
-          <button type="button" className="primary-btn deposit-next-btn checkout-gateway-action" onClick={createInitialPaymentOrder} disabled={paymentBusy}>{paymentBusy ? "در حال ساخت سفارش..." : "پرداخت با تتر (BEP20)"} <ArrowLeft size={17}/></button>
+          <button type="button" className="outline-wide checkout-wallet-action" onClick={payInitialPlanFromWallet} disabled={paymentBusy}>{paymentBusy ? "در حال پرداخت..." : "پرداخت با کیف پول من"} <ArrowLeft size={17}/></button>
+          <button type="button" className="primary-btn deposit-next-btn checkout-gateway-action" onClick={createInitialPaymentOrder} disabled={paymentBusy}>{paymentBusy ? "در حال انتقال..." : "پرداخت با تتر (BEP20)"} <ArrowLeft size={17}/></button>
         </div>
       </div>}
         {tab === "bot" && page === "payment" && <div className="subscription-payment-page">
