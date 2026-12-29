@@ -6566,3 +6566,8 @@ button:disabled .button-loading-spinner{opacity:.9}
   .payment-network-mark{font-size:8px}
   .payment-address-box button{width:30px;height:30px;flex-basis:30px}
 }
+
+
+/* Wallet payment validation error */
+.toast.toast-error { background: rgba(190, 38, 55, 0.96); border: 1px solid rgba(255, 115, 130, 0.8); color: #fff; box-shadow: 0 10px 32px rgba(170, 20, 45, 0.28); }
+.toast.toast-error svg { color: #fff; flex: 0 0 auto; }
