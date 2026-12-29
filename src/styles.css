@@ -5569,3 +5569,9 @@ button:disabled .button-loading-spinner{opacity:.9}
     transform:translateY(-6px);
   }
 }
+
+
+/* Welcome headline text: restore clean white brand typography */
+.main-content .home-dashboard .home-welcome h1 .welcome-title{
+  color:#f4f8ff!important;
+}
