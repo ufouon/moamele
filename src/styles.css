@@ -5431,3 +5431,45 @@ button:disabled .button-loading-spinner{opacity:.9}
     font-size:9px;
   }
 }
+
+
+/* Welcome headline — improve optical balance without changing its wording */
+.main-content:has(.home-dashboard) .home-welcome h1{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:flex-start;
+  gap:5px 8px;
+  margin:0 0 3px;
+  font-size:clamp(18px,4.9vw,20px);
+  font-weight:750;
+  line-height:1.55;
+  letter-spacing:-.45px;
+  text-align:right;
+  text-wrap:balance;
+}
+.main-content:has(.home-dashboard) .home-welcome h1 .welcome-sparkles{
+  flex:none;
+  line-height:1;
+  transform:translateY(-1px);
+}
+.main-content:has(.home-dashboard) .home-welcome h1 .welcome-sparkles i{
+  font-size:1.12em;
+}
+.main-content:has(.home-dashboard) .home-welcome h1 .welcome-sparkles b{
+  font-size:.72em;
+}
+.main-content:has(.home-dashboard) .home-welcome p{
+  margin-top:1px;
+  font-size:11px;
+  line-height:1.75;
+  text-align:right;
+}
+@media(max-width:390px){
+  .main-content:has(.home-dashboard) .home-welcome h1{
+    font-size:18px;
+    letter-spacing:-.5px;
+    gap:4px 7px;
+  }
+  .main-content:has(.home-dashboard) .home-welcome p{font-size:10px}
+}
