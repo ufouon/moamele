@@ -563,10 +563,12 @@ export default function App() {
         <div className="transaction-amount-wrap"><span>$</span><input id="robot-transaction-amount" className="field transaction-amount" type="number" min="0" step="0.01" value={amount} onChange={e => {setAmount(e.target.value);setRobotWalletError(activePlan ? "ربات درحال معامله است؛ برای برداشت تا پایان دوره معاملاتی منتظر بمانید." : "");}} placeholder="0.00"/></div>
         <div className="amount-presets" aria-label="مبالغ پیشنهادی">{[100,250,500,1000].map(value => <button type="button" className={Number(amount)===value?"selected":""} onClick={() => {setAmount(String(value));setRobotWalletError(activePlan ? "ربات درحال معامله است؛ برای برداشت تا پایان دوره معاملاتی منتظر بمانید." : "");}} key={value}><span>$</span>{value}</button>)}</div>
         <div className="transaction-summary"><span>موجودی قابل انتقال</span><b>{money(robotInitialCapital + robotTotalProfit)}</b></div>
+        {robotWalletError && <p className="withdrawal-insufficient-error" role="alert" aria-live="polite">{robotWalletError}</p>}
         <button className="primary-btn transaction-submit" disabled={loadingAction==="robot-transfer"} onClick={() => {
           if (activePlan) {setRobotWalletError("ربات درحال معامله است؛ برای برداشت تا پایان دوره معاملاتی منتظر بمانید.");return;}
           const value=Number(amount);
-          if (!Number.isFinite(value) || value<=0 || value>robotInitialCapital+robotTotalProfit) {setRobotWalletError("مبلغ واردشده از موجودی قابل انتقال بیشتر است.");return;}
+          if (!Number.isFinite(value) || value<=0) {setRobotWalletError("مبلغ واردشده معتبر نیست.");return;}
+          if (value>robotInitialCapital+robotTotalProfit) {setRobotWalletError("موجودی کافی نیست.");return;}
           runWithButtonLoading("robot-transfer",()=>{setRobotInitialCapital(v=>Math.max(0,v-value));setRobotWalletPrincipal(v=>Math.max(0,v-value));setWalletBalance(v=>v+value);setModal(null);toast("مبلغ به کیف پول من منتقل شد.");});
         }}>{loadingAction==="robot-transfer" ? <><span className="button-loading-spinner"/> در حال انتقال...</> : <>ثبت درخواست انتقال <ArrowLeft size={17}/></>}</button>
       </div>}
