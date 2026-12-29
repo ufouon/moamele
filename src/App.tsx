@@ -4,7 +4,7 @@ import { Bell, CalendarDays, DollarSign, ArrowDownLeft, ArrowLeft, ArrowLeftRigh
 type Tab = "about" | "home" | "bot" | "account";
 type Plan = { id: string; name: string; price: number; daily: string; winRate: string; monthly: string; tone: string; detail: string };
 const PAYMENT_RECEIVING_ADDRESS = "0x3C9bc9562E49E50946AC7e5488f48C1612E4AC8b";
-const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || "").replace(/\\/$/, "");
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || "").replace(/\/$/, "");
 const plans: Plan[] = [
   { id: "starter", name: "STARTER", price: 20, daily: "۲–۳٪", winRate: "۶۶٪", monthly: "بازده تقریبی: ۴۸٪ تا ۸۱٪", tone: "blue", detail: "تارگت روزانه" },
   { id: "pro", name: "PRO", price: 45, daily: "۴–۵٪", winRate: "۷۵٪", monthly: "بازده تقریبی: ۱۴۳٪ تا ۲۰۳٪", tone: "violet", detail: "تارگت روزانه" },
@@ -582,7 +582,7 @@ export default function App() {
           <section className="payment-step-card">
             <div className="payment-step-heading"><span>۱</span><div><b>واریز تتر به آدرس زیر</b><small>فقط شبکه BNB Smart Chain (BEP20)</small></div></div>
             <p className="payment-instruction">دقیقاً مبلغ <b>{paymentOrder ? paymentOrder.amount_usdt : selected.price} USDT</b> را از طریق شبکه BEP20 به آدرس زیر ارسال کنید. از شبکه‌های دیگر استفاده نکنید.</p>
-            <div className="payment-address-box"><span className="payment-network-mark"><i/>BEP20</span><code>{paymentOrder?.receiving_address || PAYMENT_RECEIVING_ADDRESS}</code><button type="button" aria-label="کپی آدرس کیف پول" onClick={async () => {try {await navigator.clipboard.writeText(PAYMENT_RECEIVING_ADDRESS);toast("آدرس کیف پول کپی شد.");} catch {toast("کپی خودکار در این مرورگر در دسترس نیست.");}}}><Copy size={18}/></button></div>
+            <div className="payment-address-box"><span className="payment-network-mark"><i/>BEP20</span><code>{paymentOrder?.receiving_address || PAYMENT_RECEIVING_ADDRESS}</code><button type="button" aria-label="کپی آدرس کیف پول" onClick={async () => {try {await navigator.clipboard.writeText(paymentOrder?.receiving_address || PAYMENT_RECEIVING_ADDRESS);toast("آدرس کیف پول کپی شد.");} catch {toast("کپی خودکار در این مرورگر در دسترس نیست.");}}}><Copy size={18}/></button></div>
             <small className="payment-safety-note"><ShieldCheck size={15}/> پیش از ارسال، شبکه و آدرس مقصد را در کیف پول خود بررسی کنید.</small>
           </section>
           <section className="payment-step-card">
@@ -590,7 +590,7 @@ export default function App() {
             <label className="payment-txid-label" htmlFor="payment-txid">شناسه تراکنش یا لینک BscScan</label>
             <input id="payment-txid" className="payment-txid-input" dir="ltr" value={paymentTxid} onChange={event => setPaymentTxid(event.target.value)} placeholder="0x..."/>
             <p className="payment-verification-hint">شناسه تراکنش در شبکه BNB Smart Chain بررسی می‌شود. ثبت TXID به‌تنهایی به معنی تأیید پرداخت نیست.</p>
-            <button type="button" className="primary-btn payment-verify-btn" disabled={!paymentTxid.trim()} onClick={verifyInitialPayment} disabled={!paymentTxid.trim() || paymentBusy || !paymentOrder?.order_id}>{paymentBusy ? "در حال بررسی..." : "ثبت و بررسی تراکنش"} <ArrowLeft size={17}/></button>
+            <button type="button" className="primary-btn payment-verify-btn" onClick={verifyInitialPayment} disabled={!paymentTxid.trim() || paymentBusy || !paymentOrder?.order_id}>{paymentBusy ? "در حال بررسی..." : "ثبت و بررسی تراکنش"} <ArrowLeft size={17}/></button>
           </section>
         </div>}
         {page === "user-panel" && <><div className="subhead user-panel-subhead"><button className="back-btn" onClick={() => setPage("main")}><ArrowLeft size={18}/></button><b>پنل کاربری</b></div>
