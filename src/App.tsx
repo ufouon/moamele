@@ -38,7 +38,6 @@ export default function App() {
   const [notice, setNotice] = useState("");
   const [planProceedLoading, setPlanProceedLoading] = useState(false);
   const [paymentTxid, setPaymentTxid] = useState("");
-  const [paymentSubmitting, setPaymentSubmitting] = useState(false);
   const [amount, setAmount] = useState("100");
   const [withdrawalSubmitError, setWithdrawalSubmitError] = useState(false);
   const [withdrawalAddress, setWithdrawalAddress] = useState("");
@@ -541,7 +540,7 @@ export default function App() {
             <label className="payment-txid-label" htmlFor="payment-txid">شناسه تراکنش یا لینک BscScan</label>
             <input id="payment-txid" className="payment-txid-input" dir="ltr" value={paymentTxid} onChange={event => setPaymentTxid(event.target.value)} placeholder="0x..."/>
             <p className="payment-verification-hint">پس از اتصال سرویس پرداخت، شناسه تراکنش به‌صورت خودکار روی شبکه بررسی می‌شود. ثبت TXID به‌تنهایی به معنی تأیید پرداخت نیست.</p>
-            <button type="button" className="primary-btn payment-verify-btn" disabled={paymentSubmitting || !paymentTxid.trim()} onClick={async () => {setPaymentSubmitting(true);try {const base=String(import.meta.env.VITE_API_BASE_URL || "").replace(/\\/$/,"");if(!base) throw new Error("Payment API is not configured");const response=await fetch(base+"/payments/verify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({plan_id:selected.id,txid:paymentTxid.trim()})});const payload=await response.json().catch(()=>({}));if(!response.ok) throw new Error(payload.detail || payload.message || "Payment verification failed");toast("درخواست بررسی تراکنش ثبت شد.");}catch {toast("سرویس تأیید پرداخت هنوز به بک‌اند متصل نیست؛ پرداختی ثبت یا تأیید نشد.");}finally {setPaymentSubmitting(false);}}}>{paymentSubmitting ? "در حال بررسی..." : "ثبت و بررسی تراکنش"} <ArrowLeft size={17}/></button>
+            <button type="button" className="primary-btn payment-verify-btn" disabled={!paymentTxid.trim()} onClick={() => toast("سرویس تأیید پرداخت هنوز راه‌اندازی نشده است؛ لطفاً فعلاً پرداخت واقعی انجام ندهید.")}>ثبت و بررسی تراکنش <ArrowLeft size={17}/></button>
           </section>
         </div>}
         {page === "user-panel" && <><div className="subhead user-panel-subhead"><button className="back-btn" onClick={() => setPage("main")}><ArrowLeft size={18}/></button><b>پنل کاربری</b></div>
