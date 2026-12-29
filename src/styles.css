@@ -5607,3 +5607,11 @@ button:disabled .button-loading-spinner{opacity:.9}
     transform:translateX(6px)!important;
   }
 }
+
+
+/* Center the supporting line beneath the home welcome headline */
+.main-content .home-dashboard .home-welcome p{
+  width:100%;
+  text-align:center!important;
+  margin-inline:auto;
+}
