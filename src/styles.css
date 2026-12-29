@@ -5366,3 +5366,8 @@ button:disabled .button-loading-spinner{opacity:.9}
   }
   .user-performance-heading .user-performance-total>strong{font-size:18px}
 }
+
+
+/* Investment return follows the same positive/negative semantic colors */
+.user-performance-return-line strong.positive{color:#72e8c0}
+.user-performance-return-line strong.negative{color:#ff858f}
