@@ -25,7 +25,7 @@ def validate_telegram_init_data(init_data: str) -> dict:
     except (ValueError, KeyError):
         raise HTTPException(status_code=401, detail="Invalid Telegram init data")
 
-    data_check_string = "\\n".join(f"{key}={value}" for key, value in sorted(pairs.items()))
+    data_check_string = "\n".join(f"{key}={value}" for key, value in sorted(pairs.items()))
     secret_key = hmac.new(b"WebAppData", token.encode(), hashlib.sha256).digest()
     expected_hash = hmac.new(secret_key, data_check_string.encode(), hashlib.sha256).hexdigest()
     if not hmac.compare_digest(expected_hash, supplied_hash):
