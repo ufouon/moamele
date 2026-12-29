@@ -81,20 +81,23 @@ export default function App() {
   useEffect(() => { if (robotSubscriptionStart) localStorage.setItem("moamele-robot-subscription-start", robotSubscriptionStart); }, [robotSubscriptionStart]);
   useEffect(() => { localStorage.setItem("moamele-referral-pending", String(referralPending)); }, [referralPending]);
   useEffect(() => { localStorage.setItem("moamele-referral-received", String(referralReceived)); }, [referralReceived]);
+  const robotSubscriptionElapsed = robotSubscriptionStart ? Math.max(0, Math.min(30, Math.floor((Date.now() - new Date(robotSubscriptionStart).getTime()) / 86400000) + 1)) : 0;
+  const robotRemainingDays = robotSubscriptionStart ? Math.max(0, 30 - Math.floor((Date.now() - new Date(robotSubscriptionStart).getTime()) / 86400000)) : 30;
+  const robotSubscriptionEnded = Boolean(activePlan && robotSubscriptionStart && Date.now() >= new Date(robotSubscriptionStart).getTime() + 30 * 86400000);
   const robotPerformance = (() => {
     if (!activePlan || !robotSubscriptionStart) return {days: [] as {day:number;percent:number}[], totalPercent:0};
-    const start = new Date(robotSubscriptionStart);
-    const elapsed = Math.max(0, Math.min(30, Math.floor((Date.now() - start.getTime()) / 86400000) + 1));
-    const winRate = activePlan.id === "starter" ? 66 : activePlan.id === "pro" ? 75 : 85;
-    const dailyRange = activePlan.id === "starter" ? 2.5 : activePlan.id === "pro" ? 4.5 : 9;
-    const days = Array.from({length:elapsed},(_,index) => {
-      let seed = (start.getUTCDate()*7919 + (index+1)*104729 + activePlan.id.length*1543) % 2147483647;
-      seed = (seed * 48271) % 2147483647;
-      const win = seed % 100 < winRate;
-      const magnitude = dailyRange * (0.35 + ((seed % 997) / 997) * 0.65);
-      return {day:index+1,percent:Number((win ? magnitude : -magnitude*0.72).toFixed(2))};
-    });
-    const totalPercent = days.reduce((total,day)=>total*(1+day.percent/100),1)*100-100;
+    const config = activePlan.id === "starter" ? {losses:10,positive:[2,3] as [number,number],negative:[1,1.5] as [number,number]} : activePlan.id === "pro" ? {losses:7,positive:[4,5] as [number,number],negative:[2,2.5] as [number,number]} : {losses:5,positive:[8,10] as [number,number],negative:[4,5] as [number,number]};
+    const storageKey = `moamele-performance-${activePlan.id}-${robotSubscriptionStart}`;
+    let schedule: number[] = [];
+    try { const saved = localStorage.getItem(storageKey); if (saved) schedule = JSON.parse(saved); } catch {}
+    if (schedule.length !== 30) {
+      const outcomes = [...Array(config.losses).fill(false), ...Array(30-config.losses).fill(true)];
+      for (let i=outcomes.length-1;i>0;i--) { const j=Math.floor(Math.random()*(i+1)); [outcomes[i],outcomes[j]]=[outcomes[j],outcomes[i]]; }
+      schedule = outcomes.map(win => { const range = win ? config.positive : config.negative; const value = range[0] + Math.random()*(range[1]-range[0]); return Number((win ? value : -value).toFixed(2)); });
+      try { localStorage.setItem(storageKey, JSON.stringify(schedule)); } catch {}
+    }
+    const days = schedule.slice(0, robotSubscriptionElapsed).map((percent,index)=>({day:index+1,percent:Number(percent)}));
+    const totalPercent = days.reduce((total,day)=>total+day.percent,0);
     return {days,totalPercent:Number(totalPercent.toFixed(2))};
   })();
   const robotTotalProfit = robotInitialCapital * robotPerformance.totalPercent / 100;
@@ -617,14 +620,14 @@ export default function App() {
           <p>ربات معامله‌گر یک سیستم هوشمند در بازار رمزارز است که با بهره‌گیری از هوش مصنوعی و ابزارهای تحلیلی، به‌صورت خودکار بازار را تحلیل کرده و با دقت بالا استراتژی‌های معاملاتی را اجرا می‌کند.</p>
         </section>
         <section className="section bot-subscription-section">
-          <div className="section-title"><div className="subscription-heading"><span className="eyebrow">YOUR ACCESS</span><div className="subscription-heading-line"><h2>وضعیت اشتراک</h2><span className="status inactive subscription-status-badge"><i aria-hidden="true"/>بدون اشتراک</span></div></div></div>
+          <div className="section-title"><div className="subscription-heading"><span className="eyebrow">YOUR ACCESS</span><div className="subscription-heading-line"><h2>وضعیت اشتراک</h2><span className={"status subscription-status-badge "+(activePlan?"active":"inactive")}><i aria-hidden="true"/>{activePlan?"فعال":"بدون اشتراک"}</span></div></div></div>
           <div className="subscription-card">
-            <div className="subscription-card-top"><span className="subscription-icon"><CreditCard size={19}/></span><div><b>پلنی فعال نیست</b><span>پلن مناسب خودت را انتخاب کن و جزئیات دسترسی را پیش از ثبت سفارش ببین.</span></div></div>
+            <div className="subscription-card-top"><span className="subscription-icon"><CreditCard size={19}/></span><div><b>{activePlan ? `اشتراک ${activePlan.name}` : "پلنی فعال نیست"}</b><span>{activePlan ? "برای مشاهده عملکرد معاملاتی ربات، روی بخش «ورود به پنل کاربری» کلیک کنید." : "پلن مناسب خودت را انتخاب کن و جزئیات دسترسی را پیش از ثبت سفارش ببین."}</span></div></div>
             <div className="subscription-benefits">
-              <div><Clock3 size={15}/><span>اعتبار اشتراک: ۳۰ روز</span></div>
+              <div><Clock3 size={15}/><span>{activePlan ? `اعتبار باقی‌مانده: ${robotRemainingDays} روز` : "اعتبار اشتراک: ۳۰ روز"}</span></div>
               <div><BadgeCheck size={15}/><span>پشتیبانی ۲۴/۷</span></div>
             </div>
-            <button className="outline-wide" onClick={() => {setTab("bot");setPage("subscriptions")}}>بررسی پلن‌ها و انتخاب اشتراک <ChevronLeft size={17}/></button>
+            {!activePlan && <button className="outline-wide" onClick={() => {setTab("bot");setPage("subscriptions")}}>بررسی پلن‌ها و انتخاب اشتراک <ChevronLeft size={17}/></button>}
             <button className="user-panel-entry" onClick={() => {setTab("bot");setPage("user-panel")}}><UserRound size={17}/> ورود به پنل کاربری <ArrowLeft size={16}/></button>
           </div>
         </section>
@@ -706,6 +709,7 @@ export default function App() {
           </section>
         </div>}
         {page === "user-panel" && <><div className="subhead user-panel-subhead"><button className="back-btn" onClick={() => setPage("main")}><ArrowLeft size={18}/></button><b>پنل کاربری</b></div>
+          <div className="simulation-disclosure" role="note"><Info size={17}/><div><b>عملکرد شبیه‌سازی‌شده</b><p>درصدها و مبالغ سود و زیان این پنل بر اساس محاسبات شبیه‌سازی‌شده هستند و نتیجه معاملات واقعی بازار نیستند.</p></div></div>
           <section className="user-panel-plan-strip">
             <div className="user-panel-plan"><span>پلن:</span><strong>{activePlan ? activePlan.name : "—"}</strong></div>
             <div className={"user-panel-status" + (activePlan ? " is-active" : "")}><span>وضعیت:</span><strong>{activePlan ? "فعال" : "غیر فعال"}{activePlan && <i/>}</strong></div>
@@ -756,15 +760,15 @@ export default function App() {
       {modal === "robot-withdraw" && <div className="transaction-form">
         <div className="transaction-intro"><span className="transaction-intro-icon"><ArrowUpLeft size={19}/></span><div><b>انتقال موجودی به کیف پول من</b><p>مبلغ موردنظر برای انتقال به کیف پول حساب را وارد کن.</p></div></div>
         <div className="transaction-amount-label"><label className="field-label" htmlFor="robot-transaction-amount">مبلغ</label><span>USD</span></div>
-        <div className="transaction-amount-wrap"><span>$</span><input id="robot-transaction-amount" className="field transaction-amount" type="number" min="0" step="0.01" value={amount} onChange={e => {setAmount(e.target.value);setRobotWalletError(activePlan ? "ربات درحال معامله است؛ برای برداشت تا پایان دوره معاملاتی منتظر بمانید." : "");}} placeholder="0.00"/></div>
-        <div className="amount-presets" aria-label="مبالغ پیشنهادی">{[100,250,500,1000].map(value => <button type="button" className={Number(amount)===value?"selected":""} onClick={() => {setAmount(String(value));setRobotWalletError(activePlan ? "ربات درحال معامله است؛ برای برداشت تا پایان دوره معاملاتی منتظر بمانید." : "");}} key={value}><span>$</span>{value}</button>)}</div>
+        <div className="transaction-amount-wrap"><span>$</span><input id="robot-transaction-amount" className="field transaction-amount" type="number" min="0" step="0.01" value={amount} onChange={e => {setAmount(e.target.value);setRobotWalletError(activePlan && !robotSubscriptionEnded ? "ربات در حال معامله است؛ تا پایان دوره معاملاتی صبر کنید." : "");}} placeholder="0.00"/></div>
+        <div className="amount-presets" aria-label="مبالغ پیشنهادی">{[100,250,500,1000].map(value => <button type="button" className={Number(amount)===value?"selected":""} onClick={() => {setAmount(String(value));setRobotWalletError(activePlan && !robotSubscriptionEnded ? "ربات در حال معامله است؛ تا پایان دوره معاملاتی صبر کنید." : "");}} key={value}><span>$</span>{value}</button>)}</div>
         <div className="transaction-summary"><span>موجودی قابل انتقال</span><b>{money(robotInitialCapital + robotTotalProfit)}</b></div>
         {robotWalletError && <p className="withdrawal-insufficient-error" role="alert" aria-live="polite">{robotWalletError}</p>}
         <button className="primary-btn transaction-submit" disabled={loadingAction==="robot-transfer"} onClick={() => {
-          if (activePlan) {setRobotWalletError("ربات درحال معامله است؛ برای برداشت تا پایان دوره معاملاتی منتظر بمانید.");return;}
+          if (activePlan && !robotSubscriptionEnded) {setRobotWalletError("ربات در حال معامله است؛ تا پایان دوره معاملاتی صبر کنید.");return;}
           const value=Number(amount);
           if (!Number.isFinite(value) || value<=0) {setRobotWalletError("مبلغ واردشده معتبر نیست.");return;}
-          if (value>robotInitialCapital+robotTotalProfit) {setRobotWalletError("موجودی کافی نیست.");return;}
+          if (value>Math.max(0,robotInitialCapital+robotTotalProfit)) {setRobotWalletError("موجودی کافی نیست.");return;}
           runWithButtonLoading("robot-transfer",()=>{setRobotInitialCapital(v=>Math.max(0,v-value));setRobotWalletPrincipal(v=>Math.max(0,v-value));setWalletBalance(v=>v+value);setModal(null);toast("مبلغ به کیف پول من منتقل شد.");});
         }}>{loadingAction==="robot-transfer" ? <><span className="button-loading-spinner"/> در حال انتقال...</> : <>ثبت درخواست انتقال <ArrowLeft size={17}/></>}</button>
       </div>}
