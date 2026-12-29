@@ -465,9 +465,9 @@ export default function App() {
           <p className="bot-capabilities-lead">با ابزارهای MOAMELE، مسیر بررسی و تصمیم‌گیری معاملاتی را منظم‌تر دنبال کن.</p>
           <div className="bot-capabilities-grid">
             <article className="bot-capability-card"><span><Sparkles size={19}/></span><div><b>تحلیل هوشمند نمودار</b><small>بررسی ساختار و شرایط بازار با ابزارهای هوش مصنوعی</small></div></article>
-            <article className="bot-capability-card"><span><TrendingUp size={19}/></span><div><b>فرصت‌ها و سیگنال‌ها</b><small>دسترسی به دیدگاه‌ها و فرصت‌های معاملاتی پلتفرم</small></div></article>
-            <article className="bot-capability-card"><span><Bot size={19}/></span><div><b>دستیار معاملاتی</b><small>تجربه‌ای یکپارچه برای استفاده از ابزارهای MOAMELE</small></div></article>
-            <article className="bot-capability-card"><span><ShieldCheck size={19}/></span><div><b>مدیریت حساب</b><small>مشاهده وضعیت اشتراک و پیگیری اطلاعات حساب</small></div></article>
+            <article className="bot-capability-card"><span><Bot size={19}/></span><div><b>موتور معاملاتی هوشمند</b><small>معاملات خودکار بدون نیاز به دخالت کاربر</small></div></article>
+            <article className="bot-capability-card"><span><DollarSign size={19}/></span><div><b>مدیریت سرمایه حرفه‌ای</b><small>محاسبه و کنترل ریسک معاملات بر اساس سرمایه</small></div></article>
+            <article className="bot-capability-card"><span><Wallet size={19}/></span><div><b>مدیریت هوشمند پرتفوی</b><small>معامله خودکار روی چندین ارز دیجیتال و تخصیص هوشمند سرمایه</small></div></article>
           </div>
           
         </section></>}
