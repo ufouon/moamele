@@ -5346,3 +5346,23 @@ button:disabled .button-loading-spinner{opacity:.9}
   .bottom-nav .nav-icon svg{width:24px;height:24px}
   .bottom-nav .nav-label{font-size:9px}
 }
+
+
+/* Trading total tile — slightly more compact, with sign-based profit/loss colors */
+.user-performance-heading .user-performance-total{
+  width:98px;
+  min-width:98px;
+  height:98px;
+  border-radius:17px;
+}
+.user-performance-heading .user-performance-total>strong.positive{color:#72e8c0}
+.user-performance-heading .user-performance-total>strong.negative{color:#ff858f}
+@media(max-width:390px){
+  .user-performance-heading .user-performance-total{
+    width:86px;
+    min-width:86px;
+    height:86px;
+    border-radius:15px;
+  }
+  .user-performance-heading .user-performance-total>strong{font-size:18px}
+}
