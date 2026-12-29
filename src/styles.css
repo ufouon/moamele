@@ -4298,5 +4298,5 @@ button:disabled .button-loading-spinner{opacity:.9}
 
 /* Precisely align the total amount and its label with the two right-side text rows */
 .user-performance-card .user-performance-total{transform:none!important;align-self:stretch;justify-content:space-between;padding:18px 0 5px}
-.user-performance-card .user-performance-total strong{transform:translateY(17px)}
-.user-performance-card .user-performance-total small{transform:translateY(15px);margin-top:0}
+.user-performance-card .user-performance-total strong{transform:translateY(35px)}
+.user-performance-card .user-performance-total small{transform:translateY(-12px);margin-top:0}
