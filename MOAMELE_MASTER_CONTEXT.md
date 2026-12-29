@@ -132,11 +132,11 @@ Current plan values in `src/App.tsx`:
 | PRO | USD 45 |
 | ELITE | USD 85 |
 
-**Known discrepancy:** `docs/PRODUCT_SCOPE.md` still lists STARTER $20, PRO $50, ELITE $100. The current UI lists $20 / $45 / $85. Product owner must confirm the canonical prices before payment or backend implementation. Do not silently overwrite either source.
+The canonical plan prices are STARTER $20, PRO $45, and ELITE $85, confirmed by the product owner and aligned in `docs/PRODUCT_SCOPE.md`.
 
 The plan cards also show daily target, win-rate, and illustrative monthly return figures. These figures are not verified performance. They must not be presented as guaranteed, representative, or evidence of actual trading results. Before public marketing or production release, replace unsupported performance claims with approved, substantiated disclosures or remove them.
 
-The plan detail modal currently contains a continuation button with an empty handler; purchase completion is not implemented.
+The plan detail modal now routes through a one-second loading state to a standalone checkout page. The checkout page routes to a fixed-address BEP20 payment screen with TXID/link input. This is frontend-only; no payment order creation, on-chain verification, or subscription activation is connected yet.
 
 ### 5.4 Account, wallet, and referrals
 
@@ -198,8 +198,13 @@ All real balances must be derived from verified, immutable financial events and 
 
 ### Planned deposits and withdrawals
 
-Existing product scope records:
-- Planned deposit rails: TRON for TRX and BNB Smart Chain (BEP20) for USDT.
+Current owner-approved payment direction:
+- USDT on BNB Smart Chain (BEP20) only; TRON and other networks are out of scope.
+- One fixed receiving address for all customers: `0x3C9bc9562E49E50946AC7e5488f48C1612E4AC8b`.
+- Customer submits TXID or BscScan link; backend independently verifies the BEP20 Transfer log, token contract, recipient, amount, successful receipt, confirmation policy, and TXID uniqueness.
+- See `docs/BEP20_PAYMENT_FLOW.md` for the detailed API contract and security requirements.
+- The commonly used BSC token contract is `0x55d398326f99059fF775485246999027B3197955` (18 decimals); it is commonly labelled Binance-Peg BSC-USD/USDT on BSC and should not be misrepresented as a Tether-listed native BSC USDt contract.
+- No extra Telegram deposit notification is required; the owner relies on their wallet notification.
 - Credit deposits only after on-chain verification and required confirmations.
 - Proposed withdrawal bounds: USD 20 minimum and USD 1,000 maximum.
 - Withdrawals require admin review and explicit paid/rejected outcomes with rejection reasons.
@@ -281,7 +286,7 @@ Resolve these before the relevant implementation:
 - Whether performance percentages and win-rate figures will be removed, revised, or substantiated.
 - Exact referral reward basis and settlement rules.
 - Custody model and who controls deposit/withdrawal signing keys.
-- Required confirmations and token/network contract details.
+- Confirmation threshold and RPC provider details; verify customer withdrawal support for the selected Binance-Peg BSC-USD token contract.
 - Withdrawal review policy, processing times, and rejection/appeal behavior.
 - Exchange providers, account model, API permissions, and trading-risk constraints.
 - Admin authentication and role model.
