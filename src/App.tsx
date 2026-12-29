@@ -510,22 +510,15 @@ export default function App() {
       </>}
       {tab === "bot" && page === "checkout" && <div className="subscription-checkout-page">
         <div className="subhead checkout-subhead"><button className="back-btn" onClick={() => setPage("subscriptions")}><ArrowLeft size={18}/></button><b>تأیید و پرداخت</b></div>
-        <section className={`subscription-checkout-product ${selected.tone}`}>
+        <div className={`checkout-product-summary ${selected.tone}`}>
           <div className="checkout-product-art"><span className="checkout-art-glow"/><img src={selected.id === "starter" ? "https://raw.githubusercontent.com/ufouon/moamele/18dec6cb06cd72a8c66d9956c0d69eec138b7627/MOAMELE-starter.PNG" : selected.id === "pro" ? "https://raw.githubusercontent.com/ufouon/moamele/cc27fdd403460c6f2217ded47b285bc8222c41b1/MOAMELE-pro.PNG" : "https://raw.githubusercontent.com/ufouon/moamele/4e4f20e839b5cd017fa42e1691aafa84bf301324/MOAMELE-elite.PNG"} alt={`ربات اشتراک ${selected.name}`}/></div>
-          <span className="eyebrow checkout-product-eyebrow">MOAMELE SUBSCRIPTION</span>
-          <h1>{selected.name}</h1>
-          <p className="checkout-product-title">اشتراک {selected.name === "STARTER" ? "استارتر" : selected.name === "PRO" ? "پرو" : "الیت"} – دستیار معاملاتی هوشمند</p>
-          <div className="checkout-product-meta"><span><BadgeCheck size={16}/> پلن {selected.name}</span><i/><span><CalendarDays size={16}/> ۳۰ روز اشتراک</span></div>
+          <div className="checkout-product-identity"><span className="eyebrow checkout-product-eyebrow">MOAMELE SUBSCRIPTION</span><h1>{selected.name}</h1><p className="checkout-product-title">اشتراک {selected.name === "STARTER" ? "استارتر" : selected.name === "PRO" ? "پرو" : "الیت"} – دستیار معاملاتی هوشمند</p><div className="checkout-product-duration"><CalendarDays size={15}/> ۳۰ روز اشتراک</div></div>
           <div className="checkout-amount-row"><span>مبلغ قابل پرداخت</span><strong>{money(selected.price)}</strong></div>
-        </section>
+        </div>
         <div className="checkout-methods-heading"><b>روش پرداخت</b><span>PAYMENT METHOD</span></div>
         <div className="checkout-methods">
-          <button type="button" className="checkout-method wallet" onClick={() => toast(walletBalance >= selected.price ? "پرداخت از کیف پول در مرحله بعدی فعال می‌شود." : "موجودی کیف پول برای این سفارش کافی نیست.")}>
-            <span className="checkout-method-icon"><Wallet size={23}/></span><span className="checkout-method-copy"><b>پرداخت با کیف پول من</b><small>موجودی فعلی: {money(walletBalance)}</small></span><ArrowLeft size={18} className="checkout-method-arrow"/>
-          </button>
-          <button type="button" className="checkout-method gateway" onClick={() => toast("اتصال به درگاه پرداخت در مرحله بعدی انجام می‌شود.")}>
-            <span className="checkout-method-icon"><CreditCard size={23}/></span><span className="checkout-method-copy"><b>رفتن به درگاه پرداخت</b><small>پرداخت آنلاین و امن</small></span><ArrowLeft size={18} className="checkout-method-arrow"/>
-          </button>
+          <button type="button" className="outline-wide checkout-wallet-action" onClick={() => toast(walletBalance >= selected.price ? "پرداخت از کیف پول در مرحله بعدی فعال می‌شود." : "موجودی کیف پول برای این سفارش کافی نیست.")}>پرداخت با کیف پول من <ArrowLeft size={17}/></button>
+          <button type="button" className="primary-btn deposit-next-btn checkout-gateway-action" onClick={() => toast("اتصال به درگاه پرداخت در مرحله بعدی انجام می‌شود.")}>رفتن به درگاه پرداخت <ArrowLeft size={17}/></button>
         </div>
       </div>}
         {page === "user-panel" && <><div className="subhead user-panel-subhead"><button className="back-btn" onClick={() => setPage("main")}><ArrowLeft size={18}/></button><b>پنل کاربری</b></div>
