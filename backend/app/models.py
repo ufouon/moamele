@@ -1,6 +1,6 @@
 from datetime import datetime, timezone
-from sqlalchemy import DateTime, Integer, String, UniqueConstraint
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy import DateTime, ForeignKey, Integer, JSON, String, UniqueConstraint
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from .database import Base
 
@@ -28,3 +28,48 @@ class PaymentOrder(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, nullable=False)
     expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     verified_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
+
+class SubscriptionJourney(Base):
+    """A multi-step onboarding journey; completing a payment never activates a subscription."""
+    __tablename__ = "subscription_journeys"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    telegram_user_id: Mapped[int] = mapped_column(Integer, index=True, nullable=False)
+    plan_id: Mapped[str] = mapped_column(String(20), nullable=False)
+    status: Mapped[str] = mapped_column(String(24), default="in_progress", nullable=False, index=True)
+    current_step_key: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, nullable=False)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow, nullable=False)
+    completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
+    steps: Mapped[list["SubscriptionJourneyStep"]] = relationship(
+        back_populates="journey", cascade="all, delete-orphan", order_by="SubscriptionJourneyStep.position"
+    )
+
+
+class SubscriptionJourneyStep(Base):
+    """Configurable step record; concrete step definitions are intentionally not assumed yet."""
+    __tablename__ = "subscription_journey_steps"
+    __table_args__ = (
+        UniqueConstraint("journey_id", "step_key", name="uq_journey_step_key"),
+        UniqueConstraint("journey_id", "position", name="uq_journey_step_position"),
+    )
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    journey_id: Mapped[str] = mapped_column(
+        String(36), ForeignKey("subscription_journeys.id", ondelete="CASCADE"), index=True, nullable=False
+    )
+    step_key: Mapped[str] = mapped_column(String(64), nullable=False)
+    position: Mapped[int] = mapped_column(Integer, nullable=False)
+    status: Mapped[str] = mapped_column(String(24), default="pending", nullable=False, index=True)
+    required: Mapped[bool] = mapped_column(default=True, nullable=False)
+    data: Mapped[dict] = mapped_column(JSON, default=dict, nullable=False)
+    related_payment_order_id: Mapped[str | None] = mapped_column(
+        String(36), ForeignKey("payment_orders.id"), nullable=True
+    )
+    completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, nullable=False)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow, nullable=False)
+
+    journey: Mapped["SubscriptionJourney"] = relationship(back_populates="steps")
