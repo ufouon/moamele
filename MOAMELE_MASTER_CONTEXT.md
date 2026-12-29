@@ -309,3 +309,14 @@ Do not invent completion, test, deployment, or integration status. If a capabili
 ---
 
 **Baseline reminder:** MOAMELE currently has a substantial frontend prototype and public market-data display, but no production backend, real wallet, payment settlement, exchange connection, or verified trading execution.
+
+
+## Fixed-address BEP20 payment implementation update (2026-12-29)
+
+- Owner confirmed one shared receiving address for all users: `0x3C9bc9562E49E50946AC7e5488f48C1612E4AC8b`.
+- Payment rail: USDT on BNB Smart Chain mainnet (BEP20) only.
+- Frontend payment page presents the fixed address, plan amount, copy action, and TXID/BscScan URL input. It must not claim verification while no API is connected.
+- Added read-only BSC verifier foundation: `backend/app/payment_verifier.py`. It validates BSC chain ID 56, successful transaction receipt, exact configured token contract, Transfer recipient, exact expected amount, and configurable confirmation count. Ambiguous multiple matching transfers are sent to manual review.
+- Backend dependencies and configuration example are in `backend/requirements.txt` and `backend/.env.example`.
+- This is not a production payment integration yet. Missing: authenticated FastAPI endpoints, persistent payment orders, unique TXID database constraint, Telegram Mini App init-data validation, idempotent subscription activation, reconciliation worker, and deployment.
+- No private keys are required for incoming-payment verification. Do not add wallet signing or private-key material to this payment flow.
