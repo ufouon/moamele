@@ -4,6 +4,7 @@ import { Bell, CalendarDays, DollarSign, ArrowDownLeft, ArrowLeft, ArrowLeftRigh
 type Tab = "about" | "home" | "bot" | "account";
 type Plan = { id: string; name: string; price: number; daily: string; winRate: string; monthly: string; tone: string; detail: string };
 const PAYMENT_RECEIVING_ADDRESS = "0x3C9bc9562E49E50946AC7e5488f48C1612E4AC8b";
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || "").replace(/\\/$/, "");
 const plans: Plan[] = [
   { id: "starter", name: "STARTER", price: 20, daily: "۲–۳٪", winRate: "۶۶٪", monthly: "بازده تقریبی: ۴۸٪ تا ۸۱٪", tone: "blue", detail: "تارگت روزانه" },
   { id: "pro", name: "PRO", price: 45, daily: "۴–۵٪", winRate: "۷۵٪", monthly: "بازده تقریبی: ۱۴۳٪ تا ۲۰۳٪", tone: "violet", detail: "تارگت روزانه" },
@@ -38,6 +39,8 @@ export default function App() {
   const [notice, setNotice] = useState("");
   const [planProceedLoading, setPlanProceedLoading] = useState(false);
   const [paymentTxid, setPaymentTxid] = useState("");
+  const [paymentOrder, setPaymentOrder] = useState<any>(null);
+  const [paymentBusy, setPaymentBusy] = useState(false);
   const [amount, setAmount] = useState("100");
   const [withdrawalSubmitError, setWithdrawalSubmitError] = useState(false);
   const [withdrawalAddress, setWithdrawalAddress] = useState("");
@@ -316,6 +319,53 @@ export default function App() {
   const go = (next: Tab) => { setTab(next); setPage("main"); setModal(null); };
   const toast = (message: string) => { setNotice(message); window.setTimeout(() => setNotice(""), 2600); };
   const openPlan = (plan: Plan) => { setSelected(plan); setModal("plan"); };
+  const telegramInitData = () => {
+    const webApp = (window as any).Telegram?.WebApp;
+    return typeof webApp?.initData === "string" ? webApp.initData : "";
+  };
+  const apiRequest = async (path: string, body?: unknown) => {
+    if (!API_BASE_URL) throw new Error("آدرس بک‌اند هنوز تنظیم نشده است.");
+    const initData = telegramInitData();
+    if (!initData) throw new Error("برای پرداخت، برنامه را از داخل تلگرام باز کن.");
+    const response = await fetch(API_BASE_URL + path, {
+      method: body === undefined ? "GET" : "POST",
+      headers: { "Content-Type": "application/json", "X-Telegram-Init-Data": initData },
+      ...(body === undefined ? {} : { body: JSON.stringify(body) })
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.detail || "ارتباط با سرور ناموفق بود.");
+    return data;
+  };
+  const createInitialPaymentOrder = async () => {
+    setPaymentBusy(true);
+    try {
+      const order = await apiRequest("/api/payments/orders", { plan_id: selected.id, purpose: "initial_plan" });
+      setPaymentOrder(order);
+      setPaymentTxid("");
+      setPage("payment");
+    } catch (error) {
+      toast(error instanceof Error ? error.message : "ساخت سفارش ناموفق بود.");
+    } finally { setPaymentBusy(false); }
+  };
+  const verifyInitialPayment = async () => {
+    if (!paymentOrder?.order_id || !paymentTxid.trim()) return;
+    setPaymentBusy(true);
+    try {
+      const order = await apiRequest("/api/payments/orders/" + encodeURIComponent(paymentOrder.order_id) + "/verify", { txid: paymentTxid.trim() });
+      setPaymentOrder(order);
+      if (order.status === "confirmed") {
+        toast("پرداخت اولیه تأیید شد. این مرحله اشتراک را فعال نمی‌کند.");
+      } else if (order.status === "pending_confirmations") {
+        toast("تراکنش پیدا شد؛ در انتظار تأیید شبکه هستیم.");
+      } else if (order.status === "manual_review") {
+        toast("پرداخت نیازمند بررسی پشتیبانی است.");
+      } else {
+        toast("وضعیت پرداخت: " + order.status);
+      }
+    } catch (error) {
+      toast(error instanceof Error ? error.message : "بررسی تراکنش ناموفق بود.");
+    } finally { setPaymentBusy(false); }
+  };
 
   const Header = () => <header className="topbar"><div className="brand"><img className="brand-mark brand-logo" src="https://raw.githubusercontent.com/ufouon/moamele/528b2109fe1869f8435045f14f1afa6b5d930fe4/MOAMELE-logo.PNG" alt="MOAMELE"/><div className="brand-copy"><b>MOAMELE</b><span dir="ltr" style={{direction:"ltr",unicodeBidi:"isolate",display:"inline-block"}}>✦ AI Trading System</span></div></div><button className="icon-btn notification-btn" onClick={() => setModal("notifications")} aria-label="اعلان‌ها"><Bell size={20}/><i /></button></header>;
   const navIndex = ({ about: 0, home: 1, bot: 2, account: 3 } as const)[tab];
@@ -520,27 +570,27 @@ export default function App() {
         </div>
         <div className="checkout-methods">
           <button type="button" className="outline-wide checkout-wallet-action" onClick={() => toast(walletBalance >= selected.price ? "پرداخت از کیف پول در مرحله بعدی فعال می‌شود." : "موجودی کیف پول برای این سفارش کافی نیست.")}>پرداخت با کیف پول من <ArrowLeft size={17}/></button>
-          <button type="button" className="primary-btn deposit-next-btn checkout-gateway-action" onClick={() => {setPaymentTxid("");setPage("payment");}}>پرداخت با تتر (BEP20) <ArrowLeft size={17}/></button>
+          <button type="button" className="primary-btn deposit-next-btn checkout-gateway-action" onClick={createInitialPaymentOrder} disabled={paymentBusy}>{paymentBusy ? "در حال ساخت سفارش..." : "پرداخت با تتر (BEP20)"} <ArrowLeft size={17}/></button>
         </div>
       </div>}
         {tab === "bot" && page === "payment" && <div className="subscription-payment-page">
           <div className="subhead checkout-subhead"><button className="back-btn" onClick={() => setPage("checkout")}><ArrowLeft size={18}/></button><b>پرداخت با تتر</b></div>
           <div className="payment-order-summary">
             <div><span className="eyebrow">MOAMELE SUBSCRIPTION</span><h2>{selected.name}</h2><p>اشتراک ۳۰ روزه دستیار معاملاتی هوشمند</p></div>
-            <strong>{money(selected.price)} <small>USDT</small></strong>
+            <strong>{money(paymentOrder ? Number(paymentOrder.amount_usdt) : selected.price)} <small>USDT</small></strong>
           </div>
           <section className="payment-step-card">
             <div className="payment-step-heading"><span>۱</span><div><b>واریز تتر به آدرس زیر</b><small>فقط شبکه BNB Smart Chain (BEP20)</small></div></div>
-            <p className="payment-instruction">دقیقاً مبلغ <b>{selected.price} USDT</b> را از طریق شبکه BEP20 به آدرس زیر ارسال کنید. از شبکه‌های دیگر استفاده نکنید.</p>
-            <div className="payment-address-box"><span className="payment-network-mark"><i/>BEP20</span><code>{PAYMENT_RECEIVING_ADDRESS}</code><button type="button" aria-label="کپی آدرس کیف پول" onClick={async () => {try {await navigator.clipboard.writeText(PAYMENT_RECEIVING_ADDRESS);toast("آدرس کیف پول کپی شد.");} catch {toast("کپی خودکار در این مرورگر در دسترس نیست.");}}}><Copy size={18}/></button></div>
+            <p className="payment-instruction">دقیقاً مبلغ <b>{paymentOrder ? paymentOrder.amount_usdt : selected.price} USDT</b> را از طریق شبکه BEP20 به آدرس زیر ارسال کنید. از شبکه‌های دیگر استفاده نکنید.</p>
+            <div className="payment-address-box"><span className="payment-network-mark"><i/>BEP20</span><code>{paymentOrder?.receiving_address || PAYMENT_RECEIVING_ADDRESS}</code><button type="button" aria-label="کپی آدرس کیف پول" onClick={async () => {try {await navigator.clipboard.writeText(PAYMENT_RECEIVING_ADDRESS);toast("آدرس کیف پول کپی شد.");} catch {toast("کپی خودکار در این مرورگر در دسترس نیست.");}}}><Copy size={18}/></button></div>
             <small className="payment-safety-note"><ShieldCheck size={15}/> پیش از ارسال، شبکه و آدرس مقصد را در کیف پول خود بررسی کنید.</small>
           </section>
           <section className="payment-step-card">
             <div className="payment-step-heading"><span>۲</span><div><b>ثبت شناسه تراکنش</b><small>پس از ارسال تتر، TXID را وارد کنید.</small></div></div>
             <label className="payment-txid-label" htmlFor="payment-txid">شناسه تراکنش یا لینک BscScan</label>
             <input id="payment-txid" className="payment-txid-input" dir="ltr" value={paymentTxid} onChange={event => setPaymentTxid(event.target.value)} placeholder="0x..."/>
-            <p className="payment-verification-hint">پس از اتصال سرویس پرداخت، شناسه تراکنش به‌صورت خودکار روی شبکه بررسی می‌شود. ثبت TXID به‌تنهایی به معنی تأیید پرداخت نیست.</p>
-            <button type="button" className="primary-btn payment-verify-btn" disabled={!paymentTxid.trim()} onClick={() => toast("سرویس تأیید پرداخت هنوز راه‌اندازی نشده است؛ لطفاً فعلاً پرداخت واقعی انجام ندهید.")}>ثبت و بررسی تراکنش <ArrowLeft size={17}/></button>
+            <p className="payment-verification-hint">شناسه تراکنش در شبکه BNB Smart Chain بررسی می‌شود. ثبت TXID به‌تنهایی به معنی تأیید پرداخت نیست.</p>
+            <button type="button" className="primary-btn payment-verify-btn" disabled={!paymentTxid.trim()} onClick={verifyInitialPayment} disabled={!paymentTxid.trim() || paymentBusy || !paymentOrder?.order_id}>{paymentBusy ? "در حال بررسی..." : "ثبت و بررسی تراکنش"} <ArrowLeft size={17}/></button>
           </section>
         </div>}
         {page === "user-panel" && <><div className="subhead user-panel-subhead"><button className="back-btn" onClick={() => setPage("main")}><ArrowLeft size={18}/></button><b>پنل کاربری</b></div>
