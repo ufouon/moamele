@@ -584,3 +584,4 @@ export default function App() {
     {notice && <div className="toast"><BadgeCheck size={17}/>{notice}</div>}
     <footer className="footer-note">MOAMELE © 2027 <span>نسخه اولیه · Demo</span></footer>
   </div>;
+}
