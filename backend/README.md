@@ -31,7 +31,11 @@ Health check: GET http://localhost:8000/health.
 
 All payment routes require Telegram Web App init data in the X-Telegram-Init-Data header.
 
-- POST /api/payments/orders body: {"plan_id":"starter"}
+- POST /api/payments/orders body: {"plan_id":"starter","purpose":"initial_plan"}
+- Fixed onboarding fees: purpose "license_fee" creates a $40 order; purpose "api_token_fee" creates a $70 order.
+- Trading capital: purpose "trading_capital" requires capital_amount_usdt between 100 and 1000 inclusive (up to 2 decimals).
+- Payment purpose is persisted separately from the selected subscription plan. These endpoints create and verify BEP20 payment orders only; they do not yet implement wallet payment, payment-gateway checkout, journey progression, code issuance, trading-wallet credit, or subscription activation.
+- Existing databases must apply backend/migrations/20261229_add_payment_purpose.sql before using the updated model.
 - GET /api/payments/orders/{order_id}
 - POST /api/payments/orders/{order_id}/verify body: {"txid":"0x..."}
 
