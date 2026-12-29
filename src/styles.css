@@ -4285,7 +4285,7 @@ html body #root .app-shell>.transaction-modal-backdrop>.modal{
   overflow-y:auto!important;
   margin:0 auto!important;
   align-self:center!important;
-  transform:translateY(-28px)!important;
+  transform:translateY(-8px)!important;
   translate:none!important;
 }
 
