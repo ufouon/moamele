@@ -5641,3 +5641,12 @@ button:disabled .button-loading-spinner{opacity:.9}
   margin-right:0!important;
   margin-left:0!important;
 }
+
+
+/* Keep the home date/time and every dashboard field on the same vertical offset */
+.main-content:has(.home-dashboard) .home-dashboard{
+  transform:translateY(2px)!important;
+}
+.main-content:has(.home-dashboard) .home-datetime{
+  transform:none!important;
+}
