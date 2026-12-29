@@ -58,14 +58,6 @@ class ProfileRequest(BaseModel):
     email: str = Field(min_length=5, max_length=254)
     phone: str = Field(min_length=6, max_length=32)
 
-    @classmethod
-    def validate_email(cls, value: str) -> str:
-        value = value.strip().lower()
-        if not re.fullmatch(r"[^@\\s]+@[^@\\s]+\\.[^@\\s]+", value):
-            raise ValueError("Invalid email address")
-        return value
-
-
 class ExchangeRequest(BaseModel):
     exchange: str = Field(min_length=2, max_length=24)
 
@@ -94,7 +86,7 @@ def save_customer_profile(payload: ProfileRequest, user: dict = Depends(require_
     if not initial:
         raise HTTPException(status_code=409, detail="Initial plan payment must be confirmed first")
     email = payload.email.strip().lower()
-    if not re.fullmatch(r"[^@\\s]+@[^@\\s]+\\.[^@\\s]+", email):
+    if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email):
         raise HTTPException(status_code=422, detail="Invalid email address")
     profile = db.get(CustomerProfile, user["id"])
     if profile is None:
