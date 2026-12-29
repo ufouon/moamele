@@ -656,6 +656,7 @@ export default function App() {
         {tab === "bot" && page === "payment" && <div className="subscription-payment-page">
           <div className="subhead checkout-subhead"><b>{paymentOrder?.purpose === "license_fee" ? "پرداخت هزینه لایسنس" : "پرداخت با تتر"}</b><button className="back-btn" onClick={() => setPage("checkout")}><ArrowLeft size={18}/></button></div>
           <div className="payment-order-summary">
+            <img className="payment-plan-image" src={selected.id === "starter" ? "https://raw.githubusercontent.com/ufouon/moamele/main/MOAMELE-starter.PNG" : selected.id === "pro" ? "https://raw.githubusercontent.com/ufouon/moamele/main/MOAMELE-pro.PNG" : "https://raw.githubusercontent.com/ufouon/moamele/main/MOAMELE-elite.PNG"} alt={`تصویر پلن ${selected.name}`} />
             <strong>{money(paymentOrder ? Number(paymentOrder.amount_usdt) : selected.price)} <small>USDT</small></strong>
             <div><span className="eyebrow">MOAMELE PAYMENT</span><h2>{paymentOrder?.purpose === "license_fee" ? "صدور لایسنس" : selected.name}</h2><p>{paymentOrder?.purpose === "license_fee" ? "هزینه صدور کد لایسنس" : "اشتراک ۳۰ روزه دستیار معاملاتی هوشمند"}</p></div>
           </div>
