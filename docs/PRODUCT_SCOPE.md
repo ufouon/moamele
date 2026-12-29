@@ -9,8 +9,8 @@ A Persian, RTL, dark navy/blue Telegram Mini App prototype with four bottom navi
 
 ## Subscription plan display
 - STARTER — $20
-- PRO — $50
-- ELITE — $100
+- PRO — $45
+- ELITE — $85
 
 The displayed daily percentages and monthly compound figures are illustrative mathematical scenarios only. They are not promised or guaranteed returns. Actual trading performance can be positive or negative. Monthly figures use 30 days of compounding at the stated daily range and exclude fees, losing days, slippage, and other real-world effects.
 
