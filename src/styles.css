@@ -5204,3 +5204,42 @@ button:disabled .button-loading-spinner{opacity:.9}
   .main-content:has(.home-dashboard) .home-btc-chart{height:112px}
   .main-content:has(.home-dashboard) .home-global-grid>div{min-height:57px;padding:8px}
 }
+
+
+/* About hero — reduce only the top card height */
+.main-content:has(.about-content) .about-hero{
+  min-height:198px;
+  padding:14px 18px 15px;
+}
+.main-content:has(.about-content) .about-hero .eyebrow{
+  margin-bottom:7px;
+  padding:5px 9px;
+}
+.main-content:has(.about-content) .about-hero h1{
+  margin-bottom:5px;
+  line-height:1.36;
+}
+.main-content:has(.about-content) .about-hero p{
+  line-height:1.78;
+}
+.main-content:has(.about-content) .about-hero .hero-orbit{
+  width:70px;
+  height:70px;
+  left:15px;
+  bottom:14px;
+}
+.main-content:has(.about-content) .about-hero .orbit-core{
+  width:37px;
+  height:37px;
+}
+@media(max-width:390px){
+  .main-content:has(.about-content) .about-hero{
+    min-height:190px;
+    padding:13px 15px 14px;
+  }
+  .main-content:has(.about-content) .about-hero .eyebrow{margin-bottom:6px}
+  .main-content:has(.about-content) .about-hero h1{font-size:27px;line-height:1.36}
+  .main-content:has(.about-content) .about-hero p{line-height:1.75}
+  .main-content:has(.about-content) .about-hero .hero-orbit{width:66px;height:66px;left:13px;bottom:12px}
+  .main-content:has(.about-content) .about-hero .orbit-core{width:35px;height:35px}
+}
