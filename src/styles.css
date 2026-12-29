@@ -5596,3 +5596,14 @@ button:disabled .button-loading-spinner{opacity:.9}
     padding:1px 8px;
   }
 }
+
+
+/* Nudge the complete Total tile slightly to the right */
+.user-performance-card .user-performance-heading>.user-performance-total{
+  transform:translateX(8px)!important;
+}
+@media(max-width:390px){
+  .user-performance-card .user-performance-heading>.user-performance-total{
+    transform:translateX(6px)!important;
+  }
+}
