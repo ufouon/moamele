@@ -6231,3 +6231,23 @@ button:disabled .button-loading-spinner{opacity:.9}
   .checkout-methods .checkout-wallet-action,
   .checkout-methods .checkout-gateway-action{height:44px;min-height:44px;font-size:11px}
 }
+
+
+/* Checkout header: keep title on the right and back control on the left */
+.subscription-checkout-page .checkout-subhead{
+  direction:rtl;
+  display:flex;
+  flex-direction:row-reverse;
+  align-items:center;
+  justify-content:space-between;
+  width:100%;
+}
+.subscription-checkout-page .checkout-subhead>b{
+  margin:0;
+  text-align:right;
+}
+.subscription-checkout-page .checkout-subhead .back-btn{
+  margin-left:0;
+  margin-right:auto;
+  flex:0 0 34px;
+}
