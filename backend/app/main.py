@@ -90,6 +90,11 @@ async def verify_order(order_id: str, payload: VerifyPaymentRequest,
         raise HTTPException(status_code=409, detail="A transaction is already attached to this order")
     if order.status in {"rejected", "manual_review", "expired"}:
         raise HTTPException(status_code=409, detail="This order requires support")
+    if utcnow() > order.expires_at and not order.tx_hash:
+        order.status = "manual_review"
+        order.failure_reason = "Payment submitted after order expiry; manual review required"
+        db.commit()
+        raise HTTPException(status_code=409, detail="Order expired; contact support for payment review")
 
     verifier = BscUsdtVerifier(BscPaymentConfig(
         rpc_url=settings.bsc_rpc_url, chain_id=settings.bsc_chain_id,
