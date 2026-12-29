@@ -3,6 +3,7 @@ import { Bell, CalendarDays, DollarSign, ArrowDownLeft, ArrowLeft, ArrowLeftRigh
 
 type Tab = "about" | "home" | "bot" | "account";
 type Plan = { id: string; name: string; price: number; daily: string; winRate: string; monthly: string; tone: string; detail: string };
+const PAYMENT_RECEIVING_ADDRESS = "0x3C9bc9562E49E50946AC7e5488f48C1612E4AC8b";
 const plans: Plan[] = [
   { id: "starter", name: "STARTER", price: 20, daily: "۲–۳٪", winRate: "۶۶٪", monthly: "بازده تقریبی: ۴۸٪ تا ۸۱٪", tone: "blue", detail: "تارگت روزانه" },
   { id: "pro", name: "PRO", price: 45, daily: "۴–۵٪", winRate: "۷۵٪", monthly: "بازده تقریبی: ۱۴۳٪ تا ۲۰۳٪", tone: "violet", detail: "تارگت روزانه" },
@@ -36,6 +37,8 @@ export default function App() {
   const [usdLoading, setUsdLoading] = useState(false);
   const [notice, setNotice] = useState("");
   const [planProceedLoading, setPlanProceedLoading] = useState(false);
+  const [paymentTxid, setPaymentTxid] = useState("");
+  const [paymentSubmitting, setPaymentSubmitting] = useState(false);
   const [amount, setAmount] = useState("100");
   const [withdrawalSubmitError, setWithdrawalSubmitError] = useState(false);
   const [withdrawalAddress, setWithdrawalAddress] = useState("");
@@ -518,9 +521,29 @@ export default function App() {
         </div>
         <div className="checkout-methods">
           <button type="button" className="outline-wide checkout-wallet-action" onClick={() => toast(walletBalance >= selected.price ? "پرداخت از کیف پول در مرحله بعدی فعال می‌شود." : "موجودی کیف پول برای این سفارش کافی نیست.")}>پرداخت با کیف پول من <ArrowLeft size={17}/></button>
-          <button type="button" className="primary-btn deposit-next-btn checkout-gateway-action" onClick={() => toast("اتصال به درگاه پرداخت در مرحله بعدی انجام می‌شود.")}>رفتن به درگاه پرداخت <ArrowLeft size={17}/></button>
+          <button type="button" className="primary-btn deposit-next-btn checkout-gateway-action" onClick={() => {setPaymentTxid("");setPage("payment");}}>پرداخت با تتر (BEP20) <ArrowLeft size={17}/></button>
         </div>
       </div>}
+        {tab === "bot" && page === "payment" && <div className="subscription-payment-page">
+          <div className="subhead checkout-subhead"><button className="back-btn" onClick={() => setPage("checkout")}><ArrowLeft size={18}/></button><b>پرداخت با تتر</b></div>
+          <div className="payment-order-summary">
+            <div><span className="eyebrow">MOAMELE SUBSCRIPTION</span><h2>{selected.name}</h2><p>اشتراک ۳۰ روزه دستیار معاملاتی هوشمند</p></div>
+            <strong>{money(selected.price)} <small>USDT</small></strong>
+          </div>
+          <section className="payment-step-card">
+            <div className="payment-step-heading"><span>۱</span><div><b>واریز تتر به آدرس زیر</b><small>فقط شبکه BNB Smart Chain (BEP20)</small></div></div>
+            <p className="payment-instruction">دقیقاً مبلغ <b>{selected.price} USDT</b> را از طریق شبکه BEP20 به آدرس زیر ارسال کنید. از شبکه‌های دیگر استفاده نکنید.</p>
+            <div className="payment-address-box"><span className="payment-network-mark"><i/>BEP20</span><code>{PAYMENT_RECEIVING_ADDRESS}</code><button type="button" aria-label="کپی آدرس کیف پول" onClick={async () => {try {await navigator.clipboard.writeText(PAYMENT_RECEIVING_ADDRESS);toast("آدرس کیف پول کپی شد.");} catch {toast("کپی خودکار در این مرورگر در دسترس نیست.");}}}><Copy size={18}/></button></div>
+            <small className="payment-safety-note"><ShieldCheck size={15}/> پیش از ارسال، شبکه و آدرس مقصد را در کیف پول خود بررسی کنید.</small>
+          </section>
+          <section className="payment-step-card">
+            <div className="payment-step-heading"><span>۲</span><div><b>ثبت شناسه تراکنش</b><small>پس از ارسال تتر، TXID را وارد کنید.</small></div></div>
+            <label className="payment-txid-label" htmlFor="payment-txid">شناسه تراکنش یا لینک BscScan</label>
+            <input id="payment-txid" className="payment-txid-input" dir="ltr" value={paymentTxid} onChange={event => setPaymentTxid(event.target.value)} placeholder="0x..."/>
+            <p className="payment-verification-hint">پس از اتصال سرویس پرداخت، شناسه تراکنش به‌صورت خودکار روی شبکه بررسی می‌شود. ثبت TXID به‌تنهایی به معنی تأیید پرداخت نیست.</p>
+            <button type="button" className="primary-btn payment-verify-btn" disabled={paymentSubmitting || !paymentTxid.trim()} onClick={async () => {setPaymentSubmitting(true);try {const base=String(import.meta.env.VITE_API_BASE_URL || "").replace(/\\/$/,"");if(!base) throw new Error("Payment API is not configured");const response=await fetch(base+"/payments/verify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({plan_id:selected.id,txid:paymentTxid.trim()})});const payload=await response.json().catch(()=>({}));if(!response.ok) throw new Error(payload.detail || payload.message || "Payment verification failed");toast("درخواست بررسی تراکنش ثبت شد.");}catch {toast("سرویس تأیید پرداخت هنوز به بک‌اند متصل نیست؛ پرداختی ثبت یا تأیید نشد.");}finally {setPaymentSubmitting(false);}}}>{paymentSubmitting ? "در حال بررسی..." : "ثبت و بررسی تراکنش"} <ArrowLeft size={17}/></button>
+          </section>
+        </div>}
         {page === "user-panel" && <><div className="subhead user-panel-subhead"><button className="back-btn" onClick={() => setPage("main")}><ArrowLeft size={18}/></button><b>پنل کاربری</b></div>
           <section className="user-panel-plan-strip">
             <div className="user-panel-plan"><span>پلن:</span><strong>{activePlan ? activePlan.name : "—"}</strong></div>
