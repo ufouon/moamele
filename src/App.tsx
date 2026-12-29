@@ -476,17 +476,15 @@ export default function App() {
       </>}
         {page === "user-panel" && <><div className="subhead user-panel-subhead"><button className="back-btn" onClick={() => setPage("main")}><ArrowLeft size={18}/></button><b>پنل کاربری</b></div>
           <section className="user-panel-plan-strip">
-            <div className="user-panel-plan"><span>پلن</span><strong>{activePlan ? activePlan.name : "—"}</strong></div>
-            <div className={"user-panel-status" + (activePlan ? " is-active" : "")}><span>وضعیت</span><strong>{activePlan ? "فعال" : "بدون اشتراک"}<i/></strong></div>
+            <div className="user-panel-plan"><span>پلن:</span><strong>{activePlan ? activePlan.name : "—"}</strong></div>
+            <div className={"user-panel-status" + (activePlan ? " is-active" : "")}><span>وضعیت:</span><strong>{activePlan ? "فعال" : "غیر فعال"}<i/></strong></div>
           </section>
           <section className="user-performance-card">
-            <div className="user-performance-heading"><div><span className="eyebrow">TRADING PERFORMANCE</span><h2>سود / زیان</h2><p>خلاصه عملکرد معاملاتی شما</p></div><span className="user-performance-icon"><TrendingUp size={21}/></span></div>
+            <div className="user-performance-heading"><div><span className="eyebrow">TRADING PERFORMANCE</span><h2>مجموع سود و زیان</h2><p>عملکرد معاملاتی</p></div><div className="user-performance-total"><strong>—</strong><small>(Total) کل</small></div></div>
             <div className="user-performance-grid">
-              <div className="user-performance-metric total"><span><b>(Total)</b> کل</span><strong>—</strong><small>مجموع سود و زیان</small></div>
-              <div className="user-performance-metric"><span><CalendarDays size={13}/> امروز</span><strong>—</strong><small>عملکرد امروز</small></div>
               <div className="user-performance-metric"><span><History size={13}/> ۷ روز اخیر</span><strong>—</strong><small>عملکرد هفتگی</small></div>
+              <div className="user-performance-metric"><span><CalendarDays size={13}/> امروز</span><strong>—</strong><small>عملکرد امروز</small></div>
             </div>
-            <p className="user-performance-note">اطلاعات سود و زیان پس از اتصال داده‌های معاملاتی نمایش داده می‌شود.</p>
           </section>
         </>}
  
