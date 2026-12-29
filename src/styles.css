@@ -4257,3 +4257,12 @@ html body #root .app-shell > .modal-backdrop.notifications-backdrop > .modal.not
 /* Center robot wallet funding dialog vertically and horizontally */
 .transaction-modal-backdrop{display:flex!important;align-items:center!important;justify-content:center!important;min-height:100dvh!important;padding:18px 15px!important;box-sizing:border-box}
 .transaction-modal-backdrop>.modal{margin:auto!important;align-self:center!important;transform:none!important;translate:none!important}
+
+
+/* Shared 1.5-second navigation and popup loading state */
+.navigation-loading-overlay{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(2,10,27,.56);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);animation:navigationOverlayIn .18s ease-out}
+.navigation-loading-card{display:flex;align-items:center;gap:12px;padding:15px 20px;border:1px solid rgba(103,190,255,.32);border-radius:18px;background:linear-gradient(145deg,rgba(18,55,111,.97),rgba(5,25,66,.98));box-shadow:0 16px 42px rgba(0,0,0,.32),inset 0 1px rgba(255,255,255,.08);color:#eaf5ff;font-size:13px;font-weight:650}
+.navigation-loading-spinner{width:22px;height:22px;border:2.5px solid rgba(122,202,255,.2);border-top-color:#48c9f4;border-right-color:#62e0c0;border-radius:50%;animation:navigationSpin .72s linear infinite}
+@keyframes navigationSpin{to{transform:rotate(360deg)}}
+@keyframes navigationOverlayIn{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.navigation-loading-spinner{animation-duration:1.8s}.navigation-loading-overlay{animation:none}}
