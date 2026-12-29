@@ -53,7 +53,7 @@ def add_confirmed_order(db, order_id, purpose):
         telegram_user_id=USER["id"],
         plan_id="starter",
         purpose=purpose,
-        amount_atomic=40 * 10**18 if purpose == "license_fee" else 70 * 10**18,
+        amount_atomic=str(40 * 10**18 if purpose == "license_fee" else 70 * 10**18),
         chain_id=56,
         token_contract="0x" + "1" * 40,
         receiving_address="0x" + "2" * 40,
