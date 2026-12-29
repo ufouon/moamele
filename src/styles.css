@@ -4245,3 +4245,10 @@ html body #root .app-shell > .modal-backdrop.notifications-backdrop > .modal.not
 .robot-wallet-split .robot-profit{font-size:clamp(14px,3.2vw,18px)!important;font-weight:700;line-height:1.2}
 .robot-wallet-total-line{align-self:flex-end;justify-content:flex-start;gap:7px;margin-top:3px;padding:5px 9px;border-radius:9px;background:rgba(5,24,55,.28);color:rgba(181,205,232,.62);font-size:9px}
 .robot-wallet-total-line b{font-size:12px;color:rgba(218,233,250,.76);font-weight:650}
+
+
+/* Align total profit amount with the heading baseline */
+.user-performance-card .user-performance-heading{align-items:center}
+.user-performance-card .user-performance-total{transform:translateY(12px)}
+.user-performance-card .user-performance-total strong{display:block}
+.user-performance-card .user-performance-total small{display:block;margin-top:3px}
