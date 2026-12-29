@@ -4452,3 +4452,48 @@ button:disabled .button-loading-spinner{opacity:.9}
 .main-content:has(.account-heading) .withdraw-history-status{min-height:29px;padding:0 11px;font-size:9px;font-weight:650}
 .main-content:has(.account-heading) .withdraw-details-btn,.main-content:has(.account-heading) .withdraw-cancel-btn{min-height:35px;border-radius:11px;font-size:9px;font-weight:650}
 @media(max-width:380px){.main-content:has(.account-heading) .wallet-overview{padding:19px 16px 16px}.main-content:has(.account-heading) .wallet-overview .wallet-balance-row{min-height:72px;margin:12px 0 16px}.main-content:has(.account-heading) .withdraw-history-card{padding:14px}}
+
+
+/* Compact account wallet and referral cards */
+.main-content:has(.account-heading) .wallet-overview{
+  padding:16px 18px 15px;
+}
+.main-content:has(.account-heading) .wallet-overview .wallet-balance-row{
+  min-height:64px;
+  margin:9px 0 12px;
+}
+.main-content:has(.account-heading) .wallet-overview .wallet-total{
+  font-size:clamp(31px,7.2vw,39px)!important;
+}
+.main-content:has(.account-heading) .wallet-overview .wallet-actions button{
+  height:43px;
+  min-height:43px;
+}
+.main-content:has(.account-heading) .referral-section .referral-card{
+  padding:12px;
+}
+.main-content:has(.account-heading) .referral-section .referral-link-panel{
+  margin-top:10px;
+  padding:9px;
+}
+.main-content:has(.account-heading) .referral-section .referral-link-panel>span{
+  margin-bottom:5px;
+}
+.main-content:has(.account-heading) .referral-section .referral-stats{
+  margin-top:9px;
+}
+.main-content:has(.account-heading) .referral-section .referral-stats>div{
+  gap:5px;
+  padding:8px 5px;
+}
+.main-content:has(.account-heading) .referral-section .referral-transfer-btn{
+  margin-top:10px;
+}
+.main-content:has(.account-heading) .referral-section .referral-transfer-hint{
+  margin-top:6px;
+}
+@media(max-width:380px){
+  .main-content:has(.account-heading) .wallet-overview{padding:14px 15px 13px}
+  .main-content:has(.account-heading) .wallet-overview .wallet-balance-row{min-height:58px;margin:8px 0 10px}
+  .main-content:has(.account-heading) .referral-section .referral-card{padding:10px}
+}
