@@ -515,7 +515,7 @@ export default function App() {
             
           </section>
           <section className="user-performance-card">
-            <div className="user-performance-heading"><div><span className="eyebrow">TRADING PERFORMANCE</span><h2>مجموع سود و زیان</h2><p>عملکرد تجمعی دوره اشتراک</p></div><div className="user-performance-total"><strong>{money(robotTotalProfit)}</strong><small>(Total) کل</small></div></div>
+            <div className="user-performance-heading"><div><span className="eyebrow">TRADING PERFORMANCE</span><h2>مجموع سود و زیان</h2><p>عملکرد در طول دوره اشتراک</p></div><div className="user-performance-total"><strong>{money(robotTotalProfit)}</strong><small>(Total) کل</small></div></div>
             <div className="user-performance-return-line"><span>بازده سرمایه</span><strong className={robotPerformance.totalPercent>=0?"positive":"negative"}>{robotPerformance.totalPercent>0?"+":""}{robotPerformance.totalPercent.toFixed(2)}٪</strong></div>
           </section>
           <section className="user-performance-card robot-daily-performance">
