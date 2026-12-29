@@ -4421,3 +4421,34 @@ button:disabled .button-loading-spinner{opacity:.9}
   .subscriptions-page .plan-price-wrap{width:52px;min-width:52px;flex-basis:52px}
   .subscriptions-page .plan-price-wrap .plan-price{width:52px;min-width:52px;height:52px;min-height:52px;flex-basis:52px}
 }
+
+/* Premium account dashboard polish — visual-only, existing content and behavior preserved */
+.main-content:has(.account-heading) .account-heading{margin:7px 0 23px;padding:2px 2px 15px;border-bottom:1px solid rgba(106,174,238,.13)}
+.main-content:has(.account-heading) .account-heading .eyebrow{color:#65caff;letter-spacing:1.7px;text-shadow:0 0 14px rgba(62,183,255,.2)}
+.main-content:has(.account-heading) .profile-avatar{width:54px;height:54px;border:1px solid rgba(101,194,255,.48);border-radius:18px;background:radial-gradient(circle at 30% 20%,rgba(75,193,255,.28),transparent 58%),linear-gradient(145deg,rgba(24,92,160,.8),rgba(7,33,83,.92));color:#d7f3ff;box-shadow:inset 0 1px rgba(255,255,255,.14),0 8px 24px rgba(0,115,220,.16)}
+.main-content:has(.account-heading) .wallet-overview{position:relative;isolation:isolate;overflow:hidden;padding:22px 20px 19px;border:1px solid rgba(104,190,255,.43);border-radius:25px;background:radial-gradient(ellipse at 100% 0%,rgba(46,156,255,.25),transparent 48%),radial-gradient(ellipse at 0% 100%,rgba(0,194,224,.08),transparent 45%),linear-gradient(145deg,rgba(19,61,119,.96),rgba(6,25,66,.98));box-shadow:inset 0 1px rgba(255,255,255,.12),0 18px 38px rgba(0,8,35,.25),0 0 26px rgba(28,123,218,.08)}
+.main-content:has(.account-heading) .wallet-overview:after{content:"";position:absolute;z-index:-1;width:155px;height:155px;top:-94px;left:-55px;border:1px solid rgba(125,201,255,.11);border-radius:50%;box-shadow:0 0 0 18px rgba(125,201,255,.035),0 0 0 38px rgba(125,201,255,.025);pointer-events:none}
+.main-content:has(.account-heading) .wallet-overview .wallet-top{color:#e0f2ff}
+.main-content:has(.account-heading) .wallet-overview .wallet-top>span:first-child{font-size:14px;font-weight:700}
+.main-content:has(.account-heading) .wallet-overview .wallet-secure{width:34px;height:34px;border:1px solid rgba(111,194,255,.25);border-radius:12px;background:rgba(78,164,235,.12);box-shadow:inset 0 1px rgba(255,255,255,.08)}
+.main-content:has(.account-heading) .wallet-overview .wallet-balance-row{min-height:82px;margin:14px 0 19px;padding:0 3px}
+.main-content:has(.account-heading) .wallet-overview .wallet-balance-row .wallet-total{font-size:clamp(35px,8vw,44px)!important;font-weight:800;letter-spacing:-1.3px;text-shadow:0 0 22px rgba(87,180,255,.18)}
+.main-content:has(.account-heading) .wallet-overview .wallet-actions{gap:10px}
+.main-content:has(.account-heading) .wallet-overview .wallet-actions button{height:49px;min-height:49px;border-radius:14px;font-size:11px;font-weight:700;box-shadow:inset 0 1px rgba(255,255,255,.12);transition:transform .16s ease,filter .16s ease}
+.main-content:has(.account-heading) .wallet-overview .wallet-actions button:active{transform:scale(.975);filter:brightness(1.12)}
+.main-content:has(.account-heading) .transaction-history-section{margin-top:31px}
+.main-content:has(.account-heading) .transaction-history-section .section-title{margin-bottom:15px}
+.main-content:has(.account-heading) .transaction-history-section .section-title h2{margin-top:5px;font-size:17px;letter-spacing:-.2px}
+.main-content:has(.account-heading) .transaction-history-section .section-title>svg{width:37px;height:37px;padding:8px;border:1px solid rgba(88,190,255,.24);border-radius:12px;background:rgba(20,83,145,.24);filter:drop-shadow(0 0 8px rgba(39,166,255,.15))}
+.main-content:has(.account-heading) .history-filter{gap:8px;padding:2px 0 12px}
+.main-content:has(.account-heading) .history-filter button{min-height:34px;padding:0 15px;border-radius:999px;font-size:10px;transition:background .18s ease,border-color .18s ease,transform .18s ease}
+.main-content:has(.account-heading) .history-filter button:active{transform:scale(.96)}
+.main-content:has(.account-heading) .withdraw-history-list{display:flex;flex-direction:column;gap:11px}
+.main-content:has(.account-heading) .withdraw-history-card{padding:16px;border:1px solid rgba(105,174,239,.23);border-radius:19px;background:radial-gradient(ellipse at 100% 0%,rgba(33,112,192,.13),transparent 52%),linear-gradient(145deg,rgba(15,48,100,.76),rgba(5,23,61,.82));box-shadow:inset 0 1px rgba(255,255,255,.065),0 9px 22px rgba(0,7,30,.12)}
+.main-content:has(.account-heading) .withdraw-history-main>div b{font-size:13px;font-weight:750}
+.main-content:has(.account-heading) .withdraw-history-main>div span{color:#91aacb;font-size:9px}
+.main-content:has(.account-heading) .withdraw-history-main>strong{font-size:18px;font-weight:800;letter-spacing:-.3px}
+.main-content:has(.account-heading) .withdraw-history-bottom{margin-top:13px;padding-top:12px;border-color:rgba(145,190,235,.14)}
+.main-content:has(.account-heading) .withdraw-history-status{min-height:29px;padding:0 11px;font-size:9px;font-weight:650}
+.main-content:has(.account-heading) .withdraw-details-btn,.main-content:has(.account-heading) .withdraw-cancel-btn{min-height:35px;border-radius:11px;font-size:9px;font-weight:650}
+@media(max-width:380px){.main-content:has(.account-heading) .wallet-overview{padding:19px 16px 16px}.main-content:has(.account-heading) .wallet-overview .wallet-balance-row{min-height:72px;margin:12px 0 16px}.main-content:has(.account-heading) .withdraw-history-card{padding:14px}}
