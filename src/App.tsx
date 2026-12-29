@@ -521,9 +521,17 @@ export default function App() {
             </div>
           </section>
           <section className="user-performance-card robot-daily-performance">
-            <div className="user-performance-heading"><div><span className="eyebrow">DAILY RESULTS</span><h2>عملکرد معاملاتی</h2><p>نتیجه روزانه دوره ۳۰ روزه</p></div><span className="robot-daily-count">{robotPerformance.days.length} / ۳۰</span></div>
-            <div className="robot-performance-days">{Array.from({length:30},(_,index)=>{const result=robotPerformance.days[index];return <div key={index} className={"robot-performance-day"+(result?(result.percent>=0?" is-win":" is-loss"):" is-pending")}><small>{index+1}</small><b>{result?(result.percent>0?"+":"")+result.percent.toFixed(2)+"٪":"—"}</b></div>;})}</div>
-            <p className="robot-wallet-hint"></p>
+            <div className="robot-daily-topline"><div><span className="eyebrow">DAILY RESULTS</span><h2>عملکرد معاملاتی</h2><p>گزارش عملکرد ۳۰ روزه ربات</p></div><span className="robot-daily-count">{robotPerformance.days.length} <small>/ ۳۰ روز</small></span></div>
+            <div className="robot-daily-overview">
+              <div className="robot-daily-return"><span>بازده کل دوره</span><strong className={robotPerformance.totalPercent>=0?"positive": "negative"}>{robotPerformance.totalPercent>0?"+":""}{robotPerformance.totalPercent.toFixed(2)}٪</strong></div>
+              <div className="robot-daily-stats">
+                <div className="robot-daily-stat is-win"><strong>{robotPerformance.days.filter(day=>day.percent>=0).length}</strong><span>روز مثبت</span></div>
+                <div className="robot-daily-stat is-loss"><strong>{robotPerformance.days.filter(day=>day.percent<0).length}</strong><span>روز منفی</span></div>
+                <div className="robot-daily-stat is-pending"><strong>{30-robotPerformance.days.length}</strong><span>باقی‌مانده</span></div>
+              </div>
+            </div>
+            <div className="robot-daily-grid-label"><b>نتایج روزانه</b><span>روز به روز</span></div>
+            <div className="robot-performance-days">{Array.from({length:30},(_,index)=>{const result=robotPerformance.days[index];return <div key={index} className={"robot-performance-day"+(result?(result.percent>=0?" is-win":" is-loss"):" is-pending")}><small>روز {index+1}</small><b>{result?(result.percent>0?"+":"")+result.percent.toFixed(1)+"٪":"—"}</b></div>;})}</div>
           </section>
         </>}
  
