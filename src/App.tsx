@@ -661,7 +661,7 @@ export default function App() {
           <div className="payment-order-summary">
             <img className="payment-plan-image" src={selected.id === "starter" ? "https://raw.githubusercontent.com/ufouon/moamele/main/MOAMELE-starter.PNG" : selected.id === "pro" ? "https://raw.githubusercontent.com/ufouon/moamele/main/MOAMELE-pro.PNG" : "https://raw.githubusercontent.com/ufouon/moamele/main/MOAMELE-elite.PNG"} alt={`تصویر پلن ${selected.name}`} />
             <strong>{money(paymentOrder ? Number(paymentOrder.amount_usdt) : selected.price)} <small>USDT</small></strong>
-            <div><span className="eyebrow">MOAMELE PAYMENT</span><h2>{paymentOrder?.purpose === "license_fee" ? "صدور لایسنس" : selected.name}</h2><p>{paymentOrder?.purpose === "license_fee" ? "هزینه صدور کد لایسنس" : "اشتراک ۳۰ روزه دستیار معاملاتی هوشمند"}</p></div>
+            <div className="payment-summary-copy"><span className="eyebrow">MOAMELE PAYMENT</span><h2>{paymentOrder?.purpose === "license_fee" ? "صدور لایسنس" : selected.name}</h2><p>{paymentOrder?.purpose === "license_fee" ? "هزینه صدور کد لایسنس" : "اشتراک ۳۰ روزه دستیار معاملاتی هوشمند"}</p></div>
           </div>
           <section className="payment-step-card">
             <div className="payment-step-heading"><span>۱</span><div><b>واریز تتر به آدرس ولت مجموعه</b><small>فقط شبکه BNB Smart Chain (BEP20)</small></div></div>
