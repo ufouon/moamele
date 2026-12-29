@@ -104,6 +104,58 @@ def save_customer_profile(payload: ProfileRequest, user: dict = Depends(require_
     return {"status": "saved", "message": "اطلاعات شما با موفقیت ثبت شد"}
 
 
+@app.get("/api/onboarding/status")
+def get_onboarding_status(user: dict = Depends(require_telegram_user), db: Session = Depends(get_db)):
+    """Return the next owner-defined onboarding step without granting access."""
+    user_id = user["id"]
+    initial = db.query(PaymentOrder).filter_by(
+        telegram_user_id=user_id, purpose="initial_plan", status="confirmed"
+    ).order_by(PaymentOrder.created_at.desc()).first()
+    profile = db.get(CustomerProfile, user_id)
+    credentials = db.get(CustomerCredential, user_id)
+    license_paid = db.query(PaymentOrder).filter_by(
+        telegram_user_id=user_id, purpose="license_fee", status="confirmed"
+    ).first() is not None
+    api_paid = db.query(PaymentOrder).filter_by(
+        telegram_user_id=user_id, purpose="api_token_fee", status="confirmed"
+    ).first() is not None
+    capital_paid = db.query(PaymentOrder).filter_by(
+        telegram_user_id=user_id, purpose="trading_capital", status="confirmed"
+    ).first() is not None
+
+    if not initial:
+        next_step = "initial_plan_payment"
+    elif not profile:
+        next_step = "customer_profile"
+    elif not license_paid:
+        next_step = "license_fee_payment"
+    elif not credentials or not credentials.license_code:
+        next_step = "license_code_issuance"
+    elif not credentials.selected_exchange:
+        next_step = "exchange_selection"
+    elif not api_paid:
+        next_step = "api_token_fee_payment"
+    elif not credentials.api_token_code:
+        next_step = "api_token_code_issuance"
+    elif not capital_paid:
+        next_step = "trading_capital_payment"
+    else:
+        next_step = "awaiting_final_activation_review"
+
+    return {
+        "next_step": next_step,
+        "initial_plan_confirmed": initial is not None,
+        "profile_completed": profile is not None,
+        "license_fee_confirmed": license_paid,
+        "license_issued": bool(credentials and credentials.license_code),
+        "exchange_selected": bool(credentials and credentials.selected_exchange),
+        "api_token_fee_confirmed": api_paid,
+        "api_token_issued": bool(credentials and credentials.api_token_code),
+        "trading_capital_confirmed": capital_paid,
+        "subscription_active": False,
+    }
+
+
 @app.get("/api/onboarding/profile")
 def get_customer_profile(user: dict = Depends(require_telegram_user), db: Session = Depends(get_db)):
     profile = db.get(CustomerProfile, user["id"])
