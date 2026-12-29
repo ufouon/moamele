@@ -5643,9 +5643,9 @@ button:disabled .button-loading-spinner{opacity:.9}
 }
 
 
-/* Keep the home date/time and every dashboard field on the same vertical offset */
+/* Keep the home date/time and every dashboard field aligned one pixel higher */
 .main-content:has(.home-dashboard) .home-dashboard{
-  transform:translateY(2px)!important;
+  transform:translateY(1px)!important;
 }
 .main-content:has(.home-dashboard) .home-datetime{
   transform:none!important;
