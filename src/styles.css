@@ -6469,3 +6469,15 @@ button:disabled .button-loading-spinner{opacity:.9}
     min-height:39px;height:39px;font-size:10px;
   }
 }
+
+
+/* Restore the checkout product card to its previous full width */
+.subscription-checkout-page .checkout-product-summary{
+  width:100%;
+  max-width:none;
+}
+@media(max-width:390px){
+  .subscription-checkout-page .checkout-product-summary{
+    width:100%;
+  }
+}
