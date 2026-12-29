@@ -4788,3 +4788,115 @@ button:disabled .button-loading-spinner{opacity:.9}
 @media(prefers-reduced-motion:reduce){
   .main-content:has(.about-content) .testimonial-card{scroll-behavior:auto}
 }
+
+
+/* About page — compact hero and centered, balanced content column */
+.main-content:has(.about-content) .about-hero{
+  min-height:228px;
+  padding:18px 20px 20px;
+}
+.main-content:has(.about-content) .about-hero .eyebrow{
+  align-self:flex-start;
+  margin:0 0 10px;
+  padding:6px 10px;
+}
+.main-content:has(.about-content) .about-hero h1{
+  width:100%;
+  margin:0 0 7px;
+  font-size:clamp(28px,6.8vw,34px);
+  line-height:1.42;
+  text-align:right;
+}
+.main-content:has(.about-content) .about-hero p{
+  width:calc(100% - 88px);
+  max-width:340px;
+  margin:0 0 0 auto;
+  font-size:clamp(10px,2.8vw,11.5px);
+  line-height:1.9;
+  text-align:right;
+}
+.main-content:has(.about-content) .about-hero .hero-orbit{
+  left:17px;
+  bottom:18px;
+  width:78px;
+  height:78px;
+}
+.main-content:has(.about-content) .about-hero .orbit-core{
+  width:41px;
+  height:41px;
+}
+.main-content:has(.about-content) .about-content{
+  width:100%;
+  max-width:470px;
+  margin:17px auto 0;
+  padding:0;
+  gap:11px;
+  box-sizing:border-box;
+}
+.main-content:has(.about-content) .about-content:before{
+  display:none;
+}
+.main-content:has(.about-content) .about-content .about-block{
+  width:100%;
+  margin:0;
+  padding:17px 18px;
+  box-sizing:border-box;
+}
+.main-content:has(.about-content) .about-block h2{
+  margin:0 0 10px;
+  text-align:right;
+}
+.main-content:has(.about-content) .about-block p{
+  text-align:right;
+  line-height:2;
+  overflow-wrap:anywhere;
+}
+.main-content:has(.about-content) .value-grid{
+  width:100%;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  justify-items:stretch;
+}
+.main-content:has(.about-content) .value-card{
+  min-width:0;
+  text-align:right;
+}
+.main-content:has(.about-content) .about-testimonials{
+  width:100%;
+  margin:7px 0 0;
+}
+.main-content:has(.about-content) .about-testimonials .section-title{
+  margin-inline:0;
+}
+.main-content:has(.about-content) .testimonial-slider,
+.main-content:has(.about-content) .testimonial-card{
+  width:100%;
+  box-sizing:border-box;
+}
+.main-content:has(.about-content) .about-signoff{
+  width:100%;
+  box-sizing:border-box;
+  padding-inline:12px;
+}
+@media(max-width:390px){
+  .main-content:has(.about-content) .about-hero{
+    min-height:218px;
+    padding:17px 16px 18px;
+  }
+  .main-content:has(.about-content) .about-hero .eyebrow{margin-bottom:9px}
+  .main-content:has(.about-content) .about-hero h1{font-size:28px;line-height:1.42}
+  .main-content:has(.about-content) .about-hero p{
+    width:calc(100% - 78px);
+    font-size:10px;
+    line-height:1.9;
+  }
+  .main-content:has(.about-content) .about-hero .hero-orbit{
+    left:14px;
+    bottom:16px;
+    width:72px;
+    height:72px;
+  }
+  .main-content:has(.about-content) .about-hero .orbit-core{width:38px;height:38px}
+  .main-content:has(.about-content) .about-content{max-width:100%;margin-top:15px;gap:10px}
+  .main-content:has(.about-content) .about-block{padding:15px 14px}
+  .main-content:has(.about-content) .about-block p{font-size:10.5px;line-height:2}
+}
