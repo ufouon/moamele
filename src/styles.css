@@ -6365,3 +6365,28 @@ button:disabled .button-loading-spinner{opacity:.9}
   .subscription-checkout-page .checkout-amount-row strong{font-size:27px}
   .subscription-checkout-page .checkout-amount-row span{font-size:11px}
 }
+
+
+/* Plan modal checkout button loading feedback */
+.plan-proceed-btn:disabled{
+  opacity:.82;
+  cursor:wait;
+  filter:saturate(.88);
+}
+.plan-proceed-btn[aria-busy="true"]{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+}
+.plan-proceed-spinner{
+  display:inline-block;
+  width:17px;
+  height:17px;
+  flex:0 0 17px;
+  border:2px solid rgba(255,255,255,.35);
+  border-top-color:#fff;
+  border-radius:50%;
+  animation:plan-proceed-spin .7s linear infinite;
+}
+@keyframes plan-proceed-spin{to{transform:rotate(360deg)}}
