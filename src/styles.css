@@ -6571,3 +6571,15 @@ button:disabled .button-loading-spinner{opacity:.9}
 /* Wallet payment validation error */
 .toast.toast-error { background: rgba(190, 38, 55, 0.96); border: 1px solid rgba(255, 115, 130, 0.8); color: #fff; box-shadow: 0 10px 32px rgba(170, 20, 45, 0.28); }
 .toast.toast-error svg { color: #fff; flex: 0 0 auto; }
+
+/* USDT payment page layout refinements */
+.checkout-subhead{display:flex;align-items:center;justify-content:space-between}
+.payment-order-summary{direction:rtl}
+.payment-order-summary>strong{direction:ltr;text-align:right}
+.payment-order-summary>div{text-align:left}
+.payment-address-box{gap:7px;padding:7px 9px;min-height:44px}
+.payment-address-box code{white-space:nowrap;overflow:hidden;text-overflow:clip;overflow-wrap:normal;font-size:clamp(7px,2.1vw,10px);letter-spacing:-.25px}
+@media(max-width:390px){
+  .payment-address-box{padding:6px 7px;gap:5px}
+  .payment-address-box code{font-size:7px;letter-spacing:-.35px}
+}
