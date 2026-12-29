@@ -320,3 +320,15 @@ Do not invent completion, test, deployment, or integration status. If a capabili
 - Backend dependencies and configuration example are in `backend/requirements.txt` and `backend/.env.example`.
 - This is not a production payment integration yet. Missing: authenticated FastAPI endpoints, persistent payment orders, unique TXID database constraint, Telegram Mini App init-data validation, idempotent subscription activation, reconciliation worker, and deployment.
 - No private keys are required for incoming-payment verification. Do not add wallet signing or private-key material to this payment flow.
+
+
+## Backend payment API progress (2026-12-29)
+
+- Repository remains the working source of truth on GitHub; do not deploy or move to an external server until the owner says the project is final.
+- Added FastAPI routes for creating, reading, and submitting verification for payment orders.
+- Telegram Mini App init-data is validated server-side with the bot token; missing token disables protected endpoints.
+- Server-owned plan prices are STARTER $20, PRO $45, ELITE $85. User-supplied amounts are not accepted.
+- Added SQLAlchemy payment-order persistence, SQLite local default and PostgreSQL URL support, plus a unique transaction-hash constraint.
+- Added GitHub Actions backend test workflow and initial transaction hash parsing tests. CI pass has not yet been confirmed.
+- Expired orders are blocked from automatic settlement and routed to support/manual review.
+- Still outstanding before production: frontend API integration, subscription/entitlement model and idempotent activation, background confirmation polling, manual-review/admin workflow, rate limiting, audit logs, migrations, backup plan, CI verification and production deployment.
