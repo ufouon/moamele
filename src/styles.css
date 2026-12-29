@@ -5659,3 +5659,135 @@ button:disabled .button-loading-spinner{opacity:.9}
 .robot-performance-days .robot-performance-day{
   direction:rtl;
 }
+
+
+/* Dedicated subscription robot introduction page */
+.robot-plan-intro-page{display:flex;flex-direction:column;gap:12px;padding-bottom:24px}
+.robot-plan-intro-subhead{margin-bottom:0}
+.robot-plan-page-intro{margin:2px 2px 1px}
+.robot-plan-page-intro h1{margin:4px 0 3px;font-size:22px}
+.robot-plan-page-intro p{margin:0;color:#9eb9da;font-size:11px;line-height:1.8}
+.robot-plan-intro-card{
+  position:relative;
+  overflow:hidden;
+  padding:16px;
+  border:1px solid rgba(112,188,255,.32);
+  border-radius:23px;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(38,140,231,.2),transparent 42%),
+    linear-gradient(150deg,#123568 0%,#0a2450 58%,#071a3b 100%);
+  box-shadow:inset 0 1px rgba(255,255,255,.1),0 16px 34px rgba(0,5,28,.2);
+}
+.robot-plan-intro-card.violet{border-color:rgba(95,194,255,.38)}
+.robot-plan-intro-card.gold{border-color:rgba(119,176,255,.34)}
+.robot-plan-art{
+  position:relative;
+  min-height:178px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  border:1px solid rgba(124,195,255,.2);
+  border-radius:18px;
+  background:linear-gradient(145deg,rgba(18,65,123,.56),rgba(4,22,53,.42));
+}
+.robot-plan-art-glow{
+  position:absolute;
+  width:145px;
+  height:145px;
+  border-radius:50%;
+  background:rgba(29,165,255,.16);
+  filter:blur(27px);
+}
+.robot-plan-art img{
+  position:relative;
+  z-index:1;
+  width:164px;
+  height:164px;
+  object-fit:contain;
+  filter:drop-shadow(0 12px 18px rgba(0,0,0,.32));
+}
+.robot-plan-intro-name{
+  margin-top:15px;
+  text-align:center;
+}
+.robot-plan-intro-name .eyebrow{font-size:8px;letter-spacing:1.35px;color:#76d8ff}
+.robot-plan-intro-name h2{
+  margin:5px 0 3px;
+  color:#f3f8ff;
+  font-size:26px;
+  font-weight:850;
+  letter-spacing:1.1px;
+}
+.robot-plan-intro-name p{margin:0;color:#a8c6e7;font-size:11px;line-height:1.8}
+.robot-plan-intro-price{
+  display:flex;
+  align-items:baseline;
+  justify-content:center;
+  gap:9px;
+  margin-top:13px;
+}
+.robot-plan-intro-price strong{
+  color:#83e5ff;
+  font-size:27px;
+  font-weight:850;
+  direction:ltr;
+  letter-spacing:-.6px;
+}
+.robot-plan-intro-price span{color:#9db9d9;font-size:10px}
+.robot-plan-intro-divider{height:1px;margin:16px 0 13px;background:linear-gradient(90deg,transparent,rgba(135,197,245,.25),transparent)}
+.robot-plan-feature-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
+.robot-plan-feature-heading b{font-size:12px;color:#e8f4ff}
+.robot-plan-feature-heading span{font-size:8px;letter-spacing:1.1px;color:#6b9bc8}
+.robot-plan-feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.robot-plan-feature{
+  min-height:68px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:7px;
+  padding:10px 12px;
+  border:1px solid rgba(117,185,242,.18);
+  border-radius:13px;
+  background:linear-gradient(145deg,rgba(20,66,119,.55),rgba(5,25,58,.55));
+}
+.robot-plan-feature span{font-size:10px;color:#9bb9dc}
+.robot-plan-feature strong{font-size:16px;color:#85e4ff;font-weight:800}
+.robot-plan-feature-wide{grid-column:1/-1;min-height:62px;flex-direction:row;align-items:center;justify-content:space-between;gap:8px}
+.robot-plan-feature-wide strong{font-size:12px;text-align:left;direction:ltr}
+.robot-plan-intro-note{
+  display:flex;
+  align-items:flex-start;
+  gap:8px;
+  margin-top:12px;
+  padding:10px 11px;
+  border:1px solid rgba(65,201,222,.16);
+  border-radius:12px;
+  background:rgba(4,29,59,.42);
+  color:#a9c5e1;
+  font-size:9px;
+  line-height:1.8;
+}
+.robot-plan-intro-note svg{flex:none;color:#55d9e8;margin-top:1px}
+.robot-plan-continue{
+  width:100%;
+  min-height:51px;
+  margin-top:13px;
+  border:1px solid rgba(114,226,255,.35);
+  border-radius:14px;
+  background:linear-gradient(105deg,#0879df 0%,#079fbd 100%);
+  color:#fff;
+  opacity:.55;
+  cursor:not-allowed;
+}
+.robot-plan-next-hint{margin:7px 0 0;text-align:center;color:#7898bc;font-size:9px;line-height:1.7}
+@media(max-width:390px){
+  .robot-plan-intro-card{padding:13px;border-radius:20px}
+  .robot-plan-art{min-height:158px}
+  .robot-plan-art img{width:148px;height:148px}
+  .robot-plan-intro-name{margin-top:12px}
+  .robot-plan-intro-name h2{font-size:24px}
+  .robot-plan-intro-price strong{font-size:25px}
+  .robot-plan-feature{min-height:63px;padding:9px 10px}
+  .robot-plan-feature-wide strong{font-size:11px}
+}
