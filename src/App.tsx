@@ -454,7 +454,7 @@ export default function App() {
             <div className="subscription-card-top"><span className="subscription-icon"><CreditCard size={19}/></span><div><b>پلنی فعال نیست</b><span>پلن مناسب خودت را انتخاب کن و جزئیات دسترسی را پیش از ثبت سفارش ببین.</span></div></div>
             <div className="subscription-benefits">
               <div><Clock3 size={15}/><span>اعتبار اشتراک: ۳۰ روز</span></div>
-              <div><BadgeCheck size={15}/><span>پشتیبانی و راهنمایی در مسیر استفاده از ربات</span></div>
+              <div><BadgeCheck size={15}/><span>پشتیبانی ۲۴/۷</span></div>
             </div>
             <button className="outline-wide" onClick={() => {setTab("bot");setPage("subscriptions")}}>بررسی پلن‌ها و انتخاب اشتراک <ChevronLeft size={17}/></button>
             <button className="user-panel-entry" onClick={() => {setTab("bot");setPage("user-panel")}}><UserRound size={17}/> ورود به پنل کاربری <ArrowLeft size={16}/></button>
