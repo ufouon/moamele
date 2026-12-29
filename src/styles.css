@@ -4113,3 +4113,7 @@ html body #root .app-shell > .modal-backdrop.notifications-backdrop > .modal.not
 }
 
 
+
+
+/* Slightly lower the footer copyright */
+.footer-note{bottom:76px}
