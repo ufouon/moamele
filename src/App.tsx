@@ -671,7 +671,7 @@ export default function App() {
           </section>
           <section className="payment-step-card">
             <div className="payment-step-heading"><span>۲</span><div><b>ثبت شناسه تراکنش</b><small>پس از ارسال تتر، TXID را وارد کنید.</small></div></div>
-            <label className="payment-txid-label" htmlFor="payment-txid">لینک BscScan یا شناسه تراکنش</label>
+            <label className="payment-txid-label" htmlFor="payment-txid">لینک پرداخت یا شناسه تراکنش</label>
             <input id="payment-txid" className="payment-txid-input" dir="ltr" value={paymentTxid} onChange={event => setPaymentTxid(event.target.value)} placeholder="0x..."/>
             <p className="payment-verification-hint">شناسه تراکنش در شبکه BNB Smart Chain بررسی می‌شود. ثبت TXID به‌تنهایی به معنی تأیید پرداخت نیست.</p>
             <button type="button" className="primary-btn payment-verify-btn" onClick={verifyInitialPayment} disabled={!paymentTxid.trim() || paymentBusy}>{paymentBusy ? "در حال بررسی..." : "ثبت و بررسی تراکنش"} <ArrowLeft size={17}/></button>
