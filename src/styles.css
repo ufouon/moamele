@@ -6533,8 +6533,8 @@ button:disabled .button-loading-spinner{opacity:.9}
   background:rgba(3,19,49,.55)
 }
 .payment-address-box code{
-  flex:1;min-width:0;overflow-wrap:anywhere;direction:ltr;text-align:left;
-  color:#e7f4ff;font-size:9px;line-height:1.6;font-family:ui-monospace,SFMono-Regular,monospace
+  flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:clip;overflow-wrap:normal;direction:ltr;text-align:left;
+  color:#e7f4ff;font-size:clamp(10px,2.7vw,12px);letter-spacing:-.3px;line-height:1.4;font-family:ui-monospace,SFMono-Regular,monospace
 }
 .payment-network-mark{display:flex;align-items:center;gap:5px;color:#c5d8ef;font-size:9px;white-space:nowrap}
 .payment-network-mark i{width:8px;height:8px;border-radius:50%;background:#f0b90b;box-shadow:0 0 9px rgba(240,185,11,.7)}
