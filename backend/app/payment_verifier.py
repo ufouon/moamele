@@ -139,6 +139,9 @@ class BscUsdtVerifier:
         if not matching:
             return TransferVerification("rejected", tx_hash, block_number=block_number,
                                         confirmations=confirmations, reason="No USDT Transfer to the configured wallet")
+        if len(matching) != 1:
+            return TransferVerification("manual_review", tx_hash, block_number=block_number,
+                                        confirmations=confirmations, reason="Multiple matching token transfers require manual review")
         expected_atomic = int(expected_amount * (Decimal(10) ** self.config.token_decimals))
         if Decimal(expected_atomic) != expected_amount * (Decimal(10) ** self.config.token_decimals):
             return TransferVerification("rejected", tx_hash, block_number=block_number,
