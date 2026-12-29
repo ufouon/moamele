@@ -5520,3 +5520,41 @@ button:disabled .button-loading-spinner{opacity:.9}
     flex-basis:62px!important;
   }
 }
+
+
+/* Home welcome title — explicitly balance the title and sparkle as one centered unit */
+.main-content .home-dashboard .home-welcome h1{
+  width:100%;
+  display:flex;
+  flex-direction:row;
+  flex-wrap:nowrap;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  margin:0 0 4px;
+  text-align:center;
+  font-size:clamp(17px,4.55vw,20px);
+  line-height:1.55;
+  letter-spacing:-.55px;
+}
+.main-content .home-dashboard .home-welcome h1 .welcome-title{
+  display:block;
+  min-width:0;
+  white-space:nowrap;
+  text-align:center;
+}
+.main-content .home-dashboard .home-welcome h1 .welcome-sparkles{
+  display:inline-flex;
+  flex:0 0 auto;
+  align-items:center;
+  justify-content:center;
+  margin:0;
+  transform:translateY(-2px);
+}
+@media(max-width:390px){
+  .main-content .home-dashboard .home-welcome h1{
+    gap:6px;
+    font-size:17px;
+    letter-spacing:-.65px;
+  }
+}
