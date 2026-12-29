@@ -4300,3 +4300,42 @@ button:disabled .button-loading-spinner{opacity:.9}
 .user-performance-card .user-performance-total{transform:none!important;align-self:stretch;justify-content:space-between;padding:18px 0 5px}
 .user-performance-card .user-performance-total strong{transform:translateY(35px)}
 .user-performance-card .user-performance-total small{transform:translateY(-12px);margin-top:0}
+
+
+/* Fix overlapping profit amount and Total label in the trading performance card */
+.user-performance-card .user-performance-heading{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:stretch;
+  column-gap:12px;
+}
+.user-performance-card .user-performance-heading>div:first-child{
+  min-width:0;
+}
+.user-performance-card .user-performance-total{
+  min-width:76px;
+  align-self:stretch;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:space-between;
+  gap:0;
+  padding:27px 0 2px;
+  transform:none!important;
+}
+.user-performance-card .user-performance-total>strong{
+  display:block;
+  margin:0;
+  transform:none!important;
+  line-height:1.2;
+}
+.user-performance-card .user-performance-total>small{
+  display:block;
+  margin:0;
+  transform:none!important;
+  line-height:1.3;
+}
+@media(max-width:380px){
+  .user-performance-card .user-performance-total{min-width:68px;padding-top:25px}
+  .user-performance-card .user-performance-total>strong{font-size:21px}
+}
