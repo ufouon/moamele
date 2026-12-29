@@ -147,3 +147,45 @@ async def test_missing_receipt_is_not_found():
     async with client:
         result = await verifier(client).verify(TX, Decimal("20"))
     assert result.status == "not_found"
+
+from fastapi import HTTPException
+from app.main import resolve_order_amount
+
+
+@pytest.mark.parametrize(
+    ("plan", "purpose", "capital", "expected"),
+    [
+        ("starter", "initial_plan", None, Decimal("20.00")),
+        ("pro", "initial_plan", None, Decimal("45.00")),
+        ("elite", "initial_plan", None, Decimal("85.00")),
+        ("starter", "license_fee", None, Decimal("40.00")),
+        ("starter", "api_token_fee", None, Decimal("70.00")),
+        ("pro", "trading_capital", Decimal("100"), Decimal("100")),
+        ("elite", "trading_capital", Decimal("1000"), Decimal("1000")),
+        ("starter", "trading_capital", Decimal("250.50"), Decimal("250.50")),
+    ],
+)
+def test_resolve_order_amount(plan, purpose, capital, expected):
+    assert resolve_order_amount(plan, purpose, capital) == expected
+
+
+@pytest.mark.parametrize("capital", [Decimal("99.99"), Decimal("1000.01"), Decimal("0"), Decimal("-1")])
+def test_trading_capital_rejects_out_of_range(capital):
+    with pytest.raises(HTTPException) as exc:
+        resolve_order_amount("starter", "trading_capital", capital)
+    assert exc.value.status_code == 400
+
+
+def test_trading_capital_rejects_more_than_two_decimal_places():
+    with pytest.raises(HTTPException):
+        resolve_order_amount("starter", "trading_capital", Decimal("100.001"))
+
+
+def test_fixed_fee_does_not_accept_client_capital_amount():
+    with pytest.raises(HTTPException):
+        resolve_order_amount("starter", "license_fee", Decimal("100"))
+
+
+def test_unknown_payment_purpose_is_rejected():
+    with pytest.raises(HTTPException):
+        resolve_order_amount("starter", "unrecognized")
