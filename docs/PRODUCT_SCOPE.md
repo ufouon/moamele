@@ -24,8 +24,10 @@ The product must keep these concepts separate:
 All real balances must eventually be derived from verified transactions and trusted exchange/payment integrations, not editable client-side values.
 
 ## Payment and withdrawals (planned)
-- Planned deposit rails: TRON for TRX and BNB Smart Chain (BEP20) for USDT, as clarified by the product owner.
-- Deposits should be credited only after on-chain verification and required confirmations.
+- Payment rail approved for the current launch: USDT on BNB Smart Chain (BEP20) only. TRON and other networks are out of scope unless the product owner changes this decision.
+- Use one fixed public receiving address for all customers: `0x3C9bc9562E49E50946AC7e5488f48C1612E4AC8b`.
+- Customers submit a transaction hash (TXID) or BscScan link. The backend must independently verify the BEP20 Transfer log, exact token contract, destination, amount, successful receipt, confirmation policy, and TXID uniqueness before crediting payment.
+- Deposits should be credited only after on-chain verification and required confirmations. See `docs/BEP20_PAYMENT_FLOW.md`.
 - Withdrawal requests: proposed limits $20 minimum and $1,000 maximum; admin review and explicit paid/rejected status with rejection reason.
 - Wallet subscription payment is planned. Insufficient balance should prompt the user to top up.
 
