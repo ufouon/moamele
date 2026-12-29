@@ -5415,3 +5415,19 @@ button:disabled .button-loading-spinner{opacity:.9}
   .user-performance-card .user-performance-heading .user-performance-total>strong{font-size:17px!important}
   .user-performance-card .user-performance-heading .user-performance-total>small{font-size:8px!important}
 }
+
+
+/* Home date/time pill — slightly shorter and lifted upward */
+.main-content:has(.home-dashboard) .home-datetime{
+  padding:3px 10px;
+  min-height:0;
+  line-height:1.3;
+  transform:translateY(-4px);
+}
+@media(max-width:390px){
+  .main-content:has(.home-dashboard) .home-datetime{
+    padding:2px 9px;
+    transform:translateY(-5px);
+    font-size:9px;
+  }
+}
