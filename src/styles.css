@@ -6586,3 +6586,7 @@ button:disabled .button-loading-spinner{opacity:.9}
   .payment-address-box{padding:6px 7px;gap:5px}
   .payment-address-box code{font-size:7px;letter-spacing:-.35px}
 }
+
+
+/* Single disclosure for simulated robot-panel performance */
+.simulation-disclosure{display:flex;align-items:flex-start;gap:11px;padding:13px 14px;margin:0 0 16px;border:1px solid rgba(100,166,232,.28);border-radius:14px;background:linear-gradient(120deg,rgba(35,91,143,.22),rgba(17,37,61,.72));color:#b9d8f6}.simulation-disclosure>svg{flex-shrink:0;margin-top:2px;color:#7dbdff}.simulation-disclosure b{display:block;font-size:11px;color:#dceeff}.simulation-disclosure p{font-size:9px;line-height:1.9;color:#91aac5;margin:4px 0 0}.subscription-status-badge.active{background:#123d35;color:#72d9b4}.subscription-status-badge.active i{background:#58d4a7}
