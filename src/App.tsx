@@ -383,7 +383,7 @@ export default function App() {
 
       {tab === "home" && <section className="home-dashboard">
         <div className="home-datetime"><span>{new Intl.DateTimeFormat("fa-IR-u-ca-persian",{timeZone:"Asia/Tehran",weekday:"long",day:"numeric",month:"long"}).format(homeNow)}</span><span className="home-datetime-separator">•</span><span>{new Intl.DateTimeFormat("fa-IR",{timeZone:"Asia/Tehran",hour:"2-digit",minute:"2-digit",hour12:false}).format(homeNow)}</span></div>
-        <section className="home-welcome"><h1>به پلتفرم معامله خوش اومدی <span className="welcome-sparkles" aria-hidden="true"><i>✦</i><b>✧</b></span></h1><p>نقطه شروع دسترسی به ابزار معاملاتی هوشمند.</p></section>
+        <section className="home-welcome"><h1><span className="welcome-title">به پلتفرم معامله خوش اومدی</span><span className="welcome-sparkles" aria-hidden="true"><i>✦</i><b>✧</b></span></h1><p>نقطه شروع دسترسی به ابزار معاملاتی هوشمند.</p></section>
         <div className="home-info-grid">
           <section className="home-info-card home-btc-card">
             <div className="home-info-heading"><TrendingUp size={16}/><span>قیمت بیت‌کوین (BTC)</span></div>
