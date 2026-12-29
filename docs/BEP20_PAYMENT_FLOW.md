@@ -105,7 +105,8 @@ Subscription activation must be an idempotent backend transaction linked to the 
 - Frontend payment page: added in `src/App.tsx` with the fixed receiving address, selected plan amount, copy-address control, and TXID/link input.
 - Frontend styles: added in `src/styles.css`.
 - Verification button currently calls the configured API endpoint if present and otherwise displays a clear message that the backend verification service is not connected. It does not fake success or activate a subscription.
-- Backend, database, Telegram authentication validation, BSC RPC monitoring, confirmation policy, idempotent subscription activation, and production deployment are not implemented yet.
+- Backend verifier foundation added at `backend/app/payment_verifier.py`. It performs read-only BSC RPC checks for chain ID, successful receipt, exact token contract, Transfer recipient, amount, and configurable confirmation count. Ambiguous multiple matching transfers are sent to manual review.
+- Still not implemented: authenticated FastAPI routes, payment-order creation and persistence, unique TXID database constraint, Telegram Mini App init-data validation, idempotent subscription activation, background reconciliation, and production deployment. The verifier is not yet exposed to the frontend.
 
 ## Security and operational requirements
 
