@@ -42,6 +42,8 @@ export default function App() {
   const [paymentOrder, setPaymentOrder] = useState<any>(null);
   const [paymentBusy, setPaymentBusy] = useState(false);
   const [onboardingStatus, setOnboardingStatus] = useState<any>(null);
+  const [profileForm, setProfileForm] = useState({ first_name: "", last_name: "", email: "", phone: "" });
+
   const [amount, setAmount] = useState("100");
   const [withdrawalSubmitError, setWithdrawalSubmitError] = useState(false);
   const [withdrawalAddress, setWithdrawalAddress] = useState("");
@@ -348,6 +350,18 @@ export default function App() {
       toast(error instanceof Error ? error.message : "ساخت سفارش ناموفق بود.");
     } finally { setPaymentBusy(false); }
   };
+  const saveOnboardingProfile = async () => {
+    setPaymentBusy(true);
+    try {
+      await apiRequest("/api/onboarding/profile", profileForm, "PUT");
+      const status = await apiRequest("/api/onboarding/status");
+      setOnboardingStatus(status);
+      toast("اطلاعات کاربری ثبت شد.");
+    } catch (error) {
+      toast(error instanceof Error ? error.message : "ثبت اطلاعات ناموفق بود.");
+    } finally { setPaymentBusy(false); }
+  };
+
   const verifyInitialPayment = async () => {
     if (!paymentOrder?.order_id || !paymentTxid.trim()) return;
     setPaymentBusy(true);
@@ -615,7 +629,19 @@ export default function App() {
               trading_capital_payment: "واریز سرمایه اولیه (۱۰۰ تا ۱۰۰۰ دلار)",
               awaiting_final_activation_review: "بررسی نهایی و فعال‌سازی اشتراک"
             } as Record<string,string>)[onboardingStatus?.next_step] || "ادامه مراحل ثبت‌نام"}</b></p>
-            <p className="payment-verification-hint">پرداخت اولیه به‌تنهایی اشتراک را فعال نمی‌کند.</p>
+            {onboardingStatus?.next_step === "customer_profile" ? <>
+              <div className="transaction-form">
+                <label className="payment-txid-label">نام</label>
+                <input className="payment-txid-input" value={profileForm.first_name} onChange={e=>setProfileForm(v=>({...v,first_name:e.target.value}))} placeholder="نام"/>
+                <label className="payment-txid-label">نام خانوادگی</label>
+                <input className="payment-txid-input" value={profileForm.last_name} onChange={e=>setProfileForm(v=>({...v,last_name:e.target.value}))} placeholder="نام خانوادگی"/>
+                <label className="payment-txid-label">ایمیل</label>
+                <input className="payment-txid-input" type="email" dir="ltr" value={profileForm.email} onChange={e=>setProfileForm(v=>({...v,email:e.target.value}))} placeholder="name@example.com"/>
+                <label className="payment-txid-label">شماره تماس</label>
+                <input className="payment-txid-input" type="tel" dir="ltr" value={profileForm.phone} onChange={e=>setProfileForm(v=>({...v,phone:e.target.value}))} placeholder="+98..."/>
+                <button type="button" className="primary-btn payment-verify-btn" disabled={paymentBusy || !profileForm.first_name.trim() || !profileForm.last_name.trim() || !profileForm.email.trim() || !profileForm.phone.trim()} onClick={saveOnboardingProfile}>{paymentBusy ? "در حال ثبت..." : "ثبت اطلاعات و ادامه"} <ArrowLeft size={17}/></button>
+              </div>
+            </> : <p className="payment-verification-hint">پرداخت اولیه به‌تنهایی اشتراک را فعال نمی‌کند.</p>}
           </section>
         </div>}
         {page === "user-panel" && <><div className="subhead user-panel-subhead"><button className="back-btn" onClick={() => setPage("main")}><ArrowLeft size={18}/></button><b>پنل کاربری</b></div>
