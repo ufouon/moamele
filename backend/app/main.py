@@ -221,6 +221,31 @@ def create_order(payload: CreateOrderRequest, user: dict = Depends(require_teleg
     if plan_id not in PLANS:
         raise HTTPException(status_code=400, detail="Unknown subscription plan")
 
+    # Enforce the owner-approved onboarding order on the server, not only in the UI.
+    if payload.purpose != "initial_plan":
+        initial = db.query(PaymentOrder).filter_by(
+            telegram_user_id=user["id"], purpose="initial_plan", status="confirmed"
+        ).first()
+        if not initial:
+            raise HTTPException(status_code=409, detail="Confirm the initial plan payment first")
+
+    if payload.purpose in {"license_fee", "api_token_fee", "trading_capital"}:
+        profile = db.get(CustomerProfile, user["id"])
+        if not profile:
+            raise HTTPException(status_code=409, detail="Complete customer information first")
+
+    if payload.purpose in {"api_token_fee", "trading_capital"}:
+        credentials = db.get(CustomerCredential, user["id"])
+        if not credentials or not credentials.license_code:
+            raise HTTPException(status_code=409, detail="A license must be issued first")
+        if not credentials.selected_exchange:
+            raise HTTPException(status_code=409, detail="Select an exchange first")
+
+    if payload.purpose == "trading_capital":
+        credentials = db.get(CustomerCredential, user["id"])
+        if not credentials or not credentials.api_token_code:
+            raise HTTPException(status_code=409, detail="The API Token code must be issued first")
+
     amount = resolve_order_amount(
         plan_id, payload.purpose, payload.capital_amount_usdt
     )
