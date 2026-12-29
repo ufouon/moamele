@@ -17,8 +17,8 @@ const testimonials = [
 function money(n: number) { return "$" + n.toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: 2 }); }
 
 export default function App() {
-  const [tab, setTab] = useState<Tab>("home");
-  const [page, setPage] = useState("main");
+  const [tab, setTabImmediate] = useState<Tab>("home");
+  const [page, setPageImmediate] = useState("main");
   const [selected, setSelected] = useState<Plan>(plans[1]);
   const [activePlanId] = useState<string>(() => { try { return localStorage.getItem("moamele-active-plan") || ""; } catch { return ""; } });
   const activePlan = plans.find(plan => plan.id === activePlanId) || null;
@@ -86,8 +86,22 @@ export default function App() {
     return {days,totalPercent:Number(totalPercent.toFixed(2))};
   })();
   const robotTotalProfit = robotInitialCapital * robotPerformance.totalPercent / 100;
-  const [modal, setModal] = useState<"plan" | "deposit" | "withdraw" | "transfer" | "robot-deposit" | "robot-withdraw" | "notifications" | null>(null);
+  const [modal, setModalImmediate] = useState<"plan" | "deposit" | "withdraw" | "transfer" | "robot-deposit" | "robot-withdraw" | "notifications" | null>(null);
   const [transactionFilter, setTransactionFilter] = useState<"all" | "deposit" | "withdraw" | "subscription">("all");
+  const [navigationLoading, setNavigationLoading] = useState(false);
+  const scheduleNavigation = (action: () => void) => {
+    setNavigationLoading(true);
+    window.setTimeout(() => {
+      action();
+      setNavigationLoading(false);
+    }, 1500);
+  };
+  const setTab = (next: Tab) => scheduleNavigation(() => setTabImmediate(next));
+  const setPage = (next: string) => scheduleNavigation(() => setPageImmediate(next));
+  const setModal = (next: typeof modal) => {
+    if (next === null) setModalImmediate(null);
+    else scheduleNavigation(() => setModalImmediate(next));
+  };
   const transactionAmountNumber = Number(amount);
   const transactionAmountValid = amount.trim() !== "" && Number.isFinite(transactionAmountNumber) && transactionAmountNumber >= 20 && transactionAmountNumber <= 1000;
   const transactionAmountError = amount.trim() !== "" && (!Number.isFinite(transactionAmountNumber) || transactionAmountNumber < 20 || transactionAmountNumber > 1000)
@@ -534,6 +548,7 @@ export default function App() {
         {page === "wallet" && <><Back title="کیف پول"/><div className="page-intro"><h1>کیف پول من</h1><p>موجودی و سوابق مالی شما</p></div><div className="wallet-card"><span className="balance-label">موجودی نمایشی</span><strong>{money(walletBalance)}</strong></div><button className="primary-btn" onClick={() => setModal("deposit")}>شارژ کیف پول</button></>}
       </>}
     </main>
+    {navigationLoading && <div className="navigation-loading-overlay" role="status" aria-live="polite"><div className="navigation-loading-card"><span className="navigation-loading-spinner"/><span>در حال آماده‌سازی...</span></div></div>}
     <BottomNav/>
     {modal && <div className={`modal-backdrop ${modal === "notifications" ? "notifications-backdrop" : ""} ${modal === "deposit" || modal === "withdraw" || modal === "robot-deposit" ? "transaction-modal-backdrop" : ""}`} onClick={() => setModal(null)}><div className={`modal ${modal === "notifications" ? "notifications-modal" : ""} ${modal === "plan" ? "plan-detail-modal" : ""}`} onClick={e => e.stopPropagation()}><div className="modal-head"><div>{modal !== "notifications" && modal !== "deposit" && modal !== "withdraw" && modal !== "robot-deposit" && modal !== "plan" && <span className="eyebrow">MOAMELE</span>}<h2>{modal === "plan" ? selected.name : modal === "deposit" ? "شارژ کیف پول" : modal === "withdraw" ? "درخواست برداشت" : modal === "robot-deposit" ? "شارژ کیف پول ربات معامله‌گر" : modal === "robot-withdraw" ? "انتقال موجودی" : modal === "transfer" ? "انتقال به کیف پول" : "مرکز اعلان‌ها"}</h2>{modal === "robot-deposit" && <p className="robot-invoice-subtitle">مبلغ سرمایه اولیه را وارد و روش پرداخت را انتخاب کن.</p>}</div><button className="icon-btn" onClick={() => setModal(null)}><X/></button></div>
       {modal === "robot-deposit" && <div className="transaction-form robot-deposit-invoice">
