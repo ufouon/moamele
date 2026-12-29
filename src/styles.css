@@ -5575,3 +5575,24 @@ button:disabled .button-loading-spinner{opacity:.9}
 .main-content .home-dashboard .home-welcome h1 .welcome-title{
   color:#f4f8ff!important;
 }
+
+
+/* Tighten the vertical space around the home date/time strip */
+.main-content:has(.home-dashboard) .home-dashboard{
+  padding-top:0;
+  gap:8px;
+}
+.main-content:has(.home-dashboard) .home-datetime{
+  margin-top:-7px;
+  margin-bottom:-3px;
+  padding:2px 8px;
+  line-height:1.2;
+}
+@media(max-width:390px){
+  .main-content:has(.home-dashboard) .home-dashboard{gap:7px}
+  .main-content:has(.home-dashboard) .home-datetime{
+    margin-top:-8px;
+    margin-bottom:-3px;
+    padding:1px 8px;
+  }
+}
