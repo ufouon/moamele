@@ -41,6 +41,7 @@ export default function App() {
   const [paymentTxid, setPaymentTxid] = useState("");
   const [paymentOrder, setPaymentOrder] = useState<any>(null);
   const [paymentBusy, setPaymentBusy] = useState(false);
+  const [onboardingStatus, setOnboardingStatus] = useState<any>(null);
   const [amount, setAmount] = useState("100");
   const [withdrawalSubmitError, setWithdrawalSubmitError] = useState(false);
   const [withdrawalAddress, setWithdrawalAddress] = useState("");
@@ -323,12 +324,12 @@ export default function App() {
     const webApp = (window as any).Telegram?.WebApp;
     return typeof webApp?.initData === "string" ? webApp.initData : "";
   };
-  const apiRequest = async (path: string, body?: unknown) => {
+  const apiRequest = async (path: string, body?: unknown, method?: "GET" | "POST" | "PUT") => {
     if (!API_BASE_URL) throw new Error("آدرس بک‌اند هنوز تنظیم نشده است.");
     const initData = telegramInitData();
     if (!initData) throw new Error("برای پرداخت، برنامه را از داخل تلگرام باز کن.");
     const response = await fetch(API_BASE_URL + path, {
-      method: body === undefined ? "GET" : "POST",
+      method: method || (body === undefined ? "GET" : "POST"),
       headers: { "Content-Type": "application/json", "X-Telegram-Init-Data": initData },
       ...(body === undefined ? {} : { body: JSON.stringify(body) })
     });
@@ -355,6 +356,13 @@ export default function App() {
       setPaymentOrder(order);
       if (order.status === "confirmed") {
         toast("پرداخت اولیه تأیید شد. این مرحله اشتراک را فعال نمی‌کند.");
+        try {
+          const status = await apiRequest("/api/onboarding/status");
+          setOnboardingStatus(status);
+          setPage("onboarding-status");
+        } catch (error) {
+          toast(error instanceof Error ? error.message : "دریافت وضعیت ثبت‌نام ناموفق بود.");
+        }
       } else if (order.status === "pending_confirmations") {
         toast("تراکنش پیدا شد؛ در انتظار تأیید شبکه هستیم.");
       } else if (order.status === "manual_review") {
@@ -591,6 +599,23 @@ export default function App() {
             <input id="payment-txid" className="payment-txid-input" dir="ltr" value={paymentTxid} onChange={event => setPaymentTxid(event.target.value)} placeholder="0x..."/>
             <p className="payment-verification-hint">شناسه تراکنش در شبکه BNB Smart Chain بررسی می‌شود. ثبت TXID به‌تنهایی به معنی تأیید پرداخت نیست.</p>
             <button type="button" className="primary-btn payment-verify-btn" onClick={verifyInitialPayment} disabled={!paymentTxid.trim() || paymentBusy || !paymentOrder?.order_id}>{paymentBusy ? "در حال بررسی..." : "ثبت و بررسی تراکنش"} <ArrowLeft size={17}/></button>
+          </section>
+        </div>}
+        {page === "onboarding-status" && <div className="subscription-checkout-page">
+          <div className="subhead checkout-subhead"><button className="back-btn" onClick={() => setPage("main")}><ArrowLeft size={18}/></button><b>ادامه ثبت‌نام</b></div>
+          <section className="payment-step-card">
+            <div className="payment-step-heading"><span>✓</span><div><b>پرداخت اولیه تأیید شد</b><small>برای فعال‌سازی اشتراک، مراحل بعدی را تکمیل کنید.</small></div></div>
+            <p className="payment-instruction">مرحله بعد: <b>{({
+              customer_profile: "ثبت اطلاعات کاربری",
+              license_fee_payment: "پرداخت هزینه صدور لایسنس (۴۰ دلار)",
+              license_code_issuance: "صدور کد لایسنس",
+              exchange_selection: "انتخاب صرافی",
+              api_token_fee_payment: "پرداخت هزینه API Token (۷۰ دلار)",
+              api_token_code_issuance: "صدور کد API Token",
+              trading_capital_payment: "واریز سرمایه اولیه (۱۰۰ تا ۱۰۰۰ دلار)",
+              awaiting_final_activation_review: "بررسی نهایی و فعال‌سازی اشتراک"
+            } as Record<string,string>)[onboardingStatus?.next_step] || "ادامه مراحل ثبت‌نام"}</b></p>
+            <p className="payment-verification-hint">پرداخت اولیه به‌تنهایی اشتراک را فعال نمی‌کند.</p>
           </section>
         </div>}
         {page === "user-panel" && <><div className="subhead user-panel-subhead"><button className="back-btn" onClick={() => setPage("main")}><ArrowLeft size={18}/></button><b>پنل کاربری</b></div>
