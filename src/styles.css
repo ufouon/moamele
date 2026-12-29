@@ -5157,3 +5157,50 @@ button:disabled .button-loading-spinner{opacity:.9}
   .main-content:has(.home-dashboard) .home-btc-heading{gap:7px}
   .main-content:has(.home-dashboard) .home-btc-change{min-width:0;padding:6px 7px}
 }
+
+
+/* Home page compact pass — reduce vertical footprint without changing content or layout structure */
+.main-content:has(.home-dashboard) .home-dashboard{gap:11px;padding-bottom:22px}
+.main-content:has(.home-dashboard) .home-datetime{padding:4px 10px}
+.main-content:has(.home-dashboard) .home-welcome{min-height:0;padding:13px 17px 12px;border-radius:19px}
+.main-content:has(.home-dashboard) .home-welcome h1{margin:0 0 2px;line-height:1.55}
+.main-content:has(.home-dashboard) .home-welcome p{line-height:1.7}
+.main-content:has(.home-dashboard) .home-info-card{min-height:106px;padding:10px 11px;gap:6px;border-radius:15px}
+.main-content:has(.home-dashboard) .home-info-heading{min-height:21px;line-height:1.5}
+.main-content:has(.home-dashboard) .home-dollar{line-height:1.35}
+.main-content:has(.home-dashboard) .home-market-card{padding:12px 13px;border-radius:17px}
+.main-content:has(.home-dashboard) .home-section-heading{margin-bottom:9px}
+.main-content:has(.home-dashboard) .home-section-heading h2{line-height:1.5}
+.main-content:has(.home-dashboard) .home-live-dot{padding:4px 7px}
+.main-content:has(.home-dashboard) .home-sentiment-copy{gap:9px;padding:10px;border-radius:12px}
+.main-content:has(.home-dashboard) .home-sentiment-value strong{font-size:17px}
+.main-content:has(.home-dashboard) .home-sentiment-bar{height:7px}
+.main-content:has(.home-dashboard) .home-sentiment-copy>span{line-height:1.8}
+.main-content:has(.home-dashboard) .home-sentiment-scale{margin-top:7px}
+.main-content:has(.home-dashboard) .home-movers-grid{gap:8px}
+.main-content:has(.home-dashboard) .home-mover-column{padding:8px 9px 6px}
+.main-content:has(.home-dashboard) .home-mover-title{min-height:20px;margin-bottom:6px}
+.main-content:has(.home-dashboard) .home-mover-row{min-height:27px;padding:5px 0}
+.main-content:has(.home-dashboard) .home-market-footnote{margin-top:7px;line-height:1.7}
+.main-content:has(.home-dashboard) .home-btc-chart-card{padding:13px 13px 11px}
+.main-content:has(.home-dashboard) .home-btc-heading{margin-bottom:10px}
+.main-content:has(.home-dashboard) .home-btc-summary{gap:7px;margin-bottom:8px}
+.main-content:has(.home-dashboard) .home-btc-summary-item{min-height:29px;padding:5px 8px}
+.main-content:has(.home-dashboard) .home-btc-chart-wrap{margin-top:8px;padding:7px 7px 5px}
+.main-content:has(.home-dashboard) .home-btc-chart{height:124px}
+.main-content:has(.home-dashboard) .home-chart-axis{margin-top:5px}
+.main-content:has(.home-dashboard) .home-btc-footer{margin-top:9px;padding-top:7px}
+.main-content:has(.home-dashboard) .home-pulse-card .home-pulse-status{min-width:106px;padding:7px 11px}
+.main-content:has(.home-dashboard) .home-pulse-detail{margin-top:8px;line-height:1.8}
+.main-content:has(.home-dashboard) .home-global-grid{gap:7px}
+.main-content:has(.home-dashboard) .home-global-grid>div{min-height:61px;padding:9px 10px;gap:5px}
+@media(max-width:390px){
+  .main-content:has(.home-dashboard) .home-dashboard{gap:10px;padding-bottom:18px}
+  .main-content:has(.home-dashboard) .home-welcome{padding:12px 13px 11px}
+  .main-content:has(.home-dashboard) .home-info-card{min-height:99px;padding:9px 9px}
+  .main-content:has(.home-dashboard) .home-market-card{padding:11px 11px}
+  .main-content:has(.home-dashboard) .home-sentiment-copy{padding:9px}
+  .main-content:has(.home-dashboard) .home-mover-column{padding:7px 7px 5px}
+  .main-content:has(.home-dashboard) .home-btc-chart{height:112px}
+  .main-content:has(.home-dashboard) .home-global-grid>div{min-height:57px;padding:8px}
+}
