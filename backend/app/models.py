@@ -18,7 +18,7 @@ class PaymentOrder(Base):
     telegram_user_id: Mapped[int] = mapped_column(Integer, index=True, nullable=False)
     plan_id: Mapped[str] = mapped_column(String(20), nullable=False)
     purpose: Mapped[str] = mapped_column(String(32), default="initial_plan", nullable=False, index=True)
-    amount_atomic: Mapped[int] = mapped_column(nullable=False)
+    amount_atomic: Mapped[str] = mapped_column(String(78), nullable=False)
     chain_id: Mapped[int] = mapped_column(Integer, nullable=False)
     token_contract: Mapped[str] = mapped_column(String(42), nullable=False)
     receiving_address: Mapped[str] = mapped_column(String(42), nullable=False)
