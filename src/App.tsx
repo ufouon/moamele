@@ -584,16 +584,6 @@ export default function App() {
     {notice && <div className="toast"><BadgeCheck size={17}/>{notice}</div>}
     <footer className="footer-note">MOAMELE © 2027 <span>نسخه اولیه · Demo</span></footer>
   </div>;
-}+value}</button>)}</div>
-        {robotWalletError && <p className="withdrawal-insufficient-error" role="alert" aria-live="polite">{robotWalletError}</p>}
-        <div className="transaction-summary"><span>موجودی قابل انتقال</span><b>{money(robotInitialCapital + robotTotalProfit)}</b></div>
-        <button className="primary-btn transaction-submit" disabled={loadingAction==="robot-transfer"} onClick={() => {
-          const value=Number(amount);
-          if (!Number.isFinite(value) || value<=0 || value>robotInitialCapital+robotTotalProfit) {setRobotWalletError("مبلغ واردشده از موجودی قابل انتقال بیشتر است.");return;}
-          if (activePlan) {setRobotWalletError("ربات درحال معامله است؛ برای برداشت تا پایان دوره معاملاتی منتظر بمانید.");return;}
-          runWithButtonLoading("robot-transfer",()=>{setRobotInitialCapital(v=>Math.max(0,v-value));setRobotWalletPrincipal(v=>Math.max(0,v-value));setWalletBalance(v=>v+value);setModal(null);toast("مبلغ به کیف پول من منتقل شد.");});
-        }}>{loadingAction==="robot-transfer" ? <><span className="button-loading-spinner"/> در حال انتقال...</> : <>ثبت درخواست انتقال <ArrowLeft size={17}/></>}</button>
-      </div>}
       {(modal === "deposit" || modal === "withdraw" || modal === "transfer") && <div className="transaction-form">
         <div className="transaction-intro"><span className="transaction-intro-icon">{modal === "deposit" ? <Plus size={19}/> : <ArrowUpLeft size={19}/>}</span><div><b>{modal === "deposit" ? "افزایش موجودی کیف پول" : "انتقال وجه از کیف پول"}</b><p>{modal === "deposit" ? "مبلغ شارژ را وارد کن." : "مبلغ برداشت را وارد کن."}</p></div></div>
         <div className="transaction-amount-label"><label className="field-label" htmlFor="transaction-amount">مبلغ</label><span>USD</span></div>
