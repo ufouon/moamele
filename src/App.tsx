@@ -45,6 +45,9 @@ export default function App() {
   const [selectedWithdrawalId, setSelectedWithdrawalId] = useState<string | null>(null);
   const [showWithdrawalDetails, setShowWithdrawalDetails] = useState(false);
   const [confirmCancelId, setConfirmCancelId] = useState<string | null>(null);
+  const [robotWalletPrincipal, setRobotWalletPrincipal] = useState<number>(() => { try { return Math.max(0, Number(localStorage.getItem("moamele-robot-wallet") || 0)); } catch { return 0; } });
+  const [robotTotalProfit] = useState<number>(0);
+  const [robotWalletError, setRobotWalletError] = useState("");
   const [walletBalance, setWalletBalance] = useState<number>(() => {
     try { return Math.max(0, Number(localStorage.getItem("moamele-wallet-balance") || 0)); } catch { return 0; }
   });
@@ -58,9 +61,10 @@ export default function App() {
   const selectedWithdrawal = withdrawalRequests.find(request => request.id === selectedWithdrawalId) || null;
   useEffect(() => { localStorage.setItem("moamele-withdrawal-requests", JSON.stringify(withdrawalRequests)); }, [withdrawalRequests]);
   useEffect(() => { localStorage.setItem("moamele-wallet-balance", String(walletBalance)); }, [walletBalance]);
+  useEffect(() => { localStorage.setItem("moamele-robot-wallet", String(robotWalletPrincipal)); }, [robotWalletPrincipal]);
   useEffect(() => { localStorage.setItem("moamele-referral-pending", String(referralPending)); }, [referralPending]);
   useEffect(() => { localStorage.setItem("moamele-referral-received", String(referralReceived)); }, [referralReceived]);
-  const [modal, setModal] = useState<"plan" | "deposit" | "withdraw" | "transfer" | "notifications" | null>(null);
+  const [modal, setModal] = useState<"plan" | "deposit" | "withdraw" | "transfer" | "robot-deposit" | "robot-withdraw" | "notifications" | null>(null);
   const [transactionFilter, setTransactionFilter] = useState<"all" | "deposit" | "withdraw" | "subscription">("all");
   const transactionAmountNumber = Number(amount);
   const transactionAmountValid = amount.trim() !== "" && Number.isFinite(transactionAmountNumber) && transactionAmountNumber >= 20 && transactionAmountNumber <= 1000;
@@ -480,11 +484,20 @@ export default function App() {
             <div className={"user-panel-status" + (activePlan ? " is-active" : "")}><span>وضعیت:</span><strong>{activePlan ? "فعال" : "غیر فعال"}{activePlan && <i/>}</strong></div>
           </section>
           <section className="user-performance-card">
-            <div className="user-performance-heading"><div><span className="eyebrow">TRADING PERFORMANCE</span><h2>مجموع سود و زیان</h2><p>عملکرد معاملاتی</p></div><div className="user-performance-total"><strong>—</strong><small>(Total) کل</small></div></div>
+            <div className="user-performance-heading"><div><span className="eyebrow">TRADING PERFORMANCE</span><h2>مجموع سود و زیان</h2><p>عملکرد معاملاتی</p></div><div className="user-performance-total"><strong>{money(robotTotalProfit)}</strong><small>(Total) کل</small></div></div>
             <div className="user-performance-grid">
-              <div className="user-performance-metric"><span><History size={13}/> ۷ روز اخیر</span><strong>—</strong><small>عملکرد هفتگی</small></div>
-              <div className="user-performance-metric"><span><CalendarDays size={13}/> امروز</span><strong>—</strong><small>عملکرد امروز</small></div>
+              <div className="user-performance-metric"><span><History size={13}/> ۷ روز اخیر</span><strong>—</strong></div>
+              <div className="user-performance-metric"><span><CalendarDays size={13}/> امروز</span><strong>—</strong></div>
             </div>
+          </section>
+          <section className="wallet-card wallet-overview robot-wallet-card">
+            <div className="wallet-top"><span><Wallet size={16}/> کیف پول ربات معامله‌گر</span><span className="wallet-secure"><ShieldCheck size={13}/></span></div>
+            <div className="wallet-balance-row"><span className="balance-label">موجودی</span><strong className="wallet-total">{money(robotWalletPrincipal + robotTotalProfit)}</strong></div>
+            <div className="wallet-actions">
+              <button onClick={() => {setAmount("100");setRobotWalletError("");setModal("robot-deposit");}}><Plus size={17}/> شارژ کیف پول</button>
+              <button onClick={() => {setAmount("100");setRobotWalletError("");setModal("robot-withdraw");}}><ArrowUpLeft size={17}/> برداشت به کیف پول من</button>
+            </div>
+            <p className="robot-wallet-hint">موجودی شامل شارژ کیف پول و مجموع سود معاملات ربات است.</p>
           </section>
         </>}
  
@@ -498,9 +511,25 @@ export default function App() {
       </>}
     </main>
     <BottomNav/>
-    {modal && <div className={`modal-backdrop ${modal === "notifications" ? "notifications-backdrop" : ""} ${modal === "deposit" || modal === "withdraw" ? "transaction-modal-backdrop" : ""}`} onClick={() => setModal(null)}><div className={`modal ${modal === "notifications" ? "notifications-modal" : ""} ${modal === "plan" ? "plan-detail-modal" : ""}`} onClick={e => e.stopPropagation()}><div className="modal-head"><div>{modal !== "notifications" && modal !== "deposit" && modal !== "withdraw" && modal !== "plan" && <span className="eyebrow">MOAMELE</span>}<h2>{modal === "plan" ? selected.name : modal === "deposit" ? "شارژ کیف پول" : modal === "withdraw" ? "درخواست برداشت" : modal === "transfer" ? "انتقال به کیف پول" : "مرکز اعلان‌ها"}</h2></div><button className="icon-btn" onClick={() => setModal(null)}><X/></button></div>
+    {modal && <div className={`modal-backdrop ${modal === "notifications" ? "notifications-backdrop" : ""} ${modal === "deposit" || modal === "withdraw" ? "transaction-modal-backdrop" : ""}`} onClick={() => setModal(null)}><div className={`modal ${modal === "notifications" ? "notifications-modal" : ""} ${modal === "plan" ? "plan-detail-modal" : ""}`} onClick={e => e.stopPropagation()}><div className="modal-head"><div>{modal !== "notifications" && modal !== "deposit" && modal !== "withdraw" && modal !== "plan" && <span className="eyebrow">MOAMELE</span>}<h2>{modal === "plan" ? selected.name : modal === "deposit" ? "شارژ کیف پول" : modal === "withdraw" ? "درخواست برداشت" : modal === "robot-deposit" ? "شارژ کیف پول ربات معامله‌گر" : modal === "robot-withdraw" ? "برداشت به کیف پول من" : modal === "transfer" ? "انتقال به کیف پول" : "مرکز اعلان‌ها"}</h2></div><button className="icon-btn" onClick={() => setModal(null)}><X/></button></div>
       {modal === "notifications" && <div className="notification-list"><div className="notification-item"><span className="notification-icon"><Bell size={17}/></span><div><b>مرکز اعلان‌ها فعال شد</b><p>از این بخش می‌توانی اطلاعیه‌ها و پیام‌های مهم پلتفرم را مشاهده کنی.</p></div></div></div>}
        {modal === "plan" && <><div className={`plan-detail-hero ${selected.tone}`}><div className="plan-detail-identity"><div><span className="eyebrow">MOAMELE SUBSCRIPTION</span><h2>{selected.name}</h2><p>{selected.id === "starter" ? "شروع هوشمند مسیر معامله‌گری" : selected.id === "pro" ? "تعادل حرفه‌ای برای معامله‌گری" : "تجربه پیشرفته تحلیل و معامله‌گری"}</p></div><img src={selected.id === "starter" ? "https://raw.githubusercontent.com/ufouon/moamele/18dec6cb06cd72a8c66d9956c0d69eec138b7627/MOAMELE-starter.PNG" : selected.id === "pro" ? "https://raw.githubusercontent.com/ufouon/moamele/cc27fdd403460c6f2217ded47b285bc8222c41b1/MOAMELE-pro.PNG" : "https://raw.githubusercontent.com/ufouon/moamele/4e4f20b839b5cd017fa42e1691aafa84bf301324/MOAMELE-elite.PNG"} alt={`${selected.name} mascot`} /></div><div className="plan-detail-price"><strong>{money(selected.price)}</strong><span>USD <i/> ۳۰ روز اشتراک</span></div></div><div className="plan-detail-section-title"><span>شاخص‌های پلن</span><small>PLAN OVERVIEW</small></div><div className="plan-detail-metrics"><div className="plan-detail-metric"><span>تارگت روزانه</span><b className="modal-numeric" dir="ltr">≈ {selected.daily}</b></div><div className="plan-detail-metric"><span>وین‌ریت</span><b className="modal-numeric" dir="ltr">≈ {selected.winRate}</b></div><div className="plan-detail-metric plan-detail-metric-wide"><span>بازده تقریبی</span><b className="plan-return-range" dir="rtl"><span className="return-value" dir="ltr">{selected.monthly.replace("بازده تقریبی: ","").split(" تا ")[0]}</span><span className="return-connector" dir="rtl">تا</span><span className="return-value" dir="ltr">{selected.monthly.replace("بازده تقریبی: ","").split(" تا ")[1]}</span></b></div></div><div className="risk-note"><ShieldCheck size={17}/><span>بازده تقریبی، برآورد عملکرد در طول دوره اشتراک است و سود تضمین‌شده نیست.</span></div><button className="primary-btn" onClick={() => {setModal(null);setPage("activation")}}>ادامه و ثبت سفارش <ArrowLeft size={17}/></button></>}
+      {(modal === "robot-deposit" || modal === "robot-withdraw") && <div className="transaction-form">
+        <div className="transaction-intro"><span className="transaction-intro-icon">{modal === "robot-deposit" ? <Plus size={19}/> : <ArrowUpLeft size={19}/>}</span><div><b>{modal === "robot-deposit" ? "افزایش موجودی کیف پول ربات" : "انتقال موجودی به کیف پول من"}</b><p>{modal === "robot-deposit" ? "مبلغ شارژ را بین ۱۰۰ تا ۱۰۰۰ دلار وارد کن." : "مبلغ موردنظر برای انتقال به کیف پول حساب را وارد کن."}</p></div></div>
+        <div className="transaction-amount-label"><label className="field-label" htmlFor="robot-transaction-amount">مبلغ</label><span>USD</span></div>
+        <div className="transaction-amount-wrap"><span>$</span><input id="robot-transaction-amount" className="field transaction-amount" type="number" min="100" max="1000" step="0.01" value={amount} onChange={e => {setAmount(e.target.value);setRobotWalletError("");}} placeholder="100.00"/></div>
+        <div className="amount-presets">{[100,250,500,1000].map(value => <button type="button" className={Number(amount)===value?"selected":""} onClick={() => {setAmount(String(value));setRobotWalletError("");}} key={value}>${value}</button>)}</div>
+        {robotWalletError && <p className="withdrawal-insufficient-error" role="alert">{robotWalletError}</p>}
+        {modal === "robot-deposit" && <p className="transaction-hint"><ShieldCheck size={15}/> حداقل شارژ ۱۰۰ دلار و حداکثر ۱۰۰۰ دلار</p>}
+        <div className="transaction-summary"><span>نوع درخواست</span><b>{modal === "robot-deposit" ? "شارژ کیف پول ربات" : "برداشت به کیف پول من"}</b><span>موجودی فعلی</span><b>{money(robotWalletPrincipal + robotTotalProfit)}</b></div>
+        <button className="primary-btn transaction-submit" onClick={() => {
+          const value=Number(amount);
+          if (!Number.isFinite(value) || (modal === "robot-deposit" && (value < 100 || value > 1000)) || (modal === "robot-withdraw" && (value <= 0 || value > robotWalletPrincipal + robotTotalProfit))) {setRobotWalletError(modal === "robot-deposit" ? "مبلغ شارژ باید بین ۱۰۰ تا ۱۰۰۰ دلار باشد." : "مبلغ واردشده از موجودی قابل برداشت بیشتر است.");return;}
+          if (modal === "robot-withdraw" && activePlan) {setRobotWalletError("ربات درحال معامله است؛ برای برداشت تا پایان دوره معاملاتی منتظر بمانید.");return;}
+          if (modal === "robot-deposit") {setRobotWalletPrincipal(v=>v+value);setModal(null);toast("موجودی کیف پول ربات به‌روزرسانی شد.");}
+          else {setRobotWalletPrincipal(v=>Math.max(0,v-value));setWalletBalance(v=>v+value);setModal(null);toast("مبلغ به کیف پول من منتقل شد.");}
+        }}>{modal === "robot-deposit" ? "ثبت شارژ" : "ثبت درخواست برداشت"} <ArrowLeft size={17}/></button>
+      </div>}
       {(modal === "deposit" || modal === "withdraw" || modal === "transfer") && <div className="transaction-form">
         <div className="transaction-intro"><span className="transaction-intro-icon">{modal === "deposit" ? <Plus size={19}/> : <ArrowUpLeft size={19}/>}</span><div><b>{modal === "deposit" ? "افزایش موجودی کیف پول" : "انتقال وجه از کیف پول"}</b><p>{modal === "deposit" ? "مبلغ شارژ را وارد کن." : "مبلغ برداشت را وارد کن."}</p></div></div>
         <div className="transaction-amount-label"><label className="field-label" htmlFor="transaction-amount">مبلغ</label><span>USD</span></div>
