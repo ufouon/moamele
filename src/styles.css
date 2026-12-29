@@ -5626,3 +5626,18 @@ button:disabled .button-loading-spinner{opacity:.9}
     transform:translateY(2px);
   }
 }
+
+
+/* Right-align both lines in the home welcome card */
+.main-content .home-dashboard .home-welcome h1{
+  justify-content:flex-start!important;
+  text-align:right!important;
+}
+.main-content .home-dashboard .home-welcome h1 .welcome-title{
+  text-align:right!important;
+}
+.main-content .home-dashboard .home-welcome p{
+  text-align:right!important;
+  margin-right:0!important;
+  margin-left:0!important;
+}
