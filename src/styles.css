@@ -4198,3 +4198,12 @@ html body #root .app-shell > .modal-backdrop.notifications-backdrop > .modal.not
 .robot-performance-day.is-loss{background:linear-gradient(145deg,rgba(174,54,78,.4),rgba(105,34,60,.32));border-color:rgba(255,133,155,.32);color:#ffabb8}
 .robot-performance-day.is-pending{background:rgba(6,24,54,.36);border:1px dashed rgba(137,174,216,.2);opacity:.72}
 @media(max-width:390px){.robot-daily-performance{padding:15px 12px}.robot-daily-overview{padding:10px;gap:7px}.robot-daily-stats{gap:4px}.robot-daily-stat{min-width:43px;padding:6px 4px}.robot-daily-return>strong{font-size:23px}.robot-performance-days{gap:5px}.robot-performance-day{min-height:47px}}
+
+
+/* Remove duplicate performance summaries and keep a clean hierarchy */
+.user-performance-return-line{display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding:10px 12px;border-radius:12px;background:rgba(5,25,58,.42);border:1px solid rgba(117,180,239,.16)}
+.user-performance-return-line span{font-size:11px;color:#a8c0df}
+.user-performance-return-line strong{font-size:17px;font-weight:800;direction:ltr}
+.user-performance-return-line strong.positive{color:#65e4b1}
+.user-performance-return-line strong.negative{color:#ff879b}
+.robot-daily-performance .robot-daily-topline{margin-bottom:14px}
