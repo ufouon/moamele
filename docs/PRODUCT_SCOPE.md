@@ -31,6 +31,17 @@ All real balances must eventually be derived from verified transactions and trus
 - Withdrawal requests: proposed limits $20 minimum and $1,000 maximum; admin review and explicit paid/rejected status with rejection reason.
 - Wallet subscription payment is planned. Insufficient balance should prompt the user to top up.
 
+## Multi-step subscription onboarding (owner-confirmed)
+
+- A plan's initial payment (STARTER $20, PRO $45, ELITE $85) is only the first milestone in a longer onboarding journey.
+- Verifying the initial payment does not activate the subscription or grant subscription entitlements.
+- The user must proceed through additional owner-defined information-collection and payment stages.
+- Exact later stages, their order, data requirements, fees, validation, and final activation conditions will be supplied by the product owner; do not infer or hardcode them.
+- Payment orders, onboarding journey progress, and active subscription entitlements must be separate domain records and states.
+- Subscription activation is deferred until all required stages and checks are complete.
+
+See `docs/SUBSCRIPTION_ONBOARDING.md` for the domain guardrails.
+
 ## Trading and activation (not implemented)
 - User chooses one of three exchanges during onboarding.
 - Exchange accounts, deposits, orders, P&L and subscription activation require real integrations and compliance/security review.
