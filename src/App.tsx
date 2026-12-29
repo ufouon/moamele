@@ -444,18 +444,18 @@ export default function App() {
       {tab === "bot" && <>{page === "main" && <><section className="hero-card bot-hero bot-hero-signature bot-intro-card">
           <div className="bot-signature-top">
             <div className="bot-signature-visual" aria-hidden="true"><span className="bot-signature-orbit bot-signature-orbit-one"/><span className="bot-signature-orbit bot-signature-orbit-two"/><span className="bot-signature-dot bot-signature-dot-one"/><span className="bot-signature-dot bot-signature-dot-two"/><div className="bot-signature-core"><Bot size={42}/></div></div>
-            <div className="bot-signature-copy"><span className="eyebrow">MOAMELE · TRADING ASSISTANT</span><h1>دستیار هوشمند معامله‌گری</h1><div className="bot-signature-lockup"><span>MOAMELE</span><small>V.1</small></div></div>
+            <div className="bot-signature-copy"><span className="eyebrow">MOAMELE · TRADING ASSISTANT</span><h1>دستیار هوشمند معامله‌گر</h1><div className="bot-signature-lockup"><span>MOAMELE</span><small>V.1</small></div></div>
           </div>
-          <p>ابزارهای هوشمند برای شناخت بهتر بازار؛ از تحلیل نمودار و بررسی فرصت‌ها تا مدیریت تجربه معاملاتی، همه در یک محیط یکپارچه.</p>
-          <div className="bot-intro-foot"><span><ShieldCheck size={14}/> تصمیم نهایی همیشه با شماست</span><span><Sparkles size={14}/> طراحی‌شده برای بازار رمزارز</span></div>
+          <p>ربات معامله‌گر یک سیستم هوشمند در بازار رمزارز است که با بهره‌گیری از هوش مصنوعی و ابزارهای تحلیلی، به‌صورت خودکار بازار را تحلیل کرده و با دقت بالا استراتژی‌های معاملاتی را اجرا می‌کند.</p>
+          <div className="bot-intro-foot"><span><ShieldCheck size={14}/> تصمیم نهایی همیشه با شماست</span></div>
         </section>
         <section className="section bot-subscription-section">
           <div className="section-title"><div className="subscription-heading"><span className="eyebrow">YOUR ACCESS</span><div className="subscription-heading-line"><h2>وضعیت اشتراک</h2><span className="status inactive subscription-status-badge"><i aria-hidden="true"/>بدون اشتراک</span></div></div></div>
           <div className="subscription-card">
-            <div className="subscription-card-top"><span className="subscription-icon"><CreditCard size={19}/></span><div><b>هنوز پلنی فعال نکرده‌ای</b><span>پلن مناسب خودت را انتخاب کن و جزئیات دسترسی را پیش از ثبت سفارش ببین.</span></div></div>
+            <div className="subscription-card-top"><span className="subscription-icon"><CreditCard size={19}/></span><div><b>پلنی فعال نیست</b><span>پلن مناسب خودت را انتخاب کن و جزئیات دسترسی را پیش از ثبت سفارش ببین.</span></div></div>
             <div className="subscription-benefits">
-              <div><Clock3 size={15}/><span>اعتبار هر اشتراک: ۳۰ روز</span></div>
-              <div><BadgeCheck size={15}/><span>مدیریت اشتراک از پنل کاربری</span></div>
+              <div><Clock3 size={15}/><span>اعتبار اشتراک: ۳۰ روز</span></div>
+              <div><BadgeCheck size={15}/><span>پشتیبانی و راهنمایی در مسیر استفاده از ربات</span></div>
             </div>
             <button className="outline-wide" onClick={() => {setTab("bot");setPage("subscriptions")}}>بررسی پلن‌ها و انتخاب اشتراک <ChevronLeft size={17}/></button>
             <button className="user-panel-entry" onClick={() => {setTab("bot");setPage("user-panel")}}><UserRound size={17}/> ورود به پنل کاربری <ArrowLeft size={16}/></button>
@@ -470,7 +470,7 @@ export default function App() {
             <article className="bot-capability-card"><span><Bot size={19}/></span><div><b>دستیار معاملاتی</b><small>تجربه‌ای یکپارچه برای استفاده از ابزارهای MOAMELE</small></div></article>
             <article className="bot-capability-card"><span><ShieldCheck size={19}/></span><div><b>مدیریت حساب</b><small>مشاهده وضعیت اشتراک و پیگیری اطلاعات حساب</small></div></article>
           </div>
-          <p className="bot-capabilities-note">دسترسی به قابلیت‌ها بر اساس پلن فعال و وضعیت راه‌اندازی هر سرویس تعیین می‌شود.</p>
+          
         </section></>}
         {page === "subscriptions" && <div className="subscriptions-page"><div className="subhead subscriptions-subhead"><button className="back-btn" onClick={() => {setTab("bot");setPage("main");}}><ArrowLeft size={18}/></button></div><div className="page-intro"><h1>پلن اشتراک</h1><p>تجربه معاملاتی متناسب با سطح و هدف خودت را انتخاب کن.</p></div><div className="plan-list">{plans.map(p => <button key={p.id} className={"plan-card " + p.tone} onClick={() => openPlan(p)}><div className="plan-index"><img src={p.id === "starter" ? "https://raw.githubusercontent.com/ufouon/moamele/18dec6cb06cd72a8c66d9956c0d69eec138b7627/MOAMELE-starter.PNG" : p.id === "pro" ? "https://raw.githubusercontent.com/ufouon/moamele/cc27fdd403460c6f2217ded47b285bc8222c41b1/MOAMELE-pro.PNG" : "https://raw.githubusercontent.com/ufouon/moamele/4e4f20b839b5cd017fa42e1691aafa84bf301324/MOAMELE-elite.PNG"} alt={`${p.name} icon`} /></div><div className="plan-info"><div className="plan-heading"><b>{p.name}</b><small className="plan-tagline">{p.id === "starter" ? "شروع هوشمند" : p.id === "pro" ? "معامله‌گری حرفه‌ای" : "قدرت تحلیل پیشرفته"}</small></div><div className="plan-daily"><span>تارگت روزانه</span><strong>≈ {p.daily}</strong></div><div className="plan-winrate"><span>وین‌ریت</span><strong>≈ {p.winRate}</strong></div><div className="plan-return">{p.monthly}</div></div><div className="plan-price-wrap"><div className="plan-price"><strong>{money(p.price)}</strong><small>USD</small><ChevronLeft size={17}/></div></div></button>)}</div><div className="plan-period-note"><p>مدت اعتبار تمامی پلن‌ها ۳۰ روز است.</p></div></div>}
         {page === "activation" && <><Back title="فرآیند فعال‌سازی"/><div className="page-intro"><span className="eyebrow">ACTIVATION</span><h1>راه‌اندازی اشتراک</h1><p>این بخش در نسخه اولیه صرفاً مسیر مراحل بعدی را نشان می‌دهد.</p></div><div className="steps">{["انتخاب صرافی","تکمیل اطلاعات حساب","پرداخت سرمایه اولیه","بررسی و شروع سرویس"].map((s, i) => <div className="step" key={s}><div className="step-num">{i + 1}</div><div><b>{s}</b><span>{i === 0 ? "انتخاب یکی از صرافی‌های پشتیبانی‌شده" : "جزئیات این مرحله در ادامه پروژه تکمیل می‌شود"}</span></div><ChevronLeft size={18}/></div>)}</div><div className="notice-box"><CircleHelp size={18}/><span>هیچ حساب صرافی یا معامله واقعی در این نمونه ایجاد نمی‌شود.</span></div></>}
