@@ -4326,7 +4326,7 @@ button:disabled .button-loading-spinner{opacity:.9}
 .user-performance-card .user-performance-total>strong{
   display:block;
   margin:0;
-  transform:none!important;
+  transform:translateY(4px)!important;
   line-height:1.2;
 }
 .user-performance-card .user-performance-total>small{
