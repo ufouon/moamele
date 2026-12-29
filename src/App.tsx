@@ -466,8 +466,8 @@ export default function App() {
           <div className="bot-capabilities-grid">
             <article className="bot-capability-card"><span><Sparkles size={19}/></span><div><b>تحلیل هوشمند بازار</b><small>بررسی ساختار و شرایط بازار با ابزارهای هوش مصنوعی</small></div></article>
             <article className="bot-capability-card"><span><Bot size={19}/></span><div><b>موتور معاملاتی هوشمند</b><small>معاملات خودکار بدون نیاز به دخالت کاربر</small></div></article>
+            <article className="bot-capability-card"><span><Wallet size={19}/></span><div><b>مدیریت هوشمند پرتفوی</b><small>معامله خودکار روی چندین ارز و تخصیص هوشمند سرمایه</small></div></article>
             <article className="bot-capability-card"><span><DollarSign size={19}/></span><div><b>مدیریت سرمایه حرفه‌ای</b><small>محاسبه و کنترل ریسک معاملات بر اساس سرمایه</small></div></article>
-            <article className="bot-capability-card"><span><Wallet size={19}/></span><div><b>مدیریت هوشمند پرتفوی</b><small>معامله خودکار روی چندین ارز دیجیتال و تخصیص هوشمند سرمایه</small></div></article>
           </div>
           
         </section></>}
