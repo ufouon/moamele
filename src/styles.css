@@ -6033,3 +6033,107 @@ button:disabled .button-loading-spinner{opacity:.9}
   .checkout-method-icon{width:39px;height:39px;flex-basis:39px}
   .checkout-method-copy b{font-size:12px}
 }
+
+
+/* Compact checkout layout: keep the order summary and payment actions together */
+.subscription-checkout-page{
+  width:min(100%,520px);
+  margin:8px auto 18px;
+  padding:0 12px 18px;
+  gap:12px;
+}
+.checkout-subhead{margin:0 0 2px}
+.subscription-checkout-product{
+  display:grid;
+  grid-template-columns:104px minmax(0,1fr);
+  grid-template-areas:
+    "art identity"
+    "meta meta"
+    "amount amount";
+  align-items:center;
+  column-gap:12px;
+  row-gap:10px;
+  padding:13px;
+  border-radius:21px;
+}
+.checkout-product-art{
+  grid-area:art;
+  width:104px;
+  height:112px;
+  margin:0;
+  border-radius:15px;
+}
+.checkout-product-art img{width:105px;height:105px}
+.checkout-product-eyebrow{grid-area:identity;align-self:end;font-size:8px;letter-spacing:1.2px}
+.subscription-checkout-product h1{
+  grid-area:identity;
+  align-self:center;
+  justify-self:start;
+  margin:18px 0 0;
+  font-size:25px;
+  line-height:1.2;
+}
+.checkout-product-title{
+  grid-area:identity;
+  align-self:end;
+  margin:0 0 2px;
+  font-size:10px;
+  text-align:right;
+  line-height:1.6;
+}
+.checkout-product-meta{
+  grid-area:meta;
+  padding:8px 7px;
+  gap:10px;
+  border-radius:12px;
+  font-size:9px;
+}
+.checkout-product-meta svg{width:15px;height:15px}
+.checkout-product-meta i{height:17px}
+.checkout-amount-row{
+  grid-area:amount;
+  margin-top:0;
+  padding:10px 12px;
+  border-radius:13px;
+}
+.checkout-amount-row span{font-size:11px}
+.checkout-amount-row strong{font-size:24px}
+.checkout-methods-heading{padding:0 2px}
+.checkout-methods-heading b{font-size:13px}
+.checkout-methods-heading span{font-size:7px}
+.checkout-methods{gap:9px}
+.checkout-method{
+  min-height:59px;
+  padding:8px 12px;
+  border-radius:14px;
+  gap:10px;
+}
+.checkout-method.wallet{
+  border:1px solid rgba(105,185,245,.42);
+  background:linear-gradient(145deg,rgba(18,55,102,.96),rgba(8,31,69,.98));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.1);
+}
+.checkout-method.gateway{
+  background:linear-gradient(105deg,#0879db 0%,#087bbd 52%,#08a9bd 100%);
+}
+.checkout-method-icon{
+  width:37px;height:37px;flex-basis:37px;border-radius:11px;
+}
+.checkout-method-icon svg{width:20px;height:20px}
+.checkout-method-copy{gap:2px}
+.checkout-method-copy b{font-size:12px}
+.checkout-method-copy small{font-size:8px}
+.checkout-method-arrow{width:16px;height:16px}
+@media(max-width:390px){
+  .subscription-checkout-page{padding-left:9px;padding-right:9px;gap:10px}
+  .subscription-checkout-product{grid-template-columns:88px minmax(0,1fr);padding:11px;column-gap:9px;row-gap:8px}
+  .checkout-product-art{width:88px;height:98px}
+  .checkout-product-art img{width:91px;height:91px}
+  .subscription-checkout-product h1{font-size:22px;margin-top:16px}
+  .checkout-product-title{font-size:9px}
+  .checkout-product-meta{font-size:8px;gap:7px}
+  .checkout-amount-row{padding:9px 10px}
+  .checkout-amount-row strong{font-size:22px}
+  .checkout-method{min-height:55px;padding:7px 10px}
+  .checkout-method-copy b{font-size:11px}
+}
