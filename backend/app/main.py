@@ -179,7 +179,9 @@ def issue_api_token_code(order_id: str, user: dict = Depends(require_telegram_us
         "selected_exchange": credentials.selected_exchange,
         "issued_at": credentials.api_token_issued_at.isoformat(),
     }
-\n\n@app.get("/health")
+
+
+@app.get("/health")
 def health():
     return {"status": "ok", "service": "moamele-payment-api"}
 
