@@ -4145,3 +4145,23 @@ html body #root .app-shell > .modal-backdrop.notifications-backdrop > .modal.not
 .user-performance-metric>strong{margin:6px 0 2px}
 .robot-wallet-card{margin-top:14px}
 .robot-wallet-hint{margin:10px 2px 0;color:#8daacb;font-size:9px;line-height:1.7;text-align:center}
+
+
+/* Unified robot wallet and performance cards */
+.robot-wallet-card,.user-performance-card{margin-top:14px;padding:16px;border:1px solid rgba(91,177,242,.38);border-radius:22px;background:radial-gradient(ellipse at 90% 0%,rgba(28,108,190,.25),transparent 46%),linear-gradient(145deg,rgba(18,55,111,.94),rgba(5,25,66,.98));box-shadow:inset 0 1px rgba(255,255,255,.08),0 14px 32px rgba(0,0,0,.16)}
+.robot-wallet-card{margin-top:0}
+.user-performance-heading{margin-bottom:10px}
+.user-performance-grid{gap:7px}
+.user-performance-metric{padding:9px 7px}
+.user-performance-metric>strong{margin:6px 0 2px}
+.robot-daily-performance{margin-top:14px}
+.robot-daily-count{color:#8bdcff;font-size:12px;font-weight:700}
+.robot-performance-days{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+.robot-performance-day{min-width:0;min-height:54px;padding:6px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:1px solid rgba(117,180,239,.22);border-radius:10px;background:rgba(5,34,81,.72)}
+.robot-performance-day small{font-size:9px;color:#a9c5e5}
+.robot-performance-day b{font-size:10px;direction:ltr}
+.robot-performance-day.is-win{background:rgba(25,150,106,.2);border-color:rgba(68,221,157,.45);color:#72e8b5}
+.robot-performance-day.is-loss{background:rgba(194,59,76,.18);border-color:rgba(255,111,130,.4);color:#ff9eaa}
+.robot-performance-day.is-pending{opacity:.55;color:#93a9c6}
+.robot-wallet-hint{margin:10px 2px 0;color:#8daacb;font-size:9px;line-height:1.7;text-align:center}
+@media(max-width:380px){.robot-performance-days{gap:5px}.robot-performance-day{min-height:48px}}
