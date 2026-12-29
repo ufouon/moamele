@@ -4117,3 +4117,21 @@ html body #root .app-shell > .modal-backdrop.notifications-backdrop > .modal.not
 
 /* Slightly lower the footer copyright */
 .footer-note{bottom:76px}
+
+
+/* User panel refinements: title on the right, back control on the left,
+   compact inactive pill, and a two-period performance layout. */
+.user-panel-subhead{display:flex;align-items:center;justify-content:space-between;direction:ltr}
+.user-panel-subhead>b{direction:rtl}
+.user-panel-plan>span,.user-panel-status>span{font-size:11px;color:#9eb8d7}
+.user-panel-status:not(.is-active)>strong{
+  padding:5px 11px;
+  border:1px solid rgba(255,113,130,.35);
+  border-radius:999px;
+  background:rgba(255,113,130,.09);
+}
+.user-performance-heading{gap:12px}
+.user-performance-total{min-width:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.user-performance-total>strong{color:#72e4c1;font-size:23px;line-height:1.2;font-weight:800}
+.user-performance-total>small{color:#a9c5e5;font-size:10px}
+.user-performance-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
