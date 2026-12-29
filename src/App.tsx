@@ -515,22 +515,10 @@ export default function App() {
           </section>
           <section className="user-performance-card">
             <div className="user-performance-heading"><div><span className="eyebrow">TRADING PERFORMANCE</span><h2>مجموع سود و زیان</h2><p>عملکرد تجمعی دوره اشتراک</p></div><div className="user-performance-total"><strong>{money(robotTotalProfit)}</strong><small>(Total) کل</small></div></div>
-            <div className="user-performance-grid">
-              <div className="user-performance-metric"><span><History size={13}/> بازده کل دوره</span><strong>{robotPerformance.totalPercent.toFixed(2)}٪</strong></div>
-              <div className="user-performance-metric"><span><CalendarDays size={13}/> روزهای ثبت‌شده</span><strong>{robotPerformance.days.length} / ۳۰</strong></div>
-            </div>
+            <div className="user-performance-return-line"><span>بازده سرمایه</span><strong className={robotPerformance.totalPercent>=0?"positive":"negative"}>{robotPerformance.totalPercent>0?"+":""}{robotPerformance.totalPercent.toFixed(2)}٪</strong></div>
           </section>
           <section className="user-performance-card robot-daily-performance">
-            <div className="robot-daily-topline"><div><span className="eyebrow">DAILY RESULTS</span><h2>عملکرد معاملاتی</h2><p>گزارش عملکرد ۳۰ روزه ربات</p></div><span className="robot-daily-count">{robotPerformance.days.length} <small>/ ۳۰ روز</small></span></div>
-            <div className="robot-daily-overview">
-              <div className="robot-daily-return"><span>بازده کل دوره</span><strong className={robotPerformance.totalPercent>=0?"positive": "negative"}>{robotPerformance.totalPercent>0?"+":""}{robotPerformance.totalPercent.toFixed(2)}٪</strong></div>
-              <div className="robot-daily-stats">
-                <div className="robot-daily-stat is-win"><strong>{robotPerformance.days.filter(day=>day.percent>=0).length}</strong><span>روز مثبت</span></div>
-                <div className="robot-daily-stat is-loss"><strong>{robotPerformance.days.filter(day=>day.percent<0).length}</strong><span>روز منفی</span></div>
-                <div className="robot-daily-stat is-pending"><strong>{30-robotPerformance.days.length}</strong><span>باقی‌مانده</span></div>
-              </div>
-            </div>
-            <div className="robot-daily-grid-label"><b>نتایج روزانه</b><span>روز به روز</span></div>
+            <div className="robot-daily-topline"><div><span className="eyebrow">DAILY RESULTS</span><h2>عملکرد معاملاتی</h2><p>جزئیات تغییرات روزانه در دوره اشتراک</p></div></div>
             <div className="robot-performance-days">{Array.from({length:30},(_,index)=>{const result=robotPerformance.days[index];return <div key={index} className={"robot-performance-day"+(result?(result.percent>=0?" is-win":" is-loss"):" is-pending")}><small>روز {index+1}</small><b>{result?(result.percent>0?"+":"")+result.percent.toFixed(1)+"٪":"—"}</b></div>;})}</div>
           </section>
         </>}
