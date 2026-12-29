@@ -4,12 +4,12 @@ Telegram Mini App prototype for a trading-bot subscription platform.
 
 ## Status
 
-Initial frontend prototype. All balances, returns, payments, subscriptions, and activity data are mock/demo data only. No real exchange, wallet, payment, or trading integration is connected.
+Frontend prototype. Balances, returns, subscriptions, and activity remain mock/demo data. A read-only BSC USDT transfer-verifier foundation now exists under `backend/`, but authenticated payment APIs, order persistence, and subscription settlement are not connected. Do not treat the current payment UI as production-ready.
 
 ## Planned stack
 
 - Frontend: React + TypeScript + Vite
-- Backend (next phase): Python + FastAPI
+- Backend: Python + FastAPI (payment verifier foundation started)
 - Database (next phase): PostgreSQL
 - Deployment: Docker + Nginx
 
