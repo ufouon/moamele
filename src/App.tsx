@@ -477,7 +477,7 @@ export default function App() {
         {page === "user-panel" && <><div className="subhead user-panel-subhead"><button className="back-btn" onClick={() => setPage("main")}><ArrowLeft size={18}/></button><b>پنل کاربری</b></div>
           <section className="user-panel-plan-strip">
             <div className="user-panel-plan"><span>پلن:</span><strong>{activePlan ? activePlan.name : "—"}</strong></div>
-            <div className={"user-panel-status" + (activePlan ? " is-active" : "")}><span>وضعیت:</span><strong>{activePlan ? "فعال" : "غیر فعال"}<i/></strong></div>
+            <div className={"user-panel-status" + (activePlan ? " is-active" : "")}><span>وضعیت:</span><strong>{activePlan ? "فعال" : "غیر فعال"}{activePlan && <i/>}</strong></div>
           </section>
           <section className="user-performance-card">
             <div className="user-performance-heading"><div><span className="eyebrow">TRADING PERFORMANCE</span><h2>مجموع سود و زیان</h2><p>عملکرد معاملاتی</p></div><div className="user-performance-total"><strong>—</strong><small>(Total) کل</small></div></div>
