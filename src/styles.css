@@ -4252,3 +4252,8 @@ html body #root .app-shell > .modal-backdrop.notifications-backdrop > .modal.not
 .user-performance-card .user-performance-total{transform:translateY(12px)}
 .user-performance-card .user-performance-total strong{display:block}
 .user-performance-card .user-performance-total small{display:block;margin-top:3px}
+
+
+/* Center robot wallet funding dialog vertically and horizontally */
+.transaction-modal-backdrop{display:flex!important;align-items:center!important;justify-content:center!important;min-height:100dvh!important;padding:18px 15px!important;box-sizing:border-box}
+.transaction-modal-backdrop>.modal{margin:auto!important;align-self:center!important;transform:none!important;translate:none!important}
