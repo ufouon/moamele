@@ -126,11 +126,9 @@ def save_selected_exchange(payload: ExchangeRequest, user: dict = Depends(requir
     if not profile:
         raise HTTPException(status_code=409, detail="Complete customer information first")
     credentials = db.get(CustomerCredential, user["id"])
-    if credentials is None:
-        credentials = CustomerCredential(telegram_user_id=user["id"], selected_exchange=exchange)
-        db.add(credentials)
-    else:
-        credentials.selected_exchange = exchange
+    if credentials is None or not credentials.license_code:
+        raise HTTPException(status_code=409, detail="A license must be issued before selecting an exchange")
+    credentials.selected_exchange = exchange
     db.commit()
     return {"status": "saved", "exchange": exchange}
 
@@ -151,6 +149,9 @@ def get_customer_credentials(user: dict = Depends(require_telegram_user), db: Se
 def issue_license_code(order_id: str, user: dict = Depends(require_telegram_user),
                        db: Session = Depends(get_db)):
     require_confirmed_order(db, order_id, user["id"], "license_fee")
+    profile = db.get(CustomerProfile, user["id"])
+    if not profile:
+        raise HTTPException(status_code=409, detail="Complete customer information before license issuance")
     credentials = db.get(CustomerCredential, user["id"])
     if credentials is None:
         credentials = CustomerCredential(telegram_user_id=user["id"])
@@ -167,8 +168,13 @@ def issue_license_code(order_id: str, user: dict = Depends(require_telegram_user
 def issue_api_token_code(order_id: str, user: dict = Depends(require_telegram_user),
                          db: Session = Depends(get_db)):
     require_confirmed_order(db, order_id, user["id"], "api_token_fee")
+    profile = db.get(CustomerProfile, user["id"])
+    if not profile:
+        raise HTTPException(status_code=409, detail="Complete customer information first")
     credentials = db.get(CustomerCredential, user["id"])
-    if credentials is None or not credentials.selected_exchange:
+    if credentials is None or not credentials.license_code:
+        raise HTTPException(status_code=409, detail="A license must be issued before API Token issuance")
+    if not credentials.selected_exchange:
         raise HTTPException(status_code=409, detail="Select an exchange before issuing the API Token code")
     if not credentials.api_token_code:
         credentials.api_token_code = make_customer_code("MOA-API")
