@@ -14,13 +14,18 @@ def validate_telegram_init_data(init_data: str) -> dict:
     if not token:
         raise HTTPException(status_code=503, detail="Telegram authentication is not configured")
     try:
-        pairs = dict(parse_qsl(init_data, keep_blank_values=True, strict_parsing=True))
+        raw_pairs = parse_qsl(init_data, keep_blank_values=True, strict_parsing=True)
+        # Duplicate keys make the signed payload ambiguous; reject rather than silently
+        # accepting whichever value dict() happens to retain.
+        if len(raw_pairs) != len({key for key, _ in raw_pairs}):
+            raise ValueError("Duplicate init data key")
+        pairs = dict(raw_pairs)
         supplied_hash = pairs.pop("hash")
         auth_date = int(pairs["auth_date"])
     except (ValueError, KeyError):
         raise HTTPException(status_code=401, detail="Invalid Telegram init data")
 
-    data_check_string = "\n".join(f"{key}={value}" for key, value in sorted(pairs.items()))
+    data_check_string = "\\n".join(f"{key}={value}" for key, value in sorted(pairs.items()))
     secret_key = hmac.new(b"WebAppData", token.encode(), hashlib.sha256).digest()
     expected_hash = hmac.new(secret_key, data_check_string.encode(), hashlib.sha256).hexdigest()
     if not hmac.compare_digest(expected_hash, supplied_hash):
@@ -30,6 +35,8 @@ def validate_telegram_init_data(init_data: str) -> dict:
         raise HTTPException(status_code=401, detail="Telegram authentication data expired")
     try:
         user = json.loads(pairs["user"])
+        if not isinstance(user, dict):
+            raise ValueError("Telegram user must be an object")
         user_id = int(user["id"])
     except (KeyError, ValueError, TypeError, json.JSONDecodeError):
         raise HTTPException(status_code=401, detail="Telegram user data is missing")
