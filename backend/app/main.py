@@ -226,7 +226,7 @@ def create_order(payload: CreateOrderRequest, user: dict = Depends(require_teleg
     )
     atomic = int(amount * (Decimal(10) ** settings.bsc_usdt_decimals))
     order = PaymentOrder(
-        id=str(uuid4()), telegram_user_id=user["id"], plan_id=plan_id, purpose=payload.purpose, amount_atomic=atomic,
+        id=str(uuid4()), telegram_user_id=user["id"], plan_id=plan_id, purpose=payload.purpose, amount_atomic=str(atomic),
         chain_id=settings.bsc_chain_id, token_contract=settings.bsc_usdt_contract.lower(),
         receiving_address=settings.payment_receiving_address.lower(), status="awaiting_payment",
         expires_at=utcnow() + timedelta(minutes=settings.payment_order_ttl_minutes),
