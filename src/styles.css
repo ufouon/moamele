@@ -5558,3 +5558,14 @@ button:disabled .button-loading-spinner{opacity:.9}
     letter-spacing:-.65px;
   }
 }
+
+
+/* Lift the complete home content group uniformly, keeping date/time and cards aligned */
+.main-content:has(.home-dashboard) .home-dashboard{
+  transform:translateY(-5px);
+}
+@media(max-width:390px){
+  .main-content:has(.home-dashboard) .home-dashboard{
+    transform:translateY(-6px);
+  }
+}
