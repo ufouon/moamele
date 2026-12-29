@@ -4127,3 +4127,14 @@ html body #root .app-shell > .modal-backdrop.notifications-backdrop > .modal.not
   .bot-capability-card>span{width:29px;height:29px}
   .bot-capability-card b{font-size:8px}
 }
+
+
+/* Center the decision-making note beneath the bot introduction. */
+.bot-intro-foot{
+  justify-content:center!important;
+  text-align:center;
+}
+.bot-intro-foot span{
+  justify-content:center;
+  width:100%;
+}
