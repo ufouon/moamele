@@ -40,7 +40,7 @@ All payment routes require Telegram Web App init data in the X-Telegram-Init-Dat
 - Customer code API: GET /api/onboarding/credentials; POST /api/onboarding/license/{order_id}/issue and POST /api/onboarding/api-token/{order_id}/issue. Code issuance requires a confirmed matching fee order and is idempotent per customer.
 - License and API Token codes are MOAMELE-issued identifiers, not credentials issued by the selected exchange.
 - These endpoints do not yet implement wallet-funded payments, payment-gateway checkout, admin authentication/panel, journey-step orchestration, final trading-wallet credit or subscription activation.
-- Existing databases must apply backend/migrations/20261229_add_payment_purpose.sql before using the updated model.
+- Existing databases must apply backend/migrations/20261229_add_payment_purpose.sql before using the updated model. PostgreSQL databases must also apply backend/migrations/20261229_amount_atomic_to_varchar.sql; it changes atomic payment amounts to VARCHAR(78) because USDT base-unit values exceed BIGINT. For an existing SQLite database, back it up and rebuild the payment_orders table with amount_atomic as TEXT before upgrading; do not run the PostgreSQL migration on SQLite.
 - GET /api/payments/orders/{order_id}
 - POST /api/payments/orders/{order_id}/verify body: {"txid":"0x..."}
 
