@@ -4207,3 +4207,14 @@ html body #root .app-shell > .modal-backdrop.notifications-backdrop > .modal.not
 .user-performance-return-line strong.positive{color:#65e4b1}
 .user-performance-return-line strong.negative{color:#ff879b}
 .robot-daily-performance .robot-daily-topline{margin-bottom:14px}
+
+
+/* Robot wallet compact balance and invoice flow */
+.robot-wallet-card{padding:13px 15px 11px}
+.robot-wallet-card .wallet-balance-row{margin:8px 0}
+.robot-wallet-card .wallet-actions{margin-top:9px}
+.robot-wallet-split{display:inline-flex;align-items:baseline;gap:6px;direction:ltr;font-size:clamp(17px,4.4vw,23px);white-space:nowrap}
+.robot-wallet-split span{color:#8fb9e8;font-size:.8em}
+.robot-deposit-invoice{padding:16px;border:1px solid rgba(106,185,255,.32);border-radius:18px;background:linear-gradient(145deg,rgba(18,55,111,.75),rgba(5,25,66,.9))}
+.robot-wallet-pay-btn{margin-top:16px}
+.robot-deposit-invoice .deposit-next-btn{margin-top:10px}
