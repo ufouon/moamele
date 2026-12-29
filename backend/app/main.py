@@ -22,6 +22,8 @@ PLANS = {"starter": Decimal("20.00"), "pro": Decimal("45.00"), "elite": Decimal(
 
 class CreateOrderRequest(BaseModel):
     plan_id: str = Field(min_length=3, max_length=20)
+    purpose: str = Field(default="initial_plan", pattern="^(initial_plan|license_fee|api_token_fee|trading_capital)$")
+    capital_amount_usdt: Decimal | None = None
 
 
 class VerifyPaymentRequest(BaseModel):
@@ -31,6 +33,7 @@ class VerifyPaymentRequest(BaseModel):
 def serialize_order(order: PaymentOrder) -> dict:
     return {
         "order_id": order.id,
+        "purpose": order.purpose,
         "plan_id": order.plan_id,
         "amount_usdt": str(Decimal(order.amount_atomic) / (Decimal(10) ** settings.bsc_usdt_decimals)),
         "network": "BEP20",
@@ -56,10 +59,25 @@ def create_order(payload: CreateOrderRequest, user: dict = Depends(require_teleg
     plan_id = payload.plan_id.lower()
     if plan_id not in PLANS:
         raise HTTPException(status_code=400, detail="Unknown subscription plan")
-    amount = PLANS[plan_id]
+
+    fixed_fees = {"license_fee": Decimal("40.00"), "api_token_fee": Decimal("70.00")}
+    if payload.purpose == "initial_plan":
+        if payload.capital_amount_usdt is not None:
+            raise HTTPException(status_code=400, detail="Capital amount is only valid for trading_capital")
+        amount = PLANS[plan_id]
+    elif payload.purpose in fixed_fees:
+        if payload.capital_amount_usdt is not None:
+            raise HTTPException(status_code=400, detail="Capital amount is not valid for this payment purpose")
+        amount = fixed_fees[payload.purpose]
+    else:
+        amount = payload.capital_amount_usdt
+        if amount is None or not amount.is_finite() or amount < Decimal("100") or amount > Decimal("1000"):
+            raise HTTPException(status_code=400, detail="Trading capital must be between 100 and 1000 USDT")
+        if amount.quantize(Decimal("0.01")) != amount:
+            raise HTTPException(status_code=400, detail="Trading capital supports at most 2 decimal places")
     atomic = int(amount * (Decimal(10) ** settings.bsc_usdt_decimals))
     order = PaymentOrder(
-        id=str(uuid4()), telegram_user_id=user["id"], plan_id=plan_id, amount_atomic=atomic,
+        id=str(uuid4()), telegram_user_id=user["id"], plan_id=plan_id, purpose=payload.purpose, amount_atomic=atomic,
         chain_id=settings.bsc_chain_id, token_contract=settings.bsc_usdt_contract.lower(),
         receiving_address=settings.payment_receiving_address.lower(), status="awaiting_payment",
         expires_at=utcnow() + timedelta(minutes=settings.payment_order_ttl_minutes),
