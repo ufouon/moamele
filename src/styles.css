@@ -4218,3 +4218,19 @@ html body #root .app-shell > .modal-backdrop.notifications-backdrop > .modal.not
 .robot-deposit-invoice{padding:16px;border:1px solid rgba(106,185,255,.32);border-radius:18px;background:linear-gradient(145deg,rgba(18,55,111,.75),rgba(5,25,66,.9))}
 .robot-wallet-pay-btn{margin-top:16px}
 .robot-deposit-invoice .deposit-next-btn{margin-top:10px}
+
+
+/* Robot wallet balance hierarchy */
+.robot-wallet-card{padding:11px 15px 10px}
+.robot-wallet-balance-stack{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.robot-wallet-split{display:flex;align-items:baseline;gap:6px;direction:ltr;white-space:nowrap}
+.robot-wallet-split .robot-principal{font-size:1em;font-weight:800;color:#f1f7ff}
+.robot-wallet-split .robot-plus{font-size:.72em;color:#a9c5e5}
+.robot-wallet-split .robot-profit{font-size:.68em;font-weight:700}
+.robot-wallet-split .robot-profit.positive{color:#65e4b1}
+.robot-wallet-split .robot-profit.negative{color:#ff879b}
+.robot-wallet-total-line{display:flex;align-items:center;gap:7px;font-size:10px;color:#a8c0df}
+.robot-wallet-total-line b{font-size:13px;color:#e9f4ff;direction:ltr}
+.robot-deposit-invoice{padding-top:2px}
+.robot-invoice-subtitle{margin:0 0 14px;color:#a9c2e0;font-size:12px}
+.robot-deposit-invoice .deposit-review-row{margin-top:9px}
