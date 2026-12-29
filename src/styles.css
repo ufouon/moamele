@@ -6598,3 +6598,26 @@ button:disabled .button-loading-spinner{opacity:.9}
 .payment-order-summary .payment-summary-copy h2{align-self:flex-start;margin:3px 0 5px;line-height:1.2}
 .payment-order-summary .payment-summary-copy p{align-self:flex-start;text-align:right;white-space:nowrap;line-height:1.6}
 @media(max-width:390px){.payment-order-summary .payment-summary-copy{transform:translateX(-4px)}.payment-order-summary .payment-summary-copy h2{font-size:21px}.payment-order-summary .payment-summary-copy p{font-size:9px}}
+
+
+/* Final payment card alignment and readable wallet address */
+.payment-order-summary{direction:rtl;gap:16px}
+.payment-order-summary>strong{order:1;flex:0 0 auto}
+.payment-order-summary>.payment-summary-copy{order:2;flex:1;min-width:0;align-items:flex-start;text-align:left;transform:none;margin-left:4px;gap:1px}
+.payment-order-summary .payment-summary-copy .eyebrow,
+.payment-order-summary .payment-summary-copy h2,
+.payment-order-summary .payment-summary-copy p{align-self:flex-start;text-align:left}
+.payment-order-summary .payment-summary-copy .eyebrow{white-space:nowrap}
+.payment-order-summary .payment-summary-copy h2{margin:3px 0 5px}
+.payment-order-summary .payment-summary-copy p{white-space:normal;max-width:100%;font-size:11px;line-height:1.65}
+.payment-order-summary>.payment-plan-image{order:3;margin-left:5px}
+.payment-address-box code{font-size:clamp(10px,2.7vw,12px);letter-spacing:-.45px}
+@media(max-width:390px){
+ .payment-order-summary{gap:10px}
+ .payment-order-summary>.payment-plan-image{width:62px;height:62px;flex-basis:62px;margin-left:4px}
+ .payment-order-summary>.payment-summary-copy{margin-left:2px}
+ .payment-order-summary .payment-summary-copy h2{font-size:21px}
+ .payment-order-summary .payment-summary-copy p{font-size:10px;line-height:1.7}
+ .payment-address-box{gap:5px;padding:6px 7px}
+ .payment-address-box code{font-size:10px;letter-spacing:-.55px}
+}
