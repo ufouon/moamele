@@ -6577,8 +6577,9 @@ button:disabled .button-loading-spinner{opacity:.9}
 /* USDT payment page layout refinements */
 .checkout-subhead{display:flex;align-items:center;justify-content:space-between}
 .payment-order-summary{direction:rtl}
-.payment-order-summary>strong{direction:ltr;text-align:right}
-.payment-order-summary>div{text-align:right}
+.payment-order-summary>strong{order:1;direction:ltr;text-align:right}
+.payment-order-summary>div{order:2;text-align:right}
+.payment-order-summary>.payment-plan-image{order:3}
 .payment-address-box{gap:7px;padding:7px 9px;min-height:44px}
 .payment-address-box code{white-space:nowrap;overflow:hidden;text-overflow:clip;overflow-wrap:normal;font-size:clamp(7px,2.1vw,10px);letter-spacing:-.25px}
 @media(max-width:390px){
