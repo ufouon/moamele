@@ -192,6 +192,28 @@ def health():
     return {"status": "ok", "service": "moamele-payment-api"}
 
 
+
+def resolve_order_amount(plan_id: str, purpose: str, capital_amount_usdt: Decimal | None = None) -> Decimal:
+    if plan_id not in PLANS:
+        raise HTTPException(status_code=400, detail="Unknown subscription plan")
+    fixed_fees = {"license_fee": Decimal("40.00"), "api_token_fee": Decimal("70.00")}
+    if purpose == "initial_plan":
+        if capital_amount_usdt is not None:
+            raise HTTPException(status_code=400, detail="Capital amount is only valid for trading_capital")
+        return PLANS[plan_id]
+    if purpose in fixed_fees:
+        if capital_amount_usdt is not None:
+            raise HTTPException(status_code=400, detail="Capital amount is not valid for this payment purpose")
+        return fixed_fees[purpose]
+    if purpose != "trading_capital":
+        raise HTTPException(status_code=400, detail="Unknown payment purpose")
+    if capital_amount_usdt is None or not capital_amount_usdt.is_finite() or not Decimal("100") <= capital_amount_usdt <= Decimal("1000"):
+        raise HTTPException(status_code=400, detail="Trading capital must be between 100 and 1000 USDT")
+    if capital_amount_usdt.quantize(Decimal("0.01")) != capital_amount_usdt:
+        raise HTTPException(status_code=400, detail="Trading capital supports at most 2 decimal places")
+    return capital_amount_usdt
+
+
 @app.post("/api/payments/orders")
 def create_order(payload: CreateOrderRequest, user: dict = Depends(require_telegram_user),
                  db: Session = Depends(get_db)):
@@ -199,21 +221,9 @@ def create_order(payload: CreateOrderRequest, user: dict = Depends(require_teleg
     if plan_id not in PLANS:
         raise HTTPException(status_code=400, detail="Unknown subscription plan")
 
-    fixed_fees = {"license_fee": Decimal("40.00"), "api_token_fee": Decimal("70.00")}
-    if payload.purpose == "initial_plan":
-        if payload.capital_amount_usdt is not None:
-            raise HTTPException(status_code=400, detail="Capital amount is only valid for trading_capital")
-        amount = PLANS[plan_id]
-    elif payload.purpose in fixed_fees:
-        if payload.capital_amount_usdt is not None:
-            raise HTTPException(status_code=400, detail="Capital amount is not valid for this payment purpose")
-        amount = fixed_fees[payload.purpose]
-    else:
-        amount = payload.capital_amount_usdt
-        if amount is None or not amount.is_finite() or amount < Decimal("100") or amount > Decimal("1000"):
-            raise HTTPException(status_code=400, detail="Trading capital must be between 100 and 1000 USDT")
-        if amount.quantize(Decimal("0.01")) != amount:
-            raise HTTPException(status_code=400, detail="Trading capital supports at most 2 decimal places")
+    amount = resolve_order_amount(
+        plan_id, payload.purpose, payload.capital_amount_usdt
+    )
     atomic = int(amount * (Decimal(10) ** settings.bsc_usdt_decimals))
     order = PaymentOrder(
         id=str(uuid4()), telegram_user_id=user["id"], plan_id=plan_id, purpose=payload.purpose, amount_atomic=atomic,
