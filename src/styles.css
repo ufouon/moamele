@@ -3526,7 +3526,7 @@ html body #root .app-shell > .modal-backdrop.notifications-backdrop > .modal.not
   box-shadow:inset 0 1px rgba(255,255,255,.09),0 7px 20px rgba(0,0,0,.12);
 }
 .user-panel-entry svg:last-child{margin-right:2px}
-.user-panel-subhead{margin-bottom:18px}
+.user-panel-subhead{margin-bottom:18px;direction:ltr;justify-content:space-between}.user-panel-subhead>b{direction:rtl;text-align:right}
 .user-panel-subhead>b{font-size:20px;color:#eff8ff}
 .user-panel-plan-strip{
   display:flex;
