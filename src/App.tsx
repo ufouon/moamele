@@ -544,7 +544,7 @@ export default function App() {
       </>}
     </main>
     <BottomNav/>
-    {modal && <div className={`modal-backdrop ${modal === "notifications" ? "notifications-backdrop" : ""} ${modal === "deposit" || modal === "withdraw" || modal === "robot-deposit" ? "transaction-modal-backdrop" : ""}`} onClick={() => setModal(null)}><div className={`modal ${modal === "notifications" ? "notifications-modal" : ""} ${modal === "plan" ? "plan-detail-modal" : ""}`} onClick={e => e.stopPropagation()}><div className="modal-head"><div>{modal !== "notifications" && modal !== "deposit" && modal !== "withdraw" && modal !== "robot-deposit" && modal !== "plan" && <span className="eyebrow">MOAMELE</span>}<h2>{modal === "plan" ? selected.name : modal === "deposit" ? "شارژ کیف پول" : modal === "withdraw" ? "درخواست برداشت" : modal === "robot-deposit" ? "شارژ کیف پول ربات معامله‌گر" : modal === "robot-withdraw" ? "انتقال موجودی" : modal === "transfer" ? "انتقال به کیف پول" : "مرکز اعلان‌ها"}</h2>{modal === "robot-deposit" && <p className="robot-invoice-subtitle">مبلغ سرمایه اولیه را وارد و روش پرداخت را انتخاب کن.</p>}</div><button className="icon-btn" onClick={() => setModal(null)}><X/></button></div>
+    {modal && <div className={`modal-backdrop ${modal === "notifications" ? "notifications-backdrop" : ""} ${modal === "deposit" || modal === "withdraw" || modal === "robot-deposit" ? "transaction-modal-backdrop" : ""}`} onClick={() => setModal(null)}><div className={`modal ${modal === "notifications" ? "notifications-modal" : ""} ${modal === "plan" ? "plan-detail-modal" : ""}`} onClick={e => e.stopPropagation()}><div className="modal-head"><div>{modal !== "notifications" && modal !== "deposit" && modal !== "withdraw" && modal !== "robot-deposit" && modal !== "robot-withdraw" && modal !== "plan" && <span className="eyebrow">MOAMELE</span>}<h2>{modal === "plan" ? selected.name : modal === "deposit" ? "شارژ کیف پول" : modal === "withdraw" ? "درخواست برداشت" : modal === "robot-deposit" ? "شارژ کیف پول ربات معامله‌گر" : modal === "robot-withdraw" ? "انتقال موجودی" : modal === "transfer" ? "انتقال به کیف پول" : "مرکز اعلان‌ها"}</h2>{modal === "robot-deposit" && <p className="robot-invoice-subtitle">مبلغ سرمایه اولیه را وارد و روش پرداخت را انتخاب کن.</p>}</div><button className="icon-btn" onClick={() => setModal(null)}><X/></button></div>
       {modal === "robot-deposit" && <div className="transaction-form robot-deposit-invoice">
         
         <div className="transaction-amount-label"><label className="field-label" htmlFor="robot-invoice-amount">مبلغ شارژ</label><span>USD</span></div>
@@ -560,8 +560,32 @@ export default function App() {
       {modal === "robot-withdraw" && <div className="transaction-form">
         <div className="transaction-intro"><span className="transaction-intro-icon"><ArrowUpLeft size={19}/></span><div><b>انتقال موجودی به کیف پول من</b><p>مبلغ موردنظر برای انتقال به کیف پول حساب را وارد کن.</p></div></div>
         <div className="transaction-amount-label"><label className="field-label" htmlFor="robot-transaction-amount">مبلغ</label><span>USD</span></div>
-        <div className="transaction-amount-wrap"><span>$</span><input id="robot-transaction-amount" className="field transaction-amount" type="number" min="0" step="0.01" value={amount} onChange={e => {setAmount(e.target.value);setRobotWalletError("");}} placeholder="0.00"/></div>
-        {robotWalletError && <p className="withdrawal-insufficient-error" role="alert">{robotWalletError}</p>}
+        <div className="transaction-amount-wrap"><span>$</span><input id="robot-transaction-amount" className="field transaction-amount" type="number" min="0" step="0.01" value={amount} onChange={e => {setAmount(e.target.value);setRobotWalletError(activePlan ? "ربات درحال معامله است؛ برای برداشت تا پایان دوره معاملاتی منتظر بمانید." : "");}} placeholder="0.00"/></div>
+        <div className="amount-presets" aria-label="مبالغ پیشنهادی">{[100,250,500,1000].map(value => <button type="button" className={Number(amount)===value?"selected":""} onClick={() => {setAmount(String(value));setRobotWalletError(activePlan ? "ربات درحال معامله است؛ برای برداشت تا پایان دوره معاملاتی منتظر بمانید." : "");}} key={value}>{'
+        <div className="transaction-summary"><span>موجودی قابل انتقال</span><b>{money(robotInitialCapital + robotTotalProfit)}</b></div>
+        <button className="primary-btn transaction-submit" disabled={loadingAction==="robot-transfer"} onClick={() => {
+          if (activePlan) {setRobotWalletError("ربات درحال معامله است؛ برای برداشت تا پایان دوره معاملاتی منتظر بمانید.");return;}
+          const value=Number(amount);
+          if (!Number.isFinite(value) || value<=0 || value>robotInitialCapital+robotTotalProfit) {setRobotWalletError("مبلغ واردشده از موجودی قابل انتقال بیشتر است.");return;}
+          runWithButtonLoading("robot-transfer",()=>{setRobotInitialCapital(v=>Math.max(0,v-value));setRobotWalletPrincipal(v=>Math.max(0,v-value));setWalletBalance(v=>v+value);setModal(null);toast("مبلغ به کیف پول من منتقل شد.");});
+        }}>{loadingAction==="robot-transfer" ? <><span className="button-loading-spinner"/> در حال انتقال...</> : <>ثبت درخواست انتقال <ArrowLeft size={17}/></>}</button>
+      </div>}
+      {(modal === "deposit" || modal === "withdraw" || modal === "transfer") && <div className="transaction-form">
+        <div className="transaction-intro"><span className="transaction-intro-icon">{modal === "deposit" ? <Plus size={19}/> : <ArrowUpLeft size={19}/>}</span><div><b>{modal === "deposit" ? "افزایش موجودی کیف پول" : "انتقال وجه از کیف پول"}</b><p>{modal === "deposit" ? "مبلغ شارژ را وارد کن." : "مبلغ برداشت را وارد کن."}</p></div></div>
+        <div className="transaction-amount-label"><label className="field-label" htmlFor="transaction-amount">مبلغ</label><span>USD</span></div>
+        <div className="transaction-amount-wrap"><span>$</span><input id="transaction-amount" className={"field transaction-amount" + (transactionAmountError ? " invalid" : "")} type="number" min="20" max="1000" step="0.01" value={amount} onChange={e => {setAmount(e.target.value);setWithdrawalSubmitError(false);}} placeholder="20.00" aria-invalid={Boolean(transactionAmountError)} aria-describedby="transaction-amount-error"/></div><div className="amount-presets" aria-label="مبالغ پیشنهادی">{[100,250,500,1000].map(value => <button type="button" className={Number(amount)===value?"selected":""} onClick={() => {setAmount(String(value));setWithdrawalSubmitError(false);}} key={value}>${value}</button>)}</div>
+        {modal === "withdraw" && withdrawalSubmitError && <p className="withdrawal-insufficient-error" role="alert" aria-live="polite">موجودی کیف پول کافی نیست.</p>}
+        {transactionAmountError && <p className="transaction-validation-error" id="transaction-amount-error" role="alert">{transactionAmountError}</p>}
+        <div className="transaction-summary"><span>نوع درخواست</span><b>{modal === "deposit" ? "شارژ کیف پول" : "برداشت از کیف پول"}</b><span>مبلغ</span><b>{amount && Number(amount)>0 ? money(Number(amount)) : "—"}</b></div>
+        <p className="transaction-hint"><ShieldCheck size={15}/> حداقل مبلغ ۲۰ دلار و حداکثر ۱۰۰۰ دلار</p>
+        <button className="primary-btn transaction-submit" disabled={!transactionAmountValid || loadingAction==="account-transaction"} onClick={() => {if (!transactionAmountValid) return; if (modal === "withdraw" && withdrawalInsufficient) {setWithdrawalSubmitError(true);return;} runWithButtonLoading("account-transaction",()=>{if (modal === "deposit") {setModal(null);setTab("account");setPage("deposit-confirm");} else {setModal(null);setTab("account");setPage("withdraw-details");}});}}>{loadingAction==="account-transaction" ? <><span className="button-loading-spinner"/> در حال ثبت...</> : <>{modal === "deposit" ? "ادامه شارژ کیف پول" : "ثبت درخواست برداشت"} <ArrowLeft size={17}/></>}</button>
+      </div>}
+    </div></div>}
+    {notice && <div className="toast"><BadgeCheck size={17}/>{notice}</div>}
+    <footer className="footer-note">MOAMELE © 2027 <span>نسخه اولیه · Demo</span></footer>
+  </div>;
+}+value}</button>)}</div>
+        {robotWalletError && <p className="withdrawal-insufficient-error" role="alert" aria-live="polite">{robotWalletError}</p>}
         <div className="transaction-summary"><span>موجودی قابل انتقال</span><b>{money(robotInitialCapital + robotTotalProfit)}</b></div>
         <button className="primary-btn transaction-submit" disabled={loadingAction==="robot-transfer"} onClick={() => {
           const value=Number(amount);
