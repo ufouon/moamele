@@ -507,10 +507,10 @@ export default function App() {
           </section>
           <section className="wallet-card wallet-overview robot-wallet-card">
             <div className="wallet-top"><span><Wallet size={16}/> کیف پول ربات معامله‌گر</span><span className="wallet-secure"><ShieldCheck size={13}/></span></div>
-            <div className="wallet-balance-row"><span className="balance-label">موجودی</span><div className="robot-wallet-balance-stack"><strong className="wallet-total robot-wallet-split"><span className="robot-principal">{money(robotInitialCapital)}</span><span className="robot-plus">+</span><span className={"robot-profit "+(robotTotalProfit>=0?"positive":"negative")}>{robotTotalProfit<0?"−":"+"}{money(Math.abs(robotTotalProfit))}</span></strong><div className="robot-wallet-total-line"><span>موجودی نهایی</span><b>{money(robotInitialCapital+robotTotalProfit)}</b></div></div></div>
+            <div className="wallet-balance-row"><span className="balance-label">موجودی</span><div className="robot-wallet-balance-stack"><strong className="wallet-total robot-wallet-split"><span className="robot-principal">{money(robotInitialCapital)}</span><span className="robot-plus">+</span><span className={"robot-profit "+(robotTotalProfit>=0?"positive":"negative")}>({robotTotalProfit<0?"−":"+"}{money(Math.abs(robotTotalProfit))})</span></strong><div className="robot-wallet-total-line"><span>موجودی نهایی</span><b>{money(robotInitialCapital+robotTotalProfit)}</b></div></div></div>
             <div className="wallet-actions">
               <button onClick={() => {setAmount("100");setRobotWalletError("");setModal("robot-deposit");}}><Plus size={17}/> شارژ کیف پول</button>
-              <button onClick={() => {setAmount("100");setRobotWalletError("");setModal("robot-withdraw");}}><ArrowUpLeft size={17}/> برداشت به کیف پول من</button>
+              <button onClick={() => {setAmount("100");setRobotWalletError("");setModal("robot-withdraw");}}><ArrowUpLeft size={17}/> انتقال موجودی</button>
             </div>
             
           </section>
