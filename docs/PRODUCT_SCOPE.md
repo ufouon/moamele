@@ -48,6 +48,22 @@ See `docs/SUBSCRIPTION_ONBOARDING.md` for the domain guardrails.
 - Do not claim an exchange account was created unless the exchange confirms it.
 - Do not fabricate trades, returns, wallet balances, testimonials, or payment confirmations.
 
+## Confirmed multi-step subscription onboarding
+
+The full owner-confirmed sequence and implementation guardrails are documented in [SUBSCRIPTION_ONBOARDING.md](SUBSCRIPTION_ONBOARDING.md):
+
+1. Initial plan payment: STARTER $20, PRO $45, ELITE $85; not activation.
+2. Collect and save customer name, surname, email, phone and approved additional details.
+3. First-time license issuance fee: $40.
+4. After confirmation, show a 30-second waiting screen, then issue a unique MOAMELE license code for customer/admin visibility.
+5. Select Toobit, LBank or Ourbit.
+6. API Token fee: $70.
+7. After confirmation, show a waiting screen and issue a unique internal MOAMELE API Token code. This is not an exchange-issued API credential.
+8. Select trading capital from $100 to $1,000 inclusive.
+9. After final payment verification, credit the full amount to the customer's trading-wallet ledger and activate the chosen subscription.
+
+The user-facing 30-second delay is presentation only. It must not be used as evidence of external exchange setup or payment confirmation. Wallet and payment-gateway choices must not be represented as operational until their integrations exist.
+
 ## Referral (planned)
 The requested referral concept is 20% of the referred user's profit. The exact definition of eligible realized net profit, settlement timing, reversals, negative periods, and audit trail must be specified before implementation.
 
