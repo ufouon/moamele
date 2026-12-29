@@ -1,8 +1,7 @@
 name: Deploy MOAMELE to GitHub Pages
 
 on:
-  push:
-    branches: [main]
+  # Deployment is intentionally manual until the owner declares the product ready.
   workflow_dispatch:
 
 permissions:
