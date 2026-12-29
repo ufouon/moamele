@@ -4294,3 +4294,9 @@ html body #root .app-shell>.transaction-modal-backdrop>.modal{
 .button-loading-spinner{display:inline-block;width:15px;height:15px;flex:0 0 15px;border:2px solid rgba(255,255,255,.32);border-top-color:#fff;border-radius:50%;vertical-align:middle;animation:buttonLoadingSpin .68s linear infinite}
 button:disabled .button-loading-spinner{opacity:.9}
 @keyframes buttonLoadingSpin{to{transform:rotate(360deg)}}
+
+
+/* Precisely align the total amount and its label with the two right-side text rows */
+.user-performance-card .user-performance-total{transform:none!important;align-self:stretch;justify-content:space-between;padding:18px 0 5px}
+.user-performance-card .user-performance-total strong{transform:translateY(17px)}
+.user-performance-card .user-performance-total small{transform:translateY(15px);margin-top:0}
