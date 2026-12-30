@@ -6621,3 +6621,17 @@ button:disabled .button-loading-spinner{opacity:.9}
  .payment-address-box{gap:5px;padding:6px 7px}
  .payment-address-box code{font-size:10px;letter-spacing:-.55px}
 }
+
+
+/* Payment summary: left-aligned title stack beside robot; single-line RTL subtitle */
+.payment-order-summary>.payment-summary-copy{order:2;flex:1 1 auto;min-width:0;margin-left:0;margin-right:0;align-items:flex-start;text-align:left;transform:none}
+.payment-order-summary .payment-summary-copy .eyebrow,
+.payment-order-summary .payment-summary-copy h2{align-self:flex-start;text-align:left}
+.payment-order-summary .payment-summary-copy .eyebrow{direction:ltr}
+.payment-order-summary .payment-summary-copy h2{direction:ltr;margin:3px 0 7px}
+.payment-order-summary .payment-summary-copy p{direction:rtl;align-self:flex-start;text-align:right;white-space:nowrap;max-width:none;font-size:clamp(8px,2.25vw,9.5px);line-height:1.5;letter-spacing:0}
+@media(max-width:390px){
+ .payment-order-summary{gap:8px}
+ .payment-order-summary>.payment-summary-copy{margin:0}
+ .payment-order-summary .payment-summary-copy p{font-size:8px}
+}
