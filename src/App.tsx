@@ -408,10 +408,17 @@ export default function App() {
   };
 
   const saveOnboardingProfile = async () => {
+    const email = profileForm.email.trim().toLowerCase();
+    const phone = profileForm.phone.replace(/\\D/g, "").replace(/^98/, "").replace(/^0+/, "");
+    const emailPattern = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?(?:\\.[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?)+$/;
+    const validIranMobile = /^9(?:00|01|02|03|05|1[0-9]|2[0-3]|3[0-9]|9[0-9])\\d{7}$/.test(phone);
+    if (!profileForm.first_name.trim() || !profileForm.last_name.trim()) { toast("لطفاً نام و نام خانوادگی را کامل وارد کنید.", true); return; }
+    if (!emailPattern.test(email) || !/\\.[a-zA-Z]{2,}$/.test(email)) { toast("ایمیل معتبر وارد کنید؛ مانند name@gmail.com یا name@yahoo.com.", true); return; }
+    if (!validIranMobile) { toast("شماره موبایل معتبر ایران وارد کنید؛ شماره باید ۱۰ رقم و با ۹ شروع شود.", true); return; }
     setPaymentBusy(true);
     try {
       await new Promise(resolve => window.setTimeout(resolve, 1000));
-      const normalizedProfile = { ...profileForm, phone: "+98" + profileForm.phone.replace(/^\\+?98\\s*/, "").replace(/^0+/, "").replace(/\\D/g, "") };
+      const normalizedProfile = { ...profileForm, email, phone: "+98" + phone };
       try { localStorage.setItem("moamele-onboarding-profile-draft", JSON.stringify(normalizedProfile)); } catch {}
       setOnboardingStatus((current: any) => ({ ...(current || {}), next_step: "license_fee_payment", profile_draft: normalizedProfile }));
       setPage("onboarding-status");
