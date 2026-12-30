@@ -715,7 +715,7 @@ export default function App() {
             <div className="checkout-methods">
               <button type="button" className="checkout-method wallet" onClick={payLicenseFromWallet}>
                 <span className="checkout-method-icon"><Wallet size={22}/></span>
-                <span className="checkout-method-copy"><b>پرداخت از کیف پول</b><small>پرداخت مستقیم از موجودی کیف پول MOAMELE</small></span>
+                <span className="checkout-method-copy"><b>پرداخت با کیف پول من</b><small>پرداخت مستقیم از موجودی کیف پول MOAMELE</small></span>
                 <ArrowLeft size={18} className="checkout-method-arrow"/>
               </button>
               <button type="button" className="checkout-method gateway" disabled={paymentBusy} onClick={() => createOnboardingPaymentOrder("license_fee")}>
@@ -726,7 +726,7 @@ export default function App() {
             </div>
             <p className="payment-verification-hint">هزینه صدور لایسنس فقط برای اولین خرید اشتراک دریافت می‌شود و پس از صدور لایسنس، برای خریدها یا تمدیدهای بعدی نیازی به پرداخت مجدد آن نخواهد بود.</p>
           </section>
-        </div>
+        </div>}
         {page === "onboarding-status" && <div className="subscription-checkout-page">
           <div className="subhead checkout-subhead"><button className="back-btn" onClick={() => setPage("main")}><ArrowLeft size={18}/></button><b>ادامه ثبت‌نام</b></div>
           <section className="payment-step-card">
