@@ -74,7 +74,6 @@ export default function App() {
   const withdrawalInsufficient = amount.trim() !== "" && Number.isFinite(Number(amount)) && Number(amount) > walletBalance;
   const selectedWithdrawal = withdrawalRequests.find(request => request.id === selectedWithdrawalId) || null;
   useEffect(() => { localStorage.setItem("moamele-withdrawal-requests", JSON.stringify(withdrawalRequests)); }, [withdrawalRequests]);
-  useEffect(() => { localStorage.setItem("moamele-purchase-history", JSON.stringify(purchaseHistory)); }, [purchaseHistory]);
   useEffect(() => { localStorage.setItem("moamele-wallet-balance", String(walletBalance)); }, [walletBalance]);
   useEffect(() => { localStorage.setItem("moamele-robot-wallet", String(robotWalletPrincipal)); }, [robotWalletPrincipal]);
   useEffect(() => { localStorage.setItem("moamele-robot-initial-capital", String(robotInitialCapital)); }, [robotInitialCapital]);
@@ -106,6 +105,7 @@ export default function App() {
   const [transactionFilter, setTransactionFilter] = useState<"all" | "deposit" | "withdraw" | "purchase">("all");
   type PurchaseRecord = {id:string;amount:number;description:string;createdAt:string};
   const [purchaseHistory, setPurchaseHistory] = useState<PurchaseRecord[]>(() => { try { return JSON.parse(localStorage.getItem("moamele-purchase-history") || "[]"); } catch { return []; } });
+  useEffect(() => { localStorage.setItem("moamele-purchase-history", JSON.stringify(purchaseHistory)); }, [purchaseHistory]);
   const [loadingAction, setLoadingAction] = useState<string | null>(null);
   const runWithButtonLoading = (key: string, action: () => void) => {
     if (loadingAction) return;
@@ -395,7 +395,19 @@ export default function App() {
     }
   };
 
+  const openLicenseInvoice = async () => {
+    if (paymentBusy) return;
+    setPaymentBusy(true);
+    try {
+      await new Promise(resolve => window.setTimeout(resolve, 1000));
+      setPage("license-invoice");
+    } finally {
+      setPaymentBusy(false);
+    }
+  };
+
   const createOnboardingPaymentOrder = async (purpose: "license_fee") => {
+    if (paymentBusy) return;
     setPaymentBusy(true);
     try {
       const order = await apiRequest("/api/payments/orders", { plan_id: selected.id, purpose });
@@ -405,6 +417,10 @@ export default function App() {
     } catch (error) {
       toast(error instanceof Error ? error.message : "ساخت سفارش ناموفق بود.");
     } finally { setPaymentBusy(false); }
+  };
+
+  const payLicenseFromWallet = () => {
+    toast("پرداخت از کیف پول هنوز به سیستم مالی متصل نشده است.", true);
   };
 
   const saveOnboardingProfile = async () => {
@@ -688,6 +704,26 @@ export default function App() {
             <button type="button" className="primary-btn payment-verify-btn" onClick={verifyInitialPayment} disabled={!paymentTxid.trim() || paymentBusy}>{paymentBusy ? "در حال بررسی..." : "ثبت و بررسی تراکنش"} <ArrowLeft size={17}/></button>
           </section>
         </div>}
+        {page === "license-invoice" && <div className="subscription-checkout-page">
+          <div className="subhead checkout-subhead"><button className="back-btn" onClick={() => setPage("onboarding-status")}><ArrowLeft size={18}/></button><b>فاکتور صدور لایسنس</b></div>
+          <div className="checkout-amount-row"><span>مبلغ قابل پرداخت</span><strong>$40.00</strong></div>
+          <section className="payment-step-card">
+            <div className="payment-step-heading"><span><CreditCard size={19}/></span><div><b>انتخاب روش پرداخت</b><small>برای پرداخت هزینه صدور لایسنس، یکی از روش‌های زیر را انتخاب کنید.</small></div></div>
+            <div className="checkout-methods">
+              <button type="button" className="checkout-method wallet" onClick={payLicenseFromWallet}>
+                <span className="checkout-method-icon"><Wallet size={22}/></span>
+                <span className="checkout-method-copy"><b>پرداخت از کیف پول</b><small>پرداخت مستقیم از موجودی کیف پول MOAMELE</small></span>
+                <ArrowLeft size={18} className="checkout-method-arrow"/>
+              </button>
+              <button type="button" className="checkout-method gateway" disabled={paymentBusy} onClick={() => createOnboardingPaymentOrder("license_fee")}>
+                <span className="checkout-method-icon"><CreditCard size={22}/></span>
+                <span className="checkout-method-copy"><b>{paymentBusy ? "در حال ایجاد فاکتور..." : "پرداخت با تتر (USDT)"}</b><small>از طریق شبکه BNB Smart Chain (BEP20)</small></span>
+                {paymentBusy ? <span className="button-loading-spinner"/> : <ArrowLeft size={18} className="checkout-method-arrow"/>}
+              </button>
+            </div>
+            <p className="payment-verification-hint">هزینه صدور لایسنس فقط برای اولین خرید اشتراک دریافت می‌شود و پس از صدور لایسنس، برای خریدها یا تمدیدهای بعدی نیازی به پرداخت مجدد آن نخواهد بود.</p>
+          </section>
+        </div>
         {page === "onboarding-status" && <div className="subscription-checkout-page">
           <div className="subhead checkout-subhead"><button className="back-btn" onClick={() => setPage("main")}><ArrowLeft size={18}/></button><b>ادامه ثبت‌نام</b></div>
           <section className="payment-step-card">
@@ -703,7 +739,7 @@ export default function App() {
               awaiting_final_activation_review: "بررسی نهایی و فعال‌سازی اشتراک"
             } as Record<string,string>)[onboardingStatus?.next_step] || "ادامه مراحل ثبت‌نام"}</b></p>
             {issuedLicenseCode && <p className="payment-instruction">کد لایسنس شما: <b dir="ltr">{issuedLicenseCode}</b></p>}
-            {onboardingStatus?.next_step === "license_fee_payment" && <button type="button" className="primary-btn payment-verify-btn" disabled={paymentBusy} onClick={() => createOnboardingPaymentOrder("license_fee")}>{paymentBusy ? "در حال ساخت سفارش..." : "پرداخت هزینه لایسنس · ۴۰ USDT"} <ArrowLeft size={17}/></button>}
+            {onboardingStatus?.next_step === "license_fee_payment" && <button type="button" className="primary-btn payment-verify-btn" disabled={paymentBusy} onClick={openLicenseInvoice}>{paymentBusy ? <><span className="button-spinner" aria-hidden="true"/> در حال آماده‌سازی فاکتور...</> : <>پرداخت هزینه لایسنس · ۴۰ دلار <ArrowLeft size={17}/></>}</button>}
             {onboardingStatus?.next_step === "customer_profile" ? <>
               <div className="transaction-form">
                 <label className="payment-txid-label">نام</label>
@@ -716,7 +752,7 @@ export default function App() {
                 <div className="phone-input-group" dir="ltr"><span className="phone-country-code" aria-label="کد کشور ایران">+98</span><input className="payment-txid-input phone-number-input" type="tel" inputMode="numeric" dir="ltr" value={profileForm.phone} onChange={e=>setProfileForm(v=>({...v,phone:e.target.value.replace(/\\D/g, "").replace(/^0+/, "")}))} placeholder="9123456789"/></div>
                 <button type="button" className="primary-btn payment-verify-btn" disabled={paymentBusy || !profileForm.first_name.trim() || !profileForm.last_name.trim() || !profileForm.email.trim() || !profileForm.phone.trim()} onClick={saveOnboardingProfile}>{paymentBusy ? <><span className="button-spinner" aria-hidden="true"/> در حال ثبت...</> : <>ثبت اطلاعات و ادامه <ArrowLeft size={17}/></>}</button>
               </div>
-            </> : <p className="payment-verification-hint">پرداخت اولیه به‌تنهایی اشتراک را فعال نمی‌کند.</p>}
+            </> : }
           </section>
         </div>}
         {page === "user-panel" && <><div className="subhead user-panel-subhead"><button className="back-btn" onClick={() => setPage("main")}><ArrowLeft size={18}/></button><b>پنل کاربری</b></div>
