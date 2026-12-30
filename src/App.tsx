@@ -738,6 +738,7 @@ export default function App() {
               trading_capital_payment: "واریز سرمایه اولیه (۱۰۰ تا ۱۰۰۰ دلار)",
               awaiting_final_activation_review: "بررسی نهایی و فعال‌سازی اشتراک"
             } as Record<string,string>)[onboardingStatus?.next_step] || "ادامه مراحل ثبت‌نام"}</b></p>
+            {onboardingStatus?.next_step === "license_fee_payment" && <p className="payment-verification-hint">صدور لایسنس برای افرادی که برای نخستین‌بار اشتراک MOAMELE را تهیه می‌کنند الزامی است. این هزینه فقط یک‌بار، در اولین ثبت‌نام دریافت می‌شود و برای تمدید یا خرید اشتراک‌های بعدی نیازی به پرداخت مجدد آن نیست.</p>}
             {issuedLicenseCode && <p className="payment-instruction">کد لایسنس شما: <b dir="ltr">{issuedLicenseCode}</b></p>}
             {onboardingStatus?.next_step === "license_fee_payment" && <button type="button" className="primary-btn payment-verify-btn" disabled={paymentBusy} onClick={openLicenseInvoice}>{paymentBusy ? <><span className="button-spinner" aria-hidden="true"/> در حال آماده‌سازی فاکتور...</> : <>پرداخت هزینه لایسنس · ۴۰ دلار <ArrowLeft size={17}/></>}</button>}
             {onboardingStatus?.next_step === "customer_profile" ? <>
