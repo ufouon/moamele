@@ -406,7 +406,8 @@ export default function App() {
   const saveOnboardingProfile = async () => {
     setPaymentBusy(true);
     try {
-      await apiRequest("/api/onboarding/profile", profileForm, "PUT");
+      await new Promise(resolve => window.setTimeout(resolve, 1000));
+      await apiRequest("/api/onboarding/profile", { ...profileForm, phone: "+98" + profileForm.phone.replace(/^\\+?98\\s*/, "").replace(/^0+/, "").replace(/\\D/g, "") }, "PUT");
       const status = await apiRequest("/api/onboarding/status");
       setOnboardingStatus(status);
       toast("اطلاعات کاربری ثبت شد.");
@@ -702,8 +703,8 @@ export default function App() {
                 <label className="payment-txid-label">ایمیل</label>
                 <input className="payment-txid-input" type="email" dir="ltr" value={profileForm.email} onChange={e=>setProfileForm(v=>({...v,email:e.target.value}))} placeholder="name@example.com"/>
                 <label className="payment-txid-label">شماره تماس</label>
-                <input className="payment-txid-input" type="tel" dir="ltr" value={profileForm.phone} onChange={e=>setProfileForm(v=>({...v,phone:e.target.value}))} placeholder="+98..."/>
-                <button type="button" className="primary-btn payment-verify-btn" disabled={paymentBusy || !profileForm.first_name.trim() || !profileForm.last_name.trim() || !profileForm.email.trim() || !profileForm.phone.trim()} onClick={saveOnboardingProfile}>{paymentBusy ? "در حال ثبت..." : "ثبت اطلاعات و ادامه"} <ArrowLeft size={17}/></button>
+                <div className="phone-input-group" dir="ltr"><span className="phone-country-code" aria-label="کد کشور ایران">+98</span><input className="payment-txid-input phone-number-input" type="tel" inputMode="numeric" dir="ltr" value={profileForm.phone} onChange={e=>setProfileForm(v=>({...v,phone:e.target.value.replace(/\\D/g, "").replace(/^0+/, "")}))} placeholder="9123456789"/></div>
+                <button type="button" className="primary-btn payment-verify-btn" disabled={paymentBusy || !profileForm.first_name.trim() || !profileForm.last_name.trim() || !profileForm.email.trim() || !profileForm.phone.trim()} onClick={saveOnboardingProfile}>{paymentBusy ? <><span className="button-spinner" aria-hidden="true"/> در حال ثبت...</> : <>ثبت اطلاعات و ادامه <ArrowLeft size={17}/></>}</button>
               </div>
             </> : <p className="payment-verification-hint">پرداخت اولیه به‌تنهایی اشتراک را فعال نمی‌کند.</p>}
           </section>
