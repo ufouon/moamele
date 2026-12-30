@@ -425,21 +425,24 @@ export default function App() {
 
   const saveOnboardingProfile = async () => {
     const email = profileForm.email.trim().toLowerCase();
-    const phone = profileForm.phone.replace(/\\D/g, "").replace(/^98/, "").replace(/^0+/, "");
-    const emailPattern = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?(?:\\.[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?)+$/;
-    const validIranMobile = /^9(?:00|01|02|03|05|1[0-9]|2[0-3]|3[0-9]|9[0-9])\\d{7}$/.test(phone);
+    const phone = profileForm.phone.replace(/\D/g, "").replace(/^98/, "").replace(/^0+/, "");
+    const emailPattern = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?)+$/;
     if (!profileForm.first_name.trim() || !profileForm.last_name.trim()) { toast("لطفاً نام و نام خانوادگی را کامل وارد کنید.", true); return; }
-    if (!emailPattern.test(email) || !/\\.[a-zA-Z]{2,}$/.test(email)) { toast("ایمیل معتبر وارد کنید؛ مانند name@gmail.com یا name@yahoo.com.", true); return; }
-    if (!validIranMobile) { toast("شماره موبایل معتبر ایران وارد کنید؛ شماره باید ۱۰ رقم و با ۹ شروع شود.", true); return; }
+    if (!emailPattern.test(email)) { toast("آدرس ایمیل معتبر وارد کنید؛ مانند name@gmail.com.", true); return; }
+    if (!/^9\d{9}$/.test(phone)) { toast("شماره موبایل باید دقیقاً ۱۰ رقم و با ۹ شروع شود.", true); return; }
     setPaymentBusy(true);
     try {
-      await new Promise(resolve => window.setTimeout(resolve, 1000));
-      const normalizedProfile = { ...profileForm, email, phone: "+98" + phone };
-      try { localStorage.setItem("moamele-onboarding-profile-draft", JSON.stringify(normalizedProfile)); } catch {}
-      setOnboardingStatus((current: any) => ({ ...(current || {}), next_step: "license_fee_payment", profile_draft: normalizedProfile }));
+      await apiRequest("/api/onboarding/profile", { first_name: profileForm.first_name.trim(), last_name: profileForm.last_name.trim(), email, phone: "+98" + phone }, "PUT");
+      const status = await apiRequest("/api/onboarding/status");
+      setOnboardingStatus(status);
+      setProfileForm(current => ({ ...current, email }));
       setPage("onboarding-status");
-      toast("اطلاعات ثبت شد؛ به مرحله بعد رفتید.");
-    } finally { setPaymentBusy(false); }
+      toast("اطلاعات معتبر شما با موفقیت ثبت شد.");
+    } catch (error) {
+      toast(error instanceof Error ? error.message : "ثبت اطلاعات ناموفق بود.", true);
+    } finally {
+      setPaymentBusy(false);
+    }
   };
 
   const verifyInitialPayment = async () => {
@@ -750,7 +753,7 @@ export default function App() {
                 <label className="payment-txid-label">ایمیل</label>
                 <input className="payment-txid-input" type="email" dir="ltr" value={profileForm.email} onChange={e=>setProfileForm(v=>({...v,email:e.target.value}))} placeholder="name@example.com"/>
                 <label className="payment-txid-label">شماره تماس</label>
-                <div className="phone-input-group" dir="ltr"><span className="phone-country-code" aria-label="کد کشور ایران">+98</span><input className="payment-txid-input phone-number-input" type="tel" inputMode="numeric" dir="ltr" value={profileForm.phone} onChange={e=>setProfileForm(v=>({...v,phone:e.target.value.replace(/\\D/g, "").replace(/^0+/, "")}))} placeholder="9123456789"/></div>
+                <div className="phone-input-group" dir="ltr"><span className="phone-country-code" aria-label="کد کشور ایران">+98</span><input className="payment-txid-input phone-number-input" type="tel" inputMode="numeric" dir="ltr" value={profileForm.phone} onChange={e=>setProfileForm(v=>({...v,phone:e.target.value.replace(/\D/g, "").replace(/^0+/, "")}))} placeholder="9123456789"/></div>
                 <button type="button" className="primary-btn payment-verify-btn" disabled={paymentBusy || !profileForm.first_name.trim() || !profileForm.last_name.trim() || !profileForm.email.trim() || !profileForm.phone.trim()} onClick={saveOnboardingProfile}>{paymentBusy ? <><span className="button-spinner" aria-hidden="true"/> در حال ثبت...</> : <>ثبت اطلاعات و ادامه <ArrowLeft size={17}/></>}</button>
               </div>
             </> : }
