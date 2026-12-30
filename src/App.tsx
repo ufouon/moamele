@@ -756,7 +756,7 @@ export default function App() {
                 <div className="phone-input-group" dir="ltr"><span className="phone-country-code" aria-label="کد کشور ایران">+98</span><input className="payment-txid-input phone-number-input" type="tel" inputMode="numeric" dir="ltr" value={profileForm.phone} onChange={e=>setProfileForm(v=>({...v,phone:e.target.value.replace(/\D/g, "").replace(/^0+/, "")}))} placeholder="9123456789"/></div>
                 <button type="button" className="primary-btn payment-verify-btn" disabled={paymentBusy || !profileForm.first_name.trim() || !profileForm.last_name.trim() || !profileForm.email.trim() || !profileForm.phone.trim()} onClick={saveOnboardingProfile}>{paymentBusy ? <><span className="button-spinner" aria-hidden="true"/> در حال ثبت...</> : <>ثبت اطلاعات و ادامه <ArrowLeft size={17}/></>}</button>
               </div>
-            </> : }
+            </> : null}
           </section>
         </div>}
         {page === "user-panel" && <><div className="subhead user-panel-subhead"><button className="back-btn" onClick={() => setPage("main")}><ArrowLeft size={18}/></button><b>پنل کاربری</b></div>
