@@ -426,7 +426,7 @@ export default function App() {
   const saveOnboardingProfile = async () => {
     const email = profileForm.email.trim().toLowerCase();
     const phone = profileForm.phone.replace(/\D/g, "").replace(/^98/, "").replace(/^0+/, "");
-    const emailPattern = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?)+$/;
+    const emailPattern = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@(gmail\.com|yahoo\.com|yahoo\.co\.uk|outlook\.com|hotmail\.com|live\.com|icloud\.com|me\.com|proton\.me|protonmail\.com|aol\.com|gmx\.com|mail\.com|yandex\.com)$/i;
     if (!profileForm.first_name.trim() || !profileForm.last_name.trim()) { toast("لطفاً نام و نام خانوادگی را کامل وارد کنید.", true); return; }
     if (!emailPattern.test(email)) { toast("آدرس ایمیل معتبر وارد کنید؛ مانند name@gmail.com.", true); return; }
     if (!/^9\d{9}$/.test(phone)) { toast("شماره موبایل صحیح نیست.", true); return; }
