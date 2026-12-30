@@ -86,20 +86,31 @@ def save_customer_profile(payload: ProfileRequest, user: dict = Depends(require_
     if not initial:
         raise HTTPException(status_code=409, detail="Initial plan payment must be confirmed first")
     email = payload.email.strip().lower()
-    if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email):
-        raise HTTPException(status_code=422, detail="Invalid email address")
+    email_pattern = r"[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?)+"
+    if not re.fullmatch(email_pattern, email):
+        raise HTTPException(status_code=422, detail="آدرس ایمیل معتبر نیست.")
+    phone_digits = re.sub(r"\D", "", payload.phone)
+    if phone_digits.startswith("0098"):
+        phone_digits = phone_digits[4:]
+    elif phone_digits.startswith("98"):
+        phone_digits = phone_digits[2:]
+    elif phone_digits.startswith("0"):
+        phone_digits = phone_digits[1:]
+    if not re.fullmatch(r"9\d{9}", phone_digits):
+        raise HTTPException(status_code=422, detail="شماره موبایل باید دقیقاً ۱۰ رقم و با ۹ شروع شود.")
+    normalized_phone = "+98" + phone_digits
     profile = db.get(CustomerProfile, user["id"])
     if profile is None:
         profile = CustomerProfile(
             telegram_user_id=user["id"], first_name=payload.first_name.strip(),
-            last_name=payload.last_name.strip(), email=email, phone=payload.phone.strip()
+            last_name=payload.last_name.strip(), email=email, phone=normalized_phone
         )
         db.add(profile)
     else:
         profile.first_name = payload.first_name.strip()
         profile.last_name = payload.last_name.strip()
         profile.email = email
-        profile.phone = payload.phone.strip()
+        profile.phone = normalized_phone
     db.commit()
     return {"status": "saved", "message": "اطلاعات شما با موفقیت ثبت شد"}
 
