@@ -407,12 +407,11 @@ export default function App() {
     setPaymentBusy(true);
     try {
       await new Promise(resolve => window.setTimeout(resolve, 1000));
-      await apiRequest("/api/onboarding/profile", { ...profileForm, phone: "+98" + profileForm.phone.replace(/^\\+?98\\s*/, "").replace(/^0+/, "").replace(/\\D/g, "") }, "PUT");
-      const status = await apiRequest("/api/onboarding/status");
-      setOnboardingStatus(status);
-      toast("اطلاعات کاربری ثبت شد.");
-    } catch (error) {
-      toast(error instanceof Error ? error.message : "ثبت اطلاعات ناموفق بود.");
+      const normalizedProfile = { ...profileForm, phone: "+98" + profileForm.phone.replace(/^\\+?98\\s*/, "").replace(/^0+/, "").replace(/\\D/g, "") };
+      try { localStorage.setItem("moamele-onboarding-profile-draft", JSON.stringify(normalizedProfile)); } catch {}
+      setOnboardingStatus((current: any) => ({ ...(current || {}), next_step: "license_fee_payment", profile_draft: normalizedProfile }));
+      setPage("onboarding-status");
+      toast("اطلاعات ثبت شد؛ به مرحله بعد رفتید.");
     } finally { setPaymentBusy(false); }
   };
 
