@@ -6654,3 +6654,11 @@ input[type="search"],
 input[type="url"]{
   font-size:16px !important;
 }
+
+
+/* Fixed Iran country prefix and profile-submit loading state */
+.phone-input-group{display:flex;align-items:stretch;gap:8px;direction:ltr}
+.phone-input-group .phone-country-code{display:flex;align-items:center;justify-content:center;flex:0 0 62px;padding:0 10px;border:1px solid rgba(76,166,239,.45);border-radius:13px;background:rgba(5,22,51,.72);color:#9edbff;font-size:16px;font-weight:700;letter-spacing:.3px}
+.phone-input-group .phone-number-input{flex:1;min-width:0;text-align:left}
+.button-spinner{display:inline-block;width:15px;height:15px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;vertical-align:-3px;margin-inline-end:7px;animation:moamele-spin .7s linear infinite}
+@keyframes moamele-spin{to{transform:rotate(360deg)}}
