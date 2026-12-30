@@ -437,7 +437,7 @@ export default function App() {
       setOnboardingStatus(status);
       setProfileForm(current => ({ ...current, email }));
       setPage("onboarding-status");
-      toast("اطلاعات معتبر شما با موفقیت ثبت شد.");
+      toast("اطلاعات شما با موفقیت ثبت شد.");
     } catch (error) {
       toast(error instanceof Error ? error.message : "ثبت اطلاعات ناموفق بود.", true);
     } finally {
