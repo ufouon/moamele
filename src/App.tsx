@@ -429,7 +429,7 @@ export default function App() {
     const emailPattern = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?)+$/;
     if (!profileForm.first_name.trim() || !profileForm.last_name.trim()) { toast("لطفاً نام و نام خانوادگی را کامل وارد کنید.", true); return; }
     if (!emailPattern.test(email)) { toast("آدرس ایمیل معتبر وارد کنید؛ مانند name@gmail.com.", true); return; }
-    if (!/^9\d{9}$/.test(phone)) { toast("شماره موبایل باید دقیقاً ۱۰ رقم و با ۹ شروع شود.", true); return; }
+    if (!/^9\d{9}$/.test(phone)) { toast("شماره موبایل صحیح نیست.", true); return; }
     setPaymentBusy(true);
     try {
       await apiRequest("/api/onboarding/profile", { first_name: profileForm.first_name.trim(), last_name: profileForm.last_name.trim(), email, phone: "+98" + phone }, "PUT");
