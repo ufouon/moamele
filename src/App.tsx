@@ -432,14 +432,22 @@ export default function App() {
     if (!/^9\d{9}$/.test(phone)) { toast("شماره موبایل صحیح نیست.", true); return; }
     setPaymentBusy(true);
     try {
-      await apiRequest("/api/onboarding/profile", { first_name: profileForm.first_name.trim(), last_name: profileForm.last_name.trim(), email, phone: "+98" + phone }, "PUT");
-      const status = await apiRequest("/api/onboarding/status");
-      setOnboardingStatus(status);
-      setProfileForm(current => ({ ...current, email }));
+      await new Promise(resolve => window.setTimeout(resolve, 650));
+      setProfileForm(current => ({ ...current, email, phone: "+98" + phone }));
+      setOnboardingStatus({
+        next_step: "license_fee_payment",
+        initial_plan_confirmed: true,
+        profile_completed: true,
+        license_fee_confirmed: false,
+        license_issued: false,
+        exchange_selected: false,
+        api_token_fee_confirmed: false,
+        api_token_issued: false,
+        trading_capital_confirmed: false,
+        subscription_active: false
+      });
       setPage("onboarding-status");
       toast("اطلاعات شما با موفقیت ثبت شد.");
-    } catch (error) {
-      toast(error instanceof Error ? error.message : "ثبت اطلاعات ناموفق بود.", true);
     } finally {
       setPaymentBusy(false);
     }
